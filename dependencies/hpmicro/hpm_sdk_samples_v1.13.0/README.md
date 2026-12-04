@@ -1,23 +1,27 @@
-# hpm_sdk 示例摘录：multicore（v1.13.0）
+# hpm_sdk 示例集合（v1.13.0，已裁剪）
 
-**这不是 SDK 本体**，只是 `samples/multicore/` 的摘录，用来查双核（S4 核间握手）怎么写。
-不能 cmake 编译（缺 `drivers/ soc/ arch/`），也不要放进 `sdk_env/`。
+**这不是 SDK 本体**：只有 `samples/`（示例代码 + 文档），没有 `drivers/ soc/ arch/ boards/`，
+所以不能 cmake 编译，也不要放进 `sdk_env/`。
+要看真正参与编译的驱动，去工作区 `HPM/<工程>/HPM6E00/`。
 
-- 来源：`hpmicro/hpm_sdk` tag `v1.13.0`，路径 `samples/multicore/`
-- 抓取日期：2026-12-02；2026-12-04 改为示例专用目录，删掉冒充 SDK 的顶层文件（`CHANGELOG.md`、`CMakeLists.txt`、`env.*`、`README*.md`、`.gitignore`、`hpm_sdk_version.h.in`）
+- 来源：`hpmicro/hpm_sdk` tag `v1.13.0` 的 `samples/`
+- 抓取日期：2026-12-02 先只摘 `multicore/`；2026-12-04 补齐全量后裁掉与本项目无关的分组，现存 45 个示例族、3152 个文件、约 70 MB
+- 已裁掉（原封存于完整 SDK）：`audio_codec`、`tflm`、`tinyengine`、`cherryusb`、`tinyusb`、`tinyuf2`、`trace_recorder`、`lvgl`、`vglite`
+- 与上游逐字节一致（LF 换行），留下的文件未做任何修改
 - 保留的 SDK 元数据只有 `VERSION`（版本溯源）和 `LICENSE`
 
-## 内容（21 个文件，约 0.3 MB）
+## 分组（只看跟本项目有关的）
 
-| 路径 | 用途 |
-| --- | --- |
-| `samples/multicore/common/` | `multicore_release_cpu()`：用 SDP-DMA 把 core1 image 拷到 ILM，设入口地址后释放 core1 |
-| `samples/multicore/hello/` | 最小双核示例：core0 释放 core1，core1 点灯运行 |
-| `samples/multicore/mbx/` | 硬件 mailbox（IPI）核间中断示例，仅取 `src/mbx.c` 与 README |
-| `samples/multicore/doc/Multicore_Memory.png` | 双核内存划分示意图 |
-| `samples/multicore/*.rst` | 原 SDK 文档，未改动 |
+| 分组 | 文件数 | 体积 | 与本项目的关系 |
+| --- | --- | --- | --- |
+| `samples/motor_ctrl/` | 363 | 14.4 MB | **重点**：官方 FOC / 电机控制示例 |
+| `samples/drivers/` | 943 | 29.7 MB | 各外设单独示例（`pwm` / `adc16` / `qeiv2` / `dma` / `can` / `uart` …） |
+| `samples/ethercat/` | 236 | 9.6 MB | EtherCAT 从站示例（配 `hpm_esc_drv`） |
+| `samples/multicore/` | 161 | 4.8 MB | 双核握手（S4 参考） |
+| `samples/rtos/` | 413 | 1.3 MB | FreeRTOS / ThreadX / RT-Thread 移植 |
+| 其余（`lwip`、`canopen`、`modbus`、`tsn`、`i2c_components`、`spi_*`、`segger_*` 等小分组） | — | — | 单个都不到 2 MB，留着备用 |
 
-## 关键结论
+## multicore 关键结论
 
 - 系统只从 core0 启动，core1 不能自启动；core0 初始化时钟/内存后释放 core1。
 - core1 代码不烧进 Flash：编译成 bin → `bin2c.py` → `sec_core_img.c` 放进 core0 的 `.rodata` → 运行时拷到 core1 ILM。
@@ -25,7 +29,7 @@
 
 ## 与完整 SDK 的关系
 
-- `samples/multicore/**` 与原 SDK **逐字节一致**（MD5 比对通过），只差换行符 LF→CRLF。
+- `samples/**` 与原 SDK **逐字节一致**（原包 LF 换行），可直接和上游 diff。
 - 缺 `arch/`、`cmake/`、`components/`、`drivers/`、`soc/`、`scripts/`、`utils/`、`boards/`、`middleware/`、`docs/`，
   所以**不能在这个目录直接 cmake 编译**，只能读代码/对文档。
 - 与工作区 `HPM/<工程>/HPM6E00/`（编译用的设备包）**文件零重叠**：那边是驱动/SoC 头，这里是示例。
