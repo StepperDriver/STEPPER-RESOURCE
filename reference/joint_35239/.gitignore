@@ -1,0 +1,29 @@
+# SEGGER Embedded Studio / CMake build output - never commit
+Output/
+build_tmp/
+.cache/
+CMakeFiles/
+.cmake/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+build.ninja
+.ninja_log
+.ninja_deps
+__pycache__/
+*.pyc
+*.o
+*.d
+*.elf
+*.map
+*.asm
+*.lst
+
+# 大体积文档与二进制工具 - 仅本地参考，不入库
+*.pdf
+*.zip
+*.rar
+*.msi
+*.exe
+*.dll
+*.lnk

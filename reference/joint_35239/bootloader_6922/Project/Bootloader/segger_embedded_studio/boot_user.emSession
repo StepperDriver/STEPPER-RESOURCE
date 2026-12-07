@@ -1,0 +1,92 @@
+<!DOCTYPE CrossStudio_Session_File>
+<session>
+ <Bookmarks/>
+ <Breakpoints groups="Breakpoints" active_group="Breakpoints"/>
+ <ExecutionProfileWindow/>
+ <FrameBuffer>
+  <FrameBufferWindow width="16843009" keepAspectRatio="0" zoomToFitWindow="0" addressSpace="" format="0" height="16843009" autoEvaluate="0" scaleFactor="1" refreshPeriod="0" name="boot_user - hpm6e00evk_Debug" addressText="" accessByDisplayWidth="0"/>
+ </FrameBuffer>
+ <Memory1>
+  <MemoryWindow addressSpace="" dataSize="1" autoEvaluate="0" viewMode="0" viewType="4" addressOrder="0" columnsText="" refreshPeriod="0" name="boot_user - hpm6e00evk_Debug" sizeText="" addressText=""/>
+ </Memory1>
+ <Memory2>
+  <MemoryWindow addressSpace="" dataSize="1" autoEvaluate="0" viewMode="0" viewType="4" addressOrder="0" columnsText="" refreshPeriod="0" name="boot_user - hpm6e00evk_Debug" sizeText="" addressText=""/>
+ </Memory2>
+ <Memory3>
+  <MemoryWindow addressSpace="" dataSize="1" autoEvaluate="0" viewMode="0" viewType="4" addressOrder="0" columnsText="" refreshPeriod="0" name="boot_user - hpm6e00evk_Debug" sizeText="" addressText=""/>
+ </Memory3>
+ <Memory4>
+  <MemoryWindow addressSpace="" dataSize="1" autoEvaluate="0" viewMode="0" viewType="4" addressOrder="0" columnsText="" refreshPeriod="0" name="boot_user - hpm6e00evk_Debug" sizeText="" addressText=""/>
+ </Memory4>
+ <Project>
+  <ProjectSessionItem path="boot_user"/>
+ </Project>
+ <Register1>
+  <RegisterWindow visibleNodes="ABI, RV32I/pc;ABI, RV32I/ra;ABI, RV32I/sp;ABI, RV32I/gp;ABI, RV32I/tp;ABI, RV32I/a0;ABI, RV32I/a1;ABI, RV32I/a2;ABI, RV32I/a3;ABI, RV32I/a4;ABI, RV32I/a5;ABI, RV32I/a6;ABI, RV32I/a7;ABI, RV32I/t0;ABI, RV32I/t1;ABI, RV32I/t2;ABI, RV32I/t3;ABI, RV32I/t4;ABI, RV32I/t5;ABI, RV32I/t6;ABI, RV32I/s0;ABI, RV32I/s1;ABI, RV32I/s2;ABI, RV32I/s3;ABI, RV32I/s4;ABI, RV32I/s5;ABI, RV32I/s6;ABI, RV32I/s7;ABI, RV32I/s8;ABI, RV32I/s9;ABI, RV32I/s10;ABI, RV32I/s11;CPU, RV32I/pc;CPU, RV32I/x1;CPU, RV32I/x2;CPU, RV32I/x3;CPU, RV32I/x4;CPU, RV32I/x5;CPU, RV32I/x6;CPU, RV32I/x7;CPU, RV32I/x8;CPU, RV32I/x9;CPU, RV32I/x10;CPU, RV32I/x11;CPU, RV32I/x12;CPU, RV32I/x13;CPU, RV32I/x14;CPU, RV32I/x15;CPU, RV32I/x16;CPU, RV32I/x17;CPU, RV32I/x18;CPU, RV32I/x19;CPU, RV32I/x20;CPU, RV32I/x21;CPU, RV32I/x22;CPU, RV32I/x23;CPU, RV32I/x24;CPU, RV32I/x25;CPU, RV32I/x26;CPU, RV32I/x27;CPU, RV32I/x28;CPU, RV32I/x29;CPU, RV32I/x30;CPU, RV32I/x31" binaryNodes="" asciiNodes="" openNodes="ABI, RV32I;CPU, RV32I" name="boot_user - hpm6e00evk_Debug" decimalNodes="" octalNodes="" unsignedNodes=""/>
+ </Register1>
+ <Register2>
+  <RegisterWindow visibleNodes="ABI, RV32I/pc;ABI, RV32I/ra;ABI, RV32I/sp;ABI, RV32I/gp;ABI, RV32I/tp;ABI, RV32I/a0;ABI, RV32I/a1;ABI, RV32I/a2;ABI, RV32I/a3;ABI, RV32I/a4;ABI, RV32I/a5;ABI, RV32I/a6;ABI, RV32I/a7;ABI, RV32I/t0;ABI, RV32I/t1;ABI, RV32I/t2;ABI, RV32I/t3;ABI, RV32I/t4;ABI, RV32I/t5;ABI, RV32I/t6;ABI, RV32I/s0;ABI, RV32I/s1;ABI, RV32I/s2;ABI, RV32I/s3;ABI, RV32I/s4;ABI, RV32I/s5;ABI, RV32I/s6;ABI, RV32I/s7;ABI, RV32I/s8;ABI, RV32I/s9;ABI, RV32I/s10;ABI, RV32I/s11;CPU, RV32I/pc;CPU, RV32I/x1;CPU, RV32I/x2;CPU, RV32I/x3;CPU, RV32I/x4;CPU, RV32I/x5;CPU, RV32I/x6;CPU, RV32I/x7;CPU, RV32I/x8;CPU, RV32I/x9;CPU, RV32I/x10;CPU, RV32I/x11;CPU, RV32I/x12;CPU, RV32I/x13;CPU, RV32I/x14;CPU, RV32I/x15;CPU, RV32I/x16;CPU, RV32I/x17;CPU, RV32I/x18;CPU, RV32I/x19;CPU, RV32I/x20;CPU, RV32I/x21;CPU, RV32I/x22;CPU, RV32I/x23;CPU, RV32I/x24;CPU, RV32I/x25;CPU, RV32I/x26;CPU, RV32I/x27;CPU, RV32I/x28;CPU, RV32I/x29;CPU, RV32I/x30;CPU, RV32I/x31" binaryNodes="" asciiNodes="" openNodes="ABI, RV32I;CPU, RV32I" name="boot_user - hpm6e00evk_Debug" decimalNodes="" octalNodes="" unsignedNodes=""/>
+ </Register2>
+ <Register3>
+  <RegisterWindow visibleNodes="ABI, RV32I/pc;ABI, RV32I/ra;ABI, RV32I/sp;ABI, RV32I/gp;ABI, RV32I/tp;ABI, RV32I/a0;ABI, RV32I/a1;ABI, RV32I/a2;ABI, RV32I/a3;ABI, RV32I/a4;ABI, RV32I/a5;ABI, RV32I/a6;ABI, RV32I/a7;ABI, RV32I/t0;ABI, RV32I/t1;ABI, RV32I/t2;ABI, RV32I/t3;ABI, RV32I/t4;ABI, RV32I/t5;ABI, RV32I/t6;ABI, RV32I/s0;ABI, RV32I/s1;ABI, RV32I/s2;ABI, RV32I/s3;ABI, RV32I/s4;ABI, RV32I/s5;ABI, RV32I/s6;ABI, RV32I/s7;ABI, RV32I/s8;ABI, RV32I/s9;ABI, RV32I/s10;ABI, RV32I/s11;CPU, RV32I/pc;CPU, RV32I/x1;CPU, RV32I/x2;CPU, RV32I/x3;CPU, RV32I/x4;CPU, RV32I/x5;CPU, RV32I/x6;CPU, RV32I/x7;CPU, RV32I/x8;CPU, RV32I/x9;CPU, RV32I/x10;CPU, RV32I/x11;CPU, RV32I/x12;CPU, RV32I/x13;CPU, RV32I/x14;CPU, RV32I/x15;CPU, RV32I/x16;CPU, RV32I/x17;CPU, RV32I/x18;CPU, RV32I/x19;CPU, RV32I/x20;CPU, RV32I/x21;CPU, RV32I/x22;CPU, RV32I/x23;CPU, RV32I/x24;CPU, RV32I/x25;CPU, RV32I/x26;CPU, RV32I/x27;CPU, RV32I/x28;CPU, RV32I/x29;CPU, RV32I/x30;CPU, RV32I/x31" binaryNodes="" asciiNodes="" openNodes="ABI, RV32I;CPU, RV32I" name="boot_user - hpm6e00evk_Debug" decimalNodes="" octalNodes="" unsignedNodes=""/>
+ </Register3>
+ <Register4>
+  <RegisterWindow visibleNodes="ABI, RV32I/pc;ABI, RV32I/ra;ABI, RV32I/sp;ABI, RV32I/gp;ABI, RV32I/tp;ABI, RV32I/a0;ABI, RV32I/a1;ABI, RV32I/a2;ABI, RV32I/a3;ABI, RV32I/a4;ABI, RV32I/a5;ABI, RV32I/a6;ABI, RV32I/a7;ABI, RV32I/t0;ABI, RV32I/t1;ABI, RV32I/t2;ABI, RV32I/t3;ABI, RV32I/t4;ABI, RV32I/t5;ABI, RV32I/t6;ABI, RV32I/s0;ABI, RV32I/s1;ABI, RV32I/s2;ABI, RV32I/s3;ABI, RV32I/s4;ABI, RV32I/s5;ABI, RV32I/s6;ABI, RV32I/s7;ABI, RV32I/s8;ABI, RV32I/s9;ABI, RV32I/s10;ABI, RV32I/s11;CPU, RV32I/pc;CPU, RV32I/x1;CPU, RV32I/x2;CPU, RV32I/x3;CPU, RV32I/x4;CPU, RV32I/x5;CPU, RV32I/x6;CPU, RV32I/x7;CPU, RV32I/x8;CPU, RV32I/x9;CPU, RV32I/x10;CPU, RV32I/x11;CPU, RV32I/x12;CPU, RV32I/x13;CPU, RV32I/x14;CPU, RV32I/x15;CPU, RV32I/x16;CPU, RV32I/x17;CPU, RV32I/x18;CPU, RV32I/x19;CPU, RV32I/x20;CPU, RV32I/x21;CPU, RV32I/x22;CPU, RV32I/x23;CPU, RV32I/x24;CPU, RV32I/x25;CPU, RV32I/x26;CPU, RV32I/x27;CPU, RV32I/x28;CPU, RV32I/x29;CPU, RV32I/x30;CPU, RV32I/x31" binaryNodes="" asciiNodes="" openNodes="ABI, RV32I;CPU, RV32I" name="boot_user - hpm6e00evk_Debug" decimalNodes="" octalNodes="" unsignedNodes=""/>
+ </Register4>
+ <Threads>
+  <ThreadsWindow showLists=""/>
+ </Threads>
+ <TraceWindow>
+  <Trace enabled="Yes"/>
+ </TraceWindow>
+ <Watch1>
+  <Watches active="1" update="Never">
+   <Watchpoint expression="addr" name="addr" radix="-1" linenumber="36" filename="../../../hpm_sdk/app/bootuser/src/boot_user.c"/>
+   <Watchpoint expression="data_process" name="data_process" radix="16" linenumber="29" filename="../../../hpm_sdk/app/common/channel/usb/device/msc/ram_disk/src/device.c"/>
+   <Watchpoint expression="core1_params" name="core1_params" radix="-1" linenumber="89" filename="../../../hpm_sdk/app/bootuser/src/boot_user.c"/>
+   <Watchpoint expression="load_user_app" name="load_user_app" radix="16" linenumber="94" filename="../../../hpm_sdk/app/bootuser/src/boot_user.c"/>
+   <Watchpoint expression="m_imageHeader" name="m_imageHeader" radix="-1" linenumber="656" filename="../../../Hbin Parse/Source/image_parse.c"/>
+   <Watchpoint expression="m_iHType" name="m_iHType" radix="-1" linenumber="657" filename="../../../Hbin Parse/Source/image_parse.c"/>
+   <Watchpoint expression="ret" name="ret" radix="10" linenumber="66" filename="../../../hpm_sdk/app/bootuser/src/boot_user.c"/>
+   <Watchpoint expression="addr_jump" name="addr_jump" radix="-1" linenumber="334" filename="../../../hpm_sdk/app/common/otamgr/hpm_ota.c"/>
+   <Watchpoint expression="flash_size" name="flash_size" radix="-1" linenumber="73" filename="../../../hpm_sdk/app/common/platform/hpm_platform.c"/>
+   <Watchpoint expression="ota_handle" name="ota_handle" radix="-1" linenumber="51" filename="../../../hpm_sdk/app/common/otamgr/hpm_ota.c"/>
+   <Watchpoint expression="ltmp" name="ltmp" radix="-1" linenumber="63" filename="../../../hpm_sdk/app/common/otamgr/hpm_ota.c"/>
+   <Watchpoint expression="sec_size" name="sec_size" radix="-1" linenumber="60" filename="../../../hpm_sdk/app/common/otamgr/hpm_ota.c"/>
+  </Watches>
+ </Watch1>
+ <Watch2>
+  <Watches active="0" update="Never"/>
+ </Watch2>
+ <Watch3>
+  <Watches active="0" update="Never"/>
+ </Watch3>
+ <Watch4>
+  <Watches active="0" update="Never"/>
+ </Watch4>
+ <Files>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="../../../hpm_sdk/app/bootuser/hpm_sdk_localized_for_hpm6e00evk/soc/HPM6E00/HPM6E80/toolchains/segger/flash_xip.icf" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="47" y="29" useTextEdit="1" path="../../../hpm_sdk/app/common/include/hpm_flashmap.h" left="0" top="10" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="6" y="178" useTextEdit="1" path="../../../hpm_sdk/app/common/otamgr/hpm_ota.c" left="0" top="149" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="61" y="362" useTextEdit="1" path="../../../Hbin Parse/Source/image_parse.c" left="0" top="329" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="155" useTextEdit="1" path="../../../Hbin Parse/Include/image_parse.h" left="0" top="122" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="35" y="51" useTextEdit="1" path="../../../hpm_sdk/app/common/include/hpm_ota.h" left="0" top="18" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="32" y="170" useTextEdit="1" path="../../../hpm_sdk/app/common/platform/hpm_platform.c" left="0" top="137" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="25" y="441" useTextEdit="1" path="../../../hpm_sdk/app/bootuser/hpm_sdk_localized_for_hpm6e00evk/soc/HPM6E00/HPM6E80/hpm_romapi.h" left="0" top="409" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="9" y="29" useTextEdit="1" path="../../../hpm_sdk/app/common/channel/usb/device/msc/ram_disk/src/device.c" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="742" useTextEdit="1" path="../../../hpm_sdk/app/bootuser/hpm_sdk_localized_for_hpm6e00evk/boards/hpm6e00evk/board.c" left="0" selected="1" top="709" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="19" y="727" useTextEdit="1" path="../../../hpm_sdk/app/bootuser/hpm_sdk_localized_for_hpm6e00evk/drivers/inc/hpm_usb_drv.h" left="0" top="694" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="37" y="26" useTextEdit="1" path="../../../hpm_sdk/app/common/channel/usb/device/msc/ram_disk/src/msc_ram.c" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="170" useTextEdit="1" path="../../../hpm_sdk/app/common/channel/usb/config/usb_config.h" left="0" top="137" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="61" useTextEdit="1" path="../../../hpm_sdk/app/bootuser/hpm_sdk_localized_for_hpm6e00evk/middleware/cherryusb/class/msc/usb_msc.h" left="0" top="28" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="22" useTextEdit="1" path="../../../hpm_sdk/app/common/include/hpm_groupsplit.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="169" useTextEdit="1" path="../../../hpm_sdk/app/bootuser/hpm_sdk_localized_for_hpm6e00evk/soc/HPM6E00/HPM6E80/toolchains/segger/startup.s" left="0" top="137" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="50" y="230" useTextEdit="1" path="../../../hpm_sdk/app/bootuser/hpm_sdk_localized_for_hpm6e00evk/soc/HPM6E00/HPM6E80/hpm_l1c_drv.h" left="0" top="198" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="84" useTextEdit="1" path="../../../hpm_sdk/app/bootuser/src/boot_user.c" left="0" top="51" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="208" useTextEdit="1" path="../../../hpm_sdk/app/bootuser/hpm_sdk_localized_for_hpm6e00evk/boards/hpm6e00evk/board.h" left="0" top="196" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="187" useTextEdit="1" path="../../../hpm_sdk/app/bootuser/hpm_sdk_localized_for_hpm6e00evk/soc/HPM6E00/HPM6E80/hpm_sysctl_drv.c" left="0" top="161" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="24" y="51" useTextEdit="1" path="../../../Hbin Parse/Include/result_val_def.h" left="0" top="29" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="../../../hpm_sdk/app/bootuser/hpm_sdk_localized_for_hpm6e00evk/boards/hpm6e00evk/pinmux.c" left="0" top="0" codecName="Default"/>
+ </Files>
+ <EMStudioWindow activeProject="boot_user - hpm6e00evk" fileDialogDefaultFilter="*.*" autoConnectTarget="J-Link" buildConfiguration="Debug" sessionSettings="" debugSearchFileMap="" fileDialogInitialDirectory="D:/MyCode/BootLoader/Hbin Parse/Source" debugSearchPath="" autoConnectCapabilities="3199"/>
+</session>

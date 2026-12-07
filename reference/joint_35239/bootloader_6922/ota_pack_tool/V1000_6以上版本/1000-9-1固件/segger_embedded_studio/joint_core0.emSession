@@ -1,0 +1,174 @@
+<!DOCTYPE CrossStudio_Session_File>
+<session>
+ <Bookmarks/>
+ <Breakpoints groups="Breakpoints" active_group="Breakpoints">
+  <BreakpointListItem trigger="" line="106" counter="0" hardwareBreakpoint="" isFunctionBreakpoint="false" action="" expression="" stopAll="false" group="Breakpoints" type="Breakpoint" state="3" filename="D:/Desktop/GROB/New_SCH/ServoJoint/Project/main.c" useHWbreakpoint="false"/>
+  <BreakpointListItem trigger="" line="107" counter="0" hardwareBreakpoint="" isFunctionBreakpoint="false" action="" expression="" stopAll="false" group="Breakpoints" type="Breakpoint" state="3" filename="D:/Desktop/GROB/New_SCH/ServoJoint/Project/main.c" useHWbreakpoint="false"/>
+  <BreakpointListItem trigger="" line="113" counter="0" hardwareBreakpoint="" isFunctionBreakpoint="false" action="" expression="" stopAll="false" group="Breakpoints" type="Breakpoint" state="3" filename="D:/Desktop/GROB/New_SCH/ServoJoint/Project/main.c" useHWbreakpoint="false"/>
+ </Breakpoints>
+ <ExecutionProfileWindow/>
+ <FrameBuffer>
+  <FrameBufferWindow width="16843009" keepAspectRatio="0" zoomToFitWindow="0" addressSpace="" format="0" height="16843009" autoEvaluate="0" scaleFactor="1" refreshPeriod="0" name="joint_core0 - hpm6e00_joint_Debug" addressText="" accessByDisplayWidth="0"/>
+ </FrameBuffer>
+ <Memory1>
+  <MemoryWindow addressSpace="" dataSize="1" autoEvaluate="0" viewMode="1" viewType="4" addressOrder="0" columnsText="8" refreshPeriod="0" name="joint_core0 - hpm6e00_joint_Debug" sizeText="" addressText="0x00214ebc"/>
+ </Memory1>
+ <Memory2>
+  <MemoryWindow addressSpace="" dataSize="1" autoEvaluate="0" viewMode="1" viewType="4" addressOrder="0" columnsText="8" refreshPeriod="0" name="joint_core0 - hpm6e00_joint_Debug" sizeText="" addressText="0x0020b968"/>
+ </Memory2>
+ <Memory3>
+  <MemoryWindow addressSpace="" dataSize="1" autoEvaluate="0" viewMode="0" viewType="4" addressOrder="0" columnsText="" refreshPeriod="0" name="joint_core0 - hpm6e00_joint_Debug" sizeText="" addressText=""/>
+ </Memory3>
+ <Memory4>
+  <MemoryWindow addressSpace="" dataSize="1" autoEvaluate="0" viewMode="0" viewType="4" addressOrder="0" columnsText="" refreshPeriod="0" name="joint_core0 - hpm6e00_joint_Debug" sizeText="" addressText=""/>
+ </Memory4>
+ <Project>
+  <ProjectSessionItem path="joint_core0"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Hpm_sdk"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Hpm_sdk;boards"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Hpm_sdk;boards;hpm6e00_joint"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Hpm_sdk;soc"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Hpm_sdk;soc;HPM6E00"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Hpm_sdk;soc;HPM6E00;HPM6E80"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Hpm_sdk;soc;HPM6E00;HPM6E80;toolchains"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Misc"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Misc;Include"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Misc;Source"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Application"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Application;Include"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Application;Source"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Device"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Device;Include"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Device;Source"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Driver"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Driver;Include"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Driver;Soure"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Interface"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Interface;Include"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;Platform;Interface;Source"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;Application"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;Application;Include"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;Application;Source"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;Auxiliary"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;Auxiliary;Include"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;Auxiliary;Source"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;CurrentAlg"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;CurrentAlg;Include"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;CurrentAlg;Source"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;Interactive"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;Interactive;Include"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;Interactive;Source"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;PosVelAlg"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;PosVelAlg;Include"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;PosVelAlg;Source"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;StandardAlg"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;StandardAlg;Include"/>
+  <ProjectSessionItem path="joint_core0;joint_core0 - hpm6e00_joint;ServoControl;StandardAlg;Source"/>
+ </Project>
+ <Register1>
+  <RegisterWindow visibleNodes="ABI, RV32I/pc;ABI, RV32I/ra;ABI, RV32I/sp;ABI, RV32I/gp;ABI, RV32I/tp;ABI, RV32I/a0;ABI, RV32I/a1;ABI, RV32I/a2;ABI, RV32I/a3;ABI, RV32I/a4;ABI, RV32I/a5;ABI, RV32I/a6;ABI, RV32I/a7;ABI, RV32I/t0;ABI, RV32I/t1;ABI, RV32I/t2;ABI, RV32I/t3;ABI, RV32I/t4;ABI, RV32I/t5;ABI, RV32I/t6;ABI, RV32I/s0;ABI, RV32I/s1;ABI, RV32I/s2;ABI, RV32I/s3;ABI, RV32I/s4;ABI, RV32I/s5;ABI, RV32I/s6;ABI, RV32I/s7;ABI, RV32I/s8;ABI, RV32I/s9;ABI, RV32I/s10;ABI, RV32I/s11;CPU, RV32I/pc;CPU, RV32I/x1;CPU, RV32I/x2;CPU, RV32I/x3;CPU, RV32I/x4;CPU, RV32I/x5;CPU, RV32I/x6;CPU, RV32I/x7;CPU, RV32I/x8;CPU, RV32I/x9;CPU, RV32I/x10;CPU, RV32I/x11;CPU, RV32I/x12;CPU, RV32I/x13;CPU, RV32I/x14;CPU, RV32I/x15;CPU, RV32I/x16;CPU, RV32I/x17;CPU, RV32I/x18;CPU, RV32I/x19;CPU, RV32I/x20;CPU, RV32I/x21;CPU, RV32I/x22;CPU, RV32I/x23;CPU, RV32I/x24;CPU, RV32I/x25;CPU, RV32I/x26;CPU, RV32I/x27;CPU, RV32I/x28;CPU, RV32I/x29;CPU, RV32I/x30;CPU, RV32I/x31" binaryNodes="" asciiNodes="" openNodes="ABI, RV32I;CPU, RV32I" name="joint_core0 - hpm6e00_joint_Debug" decimalNodes="" octalNodes="" unsignedNodes=""/>
+ </Register1>
+ <Register2>
+  <RegisterWindow visibleNodes="ABI, RV32I/pc;ABI, RV32I/ra;ABI, RV32I/sp;ABI, RV32I/gp;ABI, RV32I/tp;ABI, RV32I/a0;ABI, RV32I/a1;ABI, RV32I/a2;ABI, RV32I/a3;ABI, RV32I/a4;ABI, RV32I/a5;ABI, RV32I/a6;ABI, RV32I/a7;ABI, RV32I/t0;ABI, RV32I/t1;ABI, RV32I/t2;ABI, RV32I/t3;ABI, RV32I/t4;ABI, RV32I/t5;ABI, RV32I/t6;ABI, RV32I/s0;ABI, RV32I/s1;ABI, RV32I/s2;ABI, RV32I/s3;ABI, RV32I/s4;ABI, RV32I/s5;ABI, RV32I/s6;ABI, RV32I/s7;ABI, RV32I/s8;ABI, RV32I/s9;ABI, RV32I/s10;ABI, RV32I/s11;CPU, RV32I/pc;CPU, RV32I/x1;CPU, RV32I/x2;CPU, RV32I/x3;CPU, RV32I/x4;CPU, RV32I/x5;CPU, RV32I/x6;CPU, RV32I/x7;CPU, RV32I/x8;CPU, RV32I/x9;CPU, RV32I/x10;CPU, RV32I/x11;CPU, RV32I/x12;CPU, RV32I/x13;CPU, RV32I/x14;CPU, RV32I/x15;CPU, RV32I/x16;CPU, RV32I/x17;CPU, RV32I/x18;CPU, RV32I/x19;CPU, RV32I/x20;CPU, RV32I/x21;CPU, RV32I/x22;CPU, RV32I/x23;CPU, RV32I/x24;CPU, RV32I/x25;CPU, RV32I/x26;CPU, RV32I/x27;CPU, RV32I/x28;CPU, RV32I/x29;CPU, RV32I/x30;CPU, RV32I/x31" binaryNodes="" asciiNodes="" openNodes="ABI, RV32I;CPU, RV32I" name="joint_core0 - hpm6e00_joint_Debug" decimalNodes="" octalNodes="" unsignedNodes=""/>
+ </Register2>
+ <Register3>
+  <RegisterWindow visibleNodes="ABI, RV32I/pc;ABI, RV32I/ra;ABI, RV32I/sp;ABI, RV32I/gp;ABI, RV32I/tp;ABI, RV32I/a0;ABI, RV32I/a1;ABI, RV32I/a2;ABI, RV32I/a3;ABI, RV32I/a4;ABI, RV32I/a5;ABI, RV32I/a6;ABI, RV32I/a7;ABI, RV32I/t0;ABI, RV32I/t1;ABI, RV32I/t2;ABI, RV32I/t3;ABI, RV32I/t4;ABI, RV32I/t5;ABI, RV32I/t6;ABI, RV32I/s0;ABI, RV32I/s1;ABI, RV32I/s2;ABI, RV32I/s3;ABI, RV32I/s4;ABI, RV32I/s5;ABI, RV32I/s6;ABI, RV32I/s7;ABI, RV32I/s8;ABI, RV32I/s9;ABI, RV32I/s10;ABI, RV32I/s11;CPU, RV32I/pc;CPU, RV32I/x1;CPU, RV32I/x2;CPU, RV32I/x3;CPU, RV32I/x4;CPU, RV32I/x5;CPU, RV32I/x6;CPU, RV32I/x7;CPU, RV32I/x8;CPU, RV32I/x9;CPU, RV32I/x10;CPU, RV32I/x11;CPU, RV32I/x12;CPU, RV32I/x13;CPU, RV32I/x14;CPU, RV32I/x15;CPU, RV32I/x16;CPU, RV32I/x17;CPU, RV32I/x18;CPU, RV32I/x19;CPU, RV32I/x20;CPU, RV32I/x21;CPU, RV32I/x22;CPU, RV32I/x23;CPU, RV32I/x24;CPU, RV32I/x25;CPU, RV32I/x26;CPU, RV32I/x27;CPU, RV32I/x28;CPU, RV32I/x29;CPU, RV32I/x30;CPU, RV32I/x31" binaryNodes="" asciiNodes="" openNodes="ABI, RV32I;CPU, RV32I" name="joint_core0 - hpm6e00_joint_Debug" decimalNodes="" octalNodes="" unsignedNodes=""/>
+ </Register3>
+ <Register4>
+  <RegisterWindow visibleNodes="ABI, RV32I/pc;ABI, RV32I/ra;ABI, RV32I/sp;ABI, RV32I/gp;ABI, RV32I/tp;ABI, RV32I/a0;ABI, RV32I/a1;ABI, RV32I/a2;ABI, RV32I/a3;ABI, RV32I/a4;ABI, RV32I/a5;ABI, RV32I/a6;ABI, RV32I/a7;ABI, RV32I/t0;ABI, RV32I/t1;ABI, RV32I/t2;ABI, RV32I/t3;ABI, RV32I/t4;ABI, RV32I/t5;ABI, RV32I/t6;ABI, RV32I/s0;ABI, RV32I/s1;ABI, RV32I/s2;ABI, RV32I/s3;ABI, RV32I/s4;ABI, RV32I/s5;ABI, RV32I/s6;ABI, RV32I/s7;ABI, RV32I/s8;ABI, RV32I/s9;ABI, RV32I/s10;ABI, RV32I/s11;CPU, RV32I/pc;CPU, RV32I/x1;CPU, RV32I/x2;CPU, RV32I/x3;CPU, RV32I/x4;CPU, RV32I/x5;CPU, RV32I/x6;CPU, RV32I/x7;CPU, RV32I/x8;CPU, RV32I/x9;CPU, RV32I/x10;CPU, RV32I/x11;CPU, RV32I/x12;CPU, RV32I/x13;CPU, RV32I/x14;CPU, RV32I/x15;CPU, RV32I/x16;CPU, RV32I/x17;CPU, RV32I/x18;CPU, RV32I/x19;CPU, RV32I/x20;CPU, RV32I/x21;CPU, RV32I/x22;CPU, RV32I/x23;CPU, RV32I/x24;CPU, RV32I/x25;CPU, RV32I/x26;CPU, RV32I/x27;CPU, RV32I/x28;CPU, RV32I/x29;CPU, RV32I/x30;CPU, RV32I/x31" binaryNodes="" asciiNodes="" openNodes="ABI, RV32I;CPU, RV32I" name="joint_core0 - hpm6e00_joint_Debug" decimalNodes="" octalNodes="" unsignedNodes=""/>
+ </Register4>
+ <Threads>
+  <ThreadsWindow showLists=""/>
+ </Threads>
+ <TraceWindow>
+  <Trace enabled="Yes"/>
+ </TraceWindow>
+ <Watch1>
+  <Watches active="1" update="Never">
+   <Watchpoint expression="gservo_driver" name="gservo_driver" radix="-1" linenumber="65" filename="../main.c"/>
+   <Watchpoint expression="m_crtl" name="m_crtl" radix="-1" linenumber="517" filename="../../ServoControl/PosVelAlg/Source/vel_control_kernel.c"/>
+   <Watchpoint expression="p_obj" name="p_obj" radix="-1" linenumber="2305" filename="../../ServoControl/Application/Source/app_servo_user.c"/>
+   <Watchpoint expression="s_node_idx" name="s_node_idx" radix="-1" linenumber="947" filename="../../ServoControl/Interactive/Source/inter_objaccess.c"/>
+   <Watchpoint expression="s_sub_idx" name="s_sub_idx" radix="-1" linenumber="948" filename="../../ServoControl/Interactive/Source/inter_objaccess.c"/>
+   <Watchpoint expression="main_idx" name="main_idx" radix="16" linenumber="958" filename="../../ServoControl/Interactive/Source/inter_objaccess.c"/>
+   <Watchpoint expression="max_sub" name="max_sub" radix="16" linenumber="959" filename="../../ServoControl/Interactive/Source/inter_objaccess.c"/>
+   <Watchpoint expression="m_slave" name="m_slave" radix="-1" linenumber="590" filename="../../ServoControl/Interactive/Source/inter_slave.c"/>
+   <Watchpoint expression="gobject_table" name="gobject_table" radix="-1" linenumber="956" filename="../../ServoControl/Interactive/Source/inter_objaccess.c"/>
+  </Watches>
+ </Watch1>
+ <Watch2>
+  <Watches active="0" update="Never"/>
+ </Watch2>
+ <Watch3>
+  <Watches active="0" update="Never"/>
+ </Watch3>
+ <Watch4>
+  <Watches active="0" update="Never"/>
+ </Watch4>
+ <Files>
+  <SessionOpenFile windowGroup="DockEditLeft" x="23" y="615" useTextEdit="1" path="../../ServoControl/Auxiliary/Source/aux_hardware.c" left="0" top="575" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="7" y="29" useTextEdit="1" path="../main.c" left="0" top="7" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="106" useTextEdit="1" path="../../ServoControl/Application/Source/app_servo_user.c" left="0" top="38" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="32" y="2363" useTextEdit="1" path="../../ServoControl/Application/Source/app_servo_home.c" left="0" top="2295" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="30" y="393" useTextEdit="1" path="../../Misc/Include/misc_config.h" left="0" top="373" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="41" useTextEdit="1" path="../../Platform/Device/Source/hal_usb.c" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="41" useTextEdit="1" path="../../Platform/Device/Source/hal_predrive.c" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="16" y="189" useTextEdit="1" path="../../ServoControl/Auxiliary/Include/aux_hardware.h" left="0" top="148" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="2" y="224" useTextEdit="1" path="../../Platform/Application/Source/sev_fram_operate.c" left="0" top="156" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="26" y="189" useTextEdit="1" path="../../ServoControl/PosVelAlg/Source/pre_control_kernel.c" left="0" selected="1" top="162" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="17" y="23" useTextEdit="1" path="../../ServoControl/PosVelAlg/Include/pre_control_kernel.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="1818" useTextEdit="1" path="../../Platform/Driver/Source/drv_encoder.c" left="0" top="1786" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="86" y="381" useTextEdit="1" path="../../ServoControl/Application/Source/app_servo_schedule.c" left="0" top="338" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="822" useTextEdit="1" path="../../ServoControl/CurrentAlg/Source/cur_control_kernel.c" left="0" top="790" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="13" y="267" useTextEdit="1" path="../../ServoControl/CurrentAlg/Include/cur_control_kernel.h" left="0" top="223" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="4" y="29" useTextEdit="1" path="../../ServoControl/Application/Include/app_servo_schedule.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="25" y="25" useTextEdit="1" path="../../ServoControl/CurrentAlg/Source/cur_flux_phase_adjust.c" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="4" y="15" useTextEdit="1" path="../../ServoControl/CurrentAlg/Include/cur_flux_phase_adjust.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="10" y="24" useTextEdit="1" path="../../ServoControl/CurrentAlg/Include/cur_motor_params.h" left="0" top="18" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="39" y="60" useTextEdit="1" path="../../ServoControl/CurrentAlg/Source/cur_motor_params.c" left="0" top="60" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="10" useTextEdit="1" path="../../ServoControl/Interactive/Include/inter_memory_list.h" left="0" top="10" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="77" y="9651" useTextEdit="1" path="../../ServoControl/Interactive/Source/inter_objtable.c" left="10" top="9613" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="16" y="145" useTextEdit="1" path="../../ServoControl/Interactive/Include/inter_objtable.h" left="0" top="107" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="29" y="282" useTextEdit="1" path="../../ServoControl/Interactive/Source/inter_obj_opfunc.c" left="0" top="261" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="85" useTextEdit="1" path="../../ServoControl/Interactive/Include/inter_obj_opfunc.h" left="0" top="50" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="47" y="491" useTextEdit="1" path="../../ServoControl/Interactive/Source/inter_slave.c" left="0" top="470" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="10" y="1071" useTextEdit="1" path="../../ServoControl/StandardAlg/Source/std_math.c" left="0" top="1071" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="19" useTextEdit="1" path="../../ServoControl/Application/Source/app_servo_object.c" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="139" useTextEdit="1" path="../../ServoControl/StandardAlg/Include/std_vfloat.h" left="0" top="74" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="30" y="105" useTextEdit="1" path="../../Platform/Device/Include/hal_predrive.h" left="0" top="33" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="104" y="88" useTextEdit="1" path="../../Platform/Driver/Source/drv_8305R.c" left="0" top="38" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="../../ServoControl/Auxiliary/Source/aux_observer.c" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="24" y="1229" useTextEdit="1" path="../../ServoControl/StandardAlg/Source/std_vfloat.c" left="0" top="1198" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="45" y="489" useTextEdit="1" path="../../ServoControl/PosVelAlg/Source/vel_control_kernel.c" left="0" top="459" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="12" y="149" useTextEdit="1" path="../../ServoControl/PosVelAlg/Include/vel_control_kernel.h" left="2" top="84" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="396" useTextEdit="1" path="../../ServoControl/Auxiliary/Source/aux_alarm_management.c" left="0" top="349" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="13" y="224" useTextEdit="1" path="../../ServoControl/Application/Include/app_servo_user.h" left="0" top="197" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="55" useTextEdit="1" path="../../Platform/Device/Include/hal_pin.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="41" useTextEdit="1" path="../../Platform/Device/Source/hal_pin.c" left="0" top="3" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="../../Platform/Driver/Source/drv_pin.c" left="0" top="73" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="../../Platform/Device/Include/hal_pwm.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="18" y="195" useTextEdit="1" path="../../ServoControl/Application/Source/app_servo_driver.c" left="0" top="130" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="295" useTextEdit="1" path="../../ServoControl/Application/Source/app_servo_iotask.c" left="0" top="232" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="289" useTextEdit="1" path="../../hpm_sdk/app/Joint/hpm_sdk_localized_for_hpm6e00_joint/drivers/src/hpm_usb_drv.c" left="0" top="256" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="../../ServoControl/StandardAlg/Include/std_fft.h" left="0" top="15" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="34" y="302" useTextEdit="1" path="../../ServoControl/Application/Source/app_servo_fsm.c" left="0" top="259" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="10" useTextEdit="1" path="../../ServoControl/Application/Include/app_servo_iotask.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="17" y="851" useTextEdit="1" path="../../ServoControl/Interactive/Source/inter_objaccess.c" left="0" top="828" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="18" y="60" useTextEdit="1" path="../../ServoControl/Interactive/Include/inter_objaccess.h" left="0" top="12" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="9" y="99" useTextEdit="1" path="../../ServoControl/Interactive/Include/inter_slave.h" left="0" top="64" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="8" y="26" useTextEdit="1" path="../../Misc/Include/misc_basic.h" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="17" y="65" useTextEdit="1" path="../../ServoControl/Auxiliary/Include/aux_alarm_management.h" left="0" top="2" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="0" useTextEdit="1" path="../../ServoControl/Interactive/Source/inter_save_param.c" left="0" top="0" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="32" y="193" useTextEdit="1" path="../../Platform/Application/Source/app_virtual_memory.c" left="0" top="130" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="50" y="272" useTextEdit="1" path="../../ServoControl/PosVelAlg/Source/pos_control_kernel.c" left="0" top="226" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="19" y="231" useTextEdit="1" path="../../ServoControl/PosVelAlg/Include/pos_control_kernel.h" left="0" top="172" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="10" y="32" useTextEdit="1" path="../../Platform/Interface/Source/hal_interface.c" left="0" top="25" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="10" y="45" useTextEdit="1" path="../../Platform/Driver/Source/drv_sysctl.c" left="0" top="18" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="5" y="209" useTextEdit="1" path="../../hpm_sdk/board/hpm6e00_joint/board.c" left="0" top="209" codecName="Default"/>
+  <SessionOpenFile windowGroup="DockEditLeft" x="0" y="124" useTextEdit="1" path="../../hpm_sdk/app/Joint/hpm_sdk_localized_for_hpm6e00_joint/soc/HPM6E00/HPM6E80/toolchains/trap.c" left="0" top="99" codecName="Default"/>
+ </Files>
+ <EMStudioWindow activeProject="joint_core0 - hpm6e00_joint" fileDialogDefaultFilter="*.c;*.h" autoConnectTarget="J-Link" buildConfiguration="Debug" sessionSettings="" debugSearchFileMap="" fileDialogInitialDirectory="D:/JointProject/servojoint_6922/Platform/Device/Include" debugSearchPath="" autoConnectCapabilities="3199"/>
+</session>

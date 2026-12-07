@@ -1,0 +1,10 @@
+bootloader_6922  -- 关节和GSFD Mirco项目共用一个boot
+commjoint_6922   -- 关节通讯层代码
+servojoint_6922     --关节算法层代码
+
+StepperDriver.emProject -- SES 解决方案：一个 solution 内含三个 project（不是三个 solution）
+   boot_user - hpm6e00evk   启动项      project_directory=bootloader_6922/Project/Bootloader/segger_embedded_studio
+   joint_core1 - hpm6e00_joint  通讯核 CPU1  project_directory=commjoint_6922/Project/segger_embedded_studio
+   joint_core0 - hpm6e00_joint  控制核 CPU0  project_directory=servojoint_6922/Project/segger_embedded_studio
+   三个 project 内联在本文件里，靠 project_directory 保持各自相对路径，构建产物仍在各自 Output/Debug/Exe
+   emBuild -config Debug -project "joint_core0 - hpm6e00_joint" StepperDriver.emProject

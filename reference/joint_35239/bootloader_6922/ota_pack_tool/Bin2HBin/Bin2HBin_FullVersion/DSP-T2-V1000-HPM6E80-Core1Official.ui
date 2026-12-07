@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>400</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTreeWidget" name="treeWidget">
+     <column>
+      <property name="text">
+       <string>memberName</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>value</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>introduction</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>size</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>index</string>
+      </property>
+     </column>
+     <item>
+      <property name="text">
+       <string>fileHeadType</string>
+      </property>
+      <property name="text">
+       <string>0002</string>
+      </property>
+      <property name="text">
+       <string>文件头类型</string>
+      </property>
+      <property name="text">
+       <string>2</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <item>
+       <property name="text">
+        <string>fileMarkMessage</string>
+       </property>
+       <property name="text">
+        <string>0009</string>
+       </property>
+       <property name="text">
+        <string>文件标志信息</string>
+       </property>
+       <property name="text">
+        <string>2</string>
+       </property>
+       <property name="text">
+        <string>0</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>cFileIdType</string>
+       </property>
+       <property name="text">
+        <string>0001</string>
+       </property>
+       <property name="text">
+        <string>文件内容类型</string>
+       </property>
+       <property name="text">
+        <string>2</string>
+       </property>
+       <property name="text">
+        <string>1</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>cFileIdSubType</string>
+       </property>
+       <property name="text">
+        <string>0014</string>
+       </property>
+       <property name="text">
+        <string>文件内容子类型</string>
+       </property>
+       <property name="text">
+        <string>2</string>
+       </property>
+       <property name="text">
+        <string>2</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>fileDataSize</string>
+       </property>
+       <property name="text">
+        <string>0</string>
+       </property>
+       <property name="text">
+        <string>文件数据大小</string>
+       </property>
+       <property name="text">
+        <string>4</string>
+       </property>
+       <property name="text">
+        <string>3</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>cFileCreatTimeStamp</string>
+       </property>
+       <property name="text">
+        <string>00000000</string>
+       </property>
+       <property name="text">
+        <string>文件创建时间戳</string>
+       </property>
+       <property name="text">
+        <string>4</string>
+       </property>
+       <property name="text">
+        <string>4</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>deviceCheckCode</string>
+       </property>
+       <property name="text">
+        <string>000003E8</string>
+       </property>
+       <property name="text">
+        <string>设备校验码</string>
+       </property>
+       <property name="text">
+        <string>4</string>
+       </property>
+       <property name="text">
+        <string>5</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>cEarseBUnitSize</string>
+       </property>
+       <property name="text">
+        <string>00001000</string>
+       </property>
+       <property name="text">
+        <string>擦除块单元长度</string>
+       </property>
+       <property name="text">
+        <string>4</string>
+       </property>
+       <property name="text">
+        <string>6</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>saveAdress</string>
+       </property>
+       <property name="text">
+        <string>80153000</string>
+       </property>
+       <property name="text">
+        <string>存储地址</string>
+       </property>
+       <property name="text">
+        <string>4</string>
+       </property>
+       <property name="text">
+        <string>7</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>cLoadAddr</string>
+       </property>
+       <property name="text">
+        <string>01280000</string>
+       </property>
+       <property name="text">
+        <string>加载地址</string>
+       </property>
+       <property name="text">
+        <string>4</string>
+       </property>
+       <property name="text">
+        <string>8</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>cEntryAddr</string>
+       </property>
+       <property name="text">
+        <string>01280000</string>
+       </property>
+       <property name="text">
+        <string>入口地址</string>
+       </property>
+       <property name="text">
+        <string>4</string>
+       </property>
+       <property name="text">
+        <string>9</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>cDownloadCompMarkData</string>
+       </property>
+       <property name="text">
+        <string>0000000000000000</string>
+       </property>
+       <property name="text">
+        <string>下载文件完成标记信息</string>
+       </property>
+       <property name="text">
+        <string>8</string>
+       </property>
+       <property name="text">
+        <string>10</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>cDownloadCompMarkAddr</string>
+       </property>
+       <property name="text">
+        <string>00000000</string>
+       </property>
+       <property name="text">
+        <string>下载文件完成标记地址</string>
+       </property>
+       <property name="text">
+        <string>4</string>
+       </property>
+       <property name="text">
+        <string>11</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>fileDataCheckCode</string>
+       </property>
+       <property name="text">
+        <string>00000000</string>
+       </property>
+       <property name="text">
+        <string>文件数据检验码(CRC动态计算)</string>
+       </property>
+       <property name="text">
+        <string>2</string>
+       </property>
+       <property name="text">
+        <string>12</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>remarkMessage</string>
+       </property>
+       <property name="text">
+        <string>00000000</string>
+       </property>
+       <property name="text">
+        <string>备注信息</string>
+       </property>
+       <property name="text">
+        <string>128</string>
+       </property>
+       <property name="text">
+        <string>13</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>fileHeadCheckCode</string>
+       </property>
+       <property name="text">
+        <string>00000000</string>
+       </property>
+       <property name="text">
+        <string>文件头校验码</string>
+       </property>
+       <property name="text">
+        <string>2</string>
+       </property>
+       <property name="text">
+        <string>14</string>
+       </property>
+      </item>
+      <item>
+       <property name="text">
+        <string>ALL</string>
+       </property>
+       <property name="text">
+        <string>NULL</string>
+       </property>
+       <property name="text">
+        <string>全部大端写入，高位在左</string>
+       </property>
+       <property name="text">
+        <string>180</string>
+       </property>
+       <property name="text">
+        <string>15</string>
+       </property>
+      </item>
+     </item>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

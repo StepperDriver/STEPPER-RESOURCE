@@ -1,0 +1,74 @@
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:122 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ iLength =  4
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:127 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ strTemp =  "0002"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:130 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ qByteArrayTemp =  "\x00\x02"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:147 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ strTemp =  "67ff72fe"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 0    strTemp =  "0009"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:229 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+  qByteArrayTemp.count() =  2
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:230 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ m_addFileHead3_1.cFileMarkMessage[ 0 ] =  0
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:229 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+  qByteArrayTemp.count() =  2
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:230 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ m_addFileHead3_1.cFileMarkMessage[ 1 ] =  9
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 1    strTemp =  "0001"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:236 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+  qByteArrayTemp.count() =  2
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:238 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ m_addFileHead3_1.cFileIdType[ 0 ] =  0
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:236 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+  qByteArrayTemp.count() =  2
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:238 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ m_addFileHead3_1.cFileIdType[ 1 ] =  1
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 2    strTemp =  "0012"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 3    strTemp =  ""
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 4    strTemp =  "00000000"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 5    strTemp =  "00030001"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 6    strTemp =  "00001000"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 7    strTemp =  "00013000"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 8    strTemp =  "00000000"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:273 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+  7777qByteArrayTemp.count() =  4
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:274 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ m_addFileHead3_1.cLoadAddr[ 0 ] =  0
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:273 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+  7777qByteArrayTemp.count() =  4
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:274 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ m_addFileHead3_1.cLoadAddr[ 1 ] =  0
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:273 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+  7777qByteArrayTemp.count() =  4
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:274 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ m_addFileHead3_1.cLoadAddr[ 2 ] =  0
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:273 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+  7777qByteArrayTemp.count() =  4
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:274 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ m_addFileHead3_1.cLoadAddr[ 3 ] =  0
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 9    strTemp =  "00013000"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 10    strTemp =  "0"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 11    strTemp =  "0"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 12    strTemp =  "0"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 13    strTemp =  "0"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 14    strTemp =  "0"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:159 Function:void __thiscall MainWindow::byteArrayByString(const class QTreeWidget *)
+ 15    strTemp =  "NULL"
+2025-04-16 17:06:06 File:..\..\..\DriverStudio\App\fileConvetrTool\mainwindow.cpp Line:103 Function:void __thiscall MainWindow::on_pushButton_write_clicked(void)
+ m_filePath =  "D:/MyJoint_Git_6922/BootLoader/ota_pack_tool/joint_core0"
