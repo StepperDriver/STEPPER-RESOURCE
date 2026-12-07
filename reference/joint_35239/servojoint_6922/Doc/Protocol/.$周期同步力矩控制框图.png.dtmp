@@ -1,0 +1,111 @@
+<mxfile host="Electron" modified="2025-04-09T06:49:10.585Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/22.0.3 Chrome/114.0.5735.289 Electron/25.8.4 Safari/537.36" etag="qKPs05L1DQKF6O4Bdn0S" version="22.0.3" type="device">
+  <diagram name="第 1 页" id="ULVuUiyq-K-t5lX5Knxb">
+    <mxGraphModel dx="989" dy="600" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="3300" pageHeight="4681" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="1" source="gYBGIKXfIDPDD_5DgWyi-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="164.4545454545455" y="349.28787878787887" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="1" source="gYBGIKXfIDPDD_5DgWyi-4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="161" y="389.5" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="363" y="389.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="gYBGIKXfIDPDD_5DgWyi-4" target="gYBGIKXfIDPDD_5DgWyi-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-4" value="+" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="344" y="330.5" width="37" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-5" value="目标力矩0x6071" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="150.5" y="317.5" width="113" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-6" value="力矩偏置0x60B2" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="158" y="360.5" width="98" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="gYBGIKXfIDPDD_5DgWyi-8" target="gYBGIKXfIDPDD_5DgWyi-18">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="528.0909090909092" y="349.28787878787887" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-8" value="限幅函数" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="425" y="325" width="72" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="1" source="gYBGIKXfIDPDD_5DgWyi-8">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="162.63636363636374" y="421.409090909091" as="targetPoint" />
+            <mxPoint x="425" y="421.5" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="461" y="421.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-10" value="最大力矩0x6072" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="146" y="397.5" width="119" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="163" y="484" as="targetPoint" />
+            <mxPoint x="668" y="484.25" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-36" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="gYBGIKXfIDPDD_5DgWyi-13" target="gYBGIKXfIDPDD_5DgWyi-35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-13" value="控制函数" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="666" y="306" width="72" height="259" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.166;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="gYBGIKXfIDPDD_5DgWyi-18" target="gYBGIKXfIDPDD_5DgWyi-13">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="651.217391304348" y="348.63043478260875" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-18" value="乘法器" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="544" y="325" width="72" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-19" value="指令极性0x607E" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="141.5" y="431" width="131" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="163" y="513" as="targetPoint" />
+            <mxPoint x="668" y="513" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="161" y="542" as="targetPoint" />
+            <mxPoint x="666" y="542" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-29" value="电机最大速度0x6080" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="150.5" y="461" width="131" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-30" value="力矩加速度0x6087" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="146" y="486" width="131" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-31" value="快速停止指令操作码0x605A" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="150.5" y="516" width="168.5" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="163" y="456" as="targetPoint" />
+            <mxPoint x="579.86" y="373" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="580" y="457" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gYBGIKXfIDPDD_5DgWyi-35" value="力矩控制" style="whiteSpace=wrap;html=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="794" y="405.5" width="72" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

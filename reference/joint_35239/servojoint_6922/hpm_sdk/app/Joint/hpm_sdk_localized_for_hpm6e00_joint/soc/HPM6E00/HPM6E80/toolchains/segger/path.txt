@@ -1,0 +1,1 @@
+$(ProjectDir)..\..\..\hpm_sdk\app\Joint\hpm_sdk_localized_for_hpm6e00_joint/soc/HPM6E00/HPM6E80/toolchains/segger/ram.icf

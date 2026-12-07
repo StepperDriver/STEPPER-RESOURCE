@@ -1,0 +1,44 @@
+ADC模块：
+HALL_U_OUT ADC0 IN07   PF15
+HALL_V_OUT ADC2 IN00   PF27
+VBUS             ADC3 IN02   PF21
+AIN1              ADC3 IN01   PF26
+
+PWMV2模块   PWM1:
+
+PWM1.P0       PC08  pwm_channel_0  pwm_counter_0
+PWM1.P1       PC09  pwm_channel_1
+
+PWM1.P2       PC10  pwm_channel_2  pwm_counter_1
+PWM1.P3       PC11  pwm_channel_3
+
+PWM1.P4       PC12  pwm_channel_4  pwm_counter_2
+PWM1.P5       PC13  pwm_channel_5
+
+cmp 0~15 are used for counter module
+cmp 16~24 are used for others 
+
+cmp16	selection0	update->first compare
+cmp17	selection1	update->second compare
+cmp18      position interrupt compare value
+
+compare1 form calculate module = (reload / 2 + duty/2)
+compare1 form calculate module = (reload / 2 - duty/2)
+
+
+Encoder Module
+Motor: IC_MU
+SPI4_CLK    PD04
+SPI4_NCS   PD05
+SPI4_MISO PD06
+SPI4_MOSI PD07
+
+TAIL: IC_MU150
+SPI5_CLK    PD10
+SPI5_NCS   PD11
+SPI5_MISO PD12
+SPI5_MOSI PD13
+
+
+
+

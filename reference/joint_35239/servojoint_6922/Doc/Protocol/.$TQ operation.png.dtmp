@@ -1,0 +1,84 @@
+<mxfile host="Electron" modified="2025-04-09T04:05:35.331Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/22.0.3 Chrome/114.0.5735.289 Electron/25.8.4 Safari/537.36" etag="5yydSgw_LRClpoDUUxAw" version="22.0.3" type="device">
+  <diagram name="第 1 页" id="RgUOTy734Sg_kmZxKsNA">
+    <mxGraphModel dx="1195" dy="725" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="3300" pageHeight="4681" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kLE1tdGNy_76MS79z4qT-1" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="233" y="437" as="sourcePoint" />
+            <mxPoint x="235" y="195" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-2" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="201" y="426" as="sourcePoint" />
+            <mxPoint x="688" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-3" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="303" y="426" as="sourcePoint" />
+            <mxPoint x="381" y="294" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-4" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="381" y="294" as="sourcePoint" />
+            <mxPoint x="561" y="294" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-5" value="" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="644" y="430" as="sourcePoint" />
+            <mxPoint x="561" y="294" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-6" value="time" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="640" y="433" width="41" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-7" value="torque&lt;br&gt;0.1%" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="162" y="181" width="52" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-8" value="" style="endArrow=none;dashed=1;html=1;dashPattern=1 3;strokeWidth=2;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="236" y="295" as="sourcePoint" />
+            <mxPoint x="383" y="295" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="kLE1tdGNy_76MS79z4qT-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="233.79999999999995" y="295.4000000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-10" value="" style="shape=curlyBracket;whiteSpace=wrap;html=1;rounded=1;flipH=1;labelPosition=right;verticalLabelPosition=middle;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="203" y="235" width="20" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-11" value="目标力矩 0x6071" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="100" y="235" width="123" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-12" value="+" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="149" y="274" width="25" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-13" value="速力矩偏置 0x60B2" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="93" y="325" width="123" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-14" value="" style="endArrow=classic;html=1;rounded=0;exitX=-0.031;exitY=0.156;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="kLE1tdGNy_76MS79z4qT-15">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="300" y="218" as="sourcePoint" />
+            <mxPoint x="353" y="338" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-15" value="力矩加速度 0x6087" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="397" y="361" width="121" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="kLE1tdGNy_76MS79z4qT-18" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="526" y="369" as="sourcePoint" />
+            <mxPoint x="591" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

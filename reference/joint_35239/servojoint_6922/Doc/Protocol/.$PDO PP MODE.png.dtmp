@@ -1,0 +1,580 @@
+<mxfile host="Electron" modified="2025-04-09T01:48:34.528Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/22.0.3 Chrome/114.0.5735.289 Electron/25.8.4 Safari/537.36" etag="Ho6s19zCnM78u206ccAo" version="22.0.3" type="device">
+  <diagram name="第 1 页" id="xmDFy6tX6usaIREiaiub">
+    <mxGraphModel dx="2607" dy="1582" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="3300" pageHeight="4681" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-1" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="216" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-2" value="关闭远程节点" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-1" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-3" value="00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-1" vertex="1">
+          <mxGeometry x="386" width="131" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-5" value="02 01" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-1" vertex="1">
+          <mxGeometry x="517" width="253" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-7" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="266" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-8" value="复位节点" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-7" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-9" value="00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-7" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-10" value="701" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-7" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-11" value="82 01" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-7" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-12" value="00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-7" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-13" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="366" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-14" value="设置轮廓速度为174762pulse/s" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-13" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-15" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-13" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-16" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-13" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-17" value="23 81 60 00 AA AA 02 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-13" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-18" value="60 81 60 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-13" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-19" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="416" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-20" value="设置结束速度为0pulse/s" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-19" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-21" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-19" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-22" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-19" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-23" value="23 82 60 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-19" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-24" value="60 82 60 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-19" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-25" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="466" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-26" value="设置加速度为65536pulse/s^2" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-25" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-27" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-25" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-28" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-25" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-29" value="23 83 60 00 00 00 01 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-25" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-30" value="60 83 60 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-25" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-31" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="516" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-32" value="设置减（加加）速度为65536pulse/s^2（pulse/s^3）" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-31" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-33" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-31" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-34" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-31" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-35" value="23 84 60 00 00 00 01 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-31" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-36" value="60 84 60 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-31" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-37" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="565" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-38" value="关闭同步发生器" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-37" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-39" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-37" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-40" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-37" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-41" value="23 05 10 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-37" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-42" value="60 05 10 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-37" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-43" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="615" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-44" value="通讯周期设置为1000us" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-43" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-45" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-43" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-46" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-43" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-47" value="23 06 10 00 E8 03 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-43" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-48" value="60 06 10 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-43" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-49" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="665" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-50" value="关闭TxPDO1" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-49" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-51" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-49" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-52" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-49" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-53" value="23 00 18 01 81 01 00 80" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-49" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-54" value="60 00 18 01 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-49" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-55" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="715" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-56" value="设置传输类型（1个SYNC发送一次）" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-55" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-57" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-55" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-58" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-55" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-59" value="23 00 18 02 01 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-55" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-60" value="60 00 18 02 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-55" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-61" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="765" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-62" value="清除原有映射" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-61" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-63" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-61" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-64" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-61" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-65" value="2F 00 1A 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-61" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-66" value="60 00 1A 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-61" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-67" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="814" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-68" value="将0x1A00 0x01映射为状态字" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-67" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-69" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-67" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-70" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-67" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-71" value="23 00 1A 01 10 00 41 60" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-67" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-72" value="60 00 1A 01 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-67" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-73" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="191" width="770" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-74" value="步骤" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-73" vertex="1">
+          <mxGeometry width="386" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-75" value="COB-ID" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-73" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-76" value="报文" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-73" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-78" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="316" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-79" value="设置运行模式为轮廓位置模式：0x6060写1" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-78" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-80" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-78" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-81" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-78" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-82" value="2F 60 60 00 01 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-78" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-83" value="60 60 60 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-78" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-84" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="864" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-85" value="将0x1A00 0x02映射为实际位置" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-84" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-86" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-84" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-87" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-84" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-88" value="23 00 1A 02 20 00 64 60" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-84" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-89" value="60 00 1A 02 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-84" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-90" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="914" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-91" value="写入映射数量2" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-90" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-92" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-90" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-93" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-90" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-94" value="2F 00 1A 00 02 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-90" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-95" value="60 00 1A 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-90" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-96" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="964" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-97" value="开启TxPDO1" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-96" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-98" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-96" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-99" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-96" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-100" value="23 00 18 01 81 01 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-96" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-101" value="60 00 18 01 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-96" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-102" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1013" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-103" value="关闭RxPDO1" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-102" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-104" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-102" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-105" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-102" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-106" value="23 00 14 01 01 02 00 80" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-102" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-107" value="60 00 14 01 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-102" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-108" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1063" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-109" value="设置传输类型（1个SYNC发送一次）" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-108" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-110" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-108" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-111" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-108" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-112" value="23 00 16 02 01 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-108" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-113" value="60 00 16 02 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-108" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-114" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1113" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-115" value="清除原有映射" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-114" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-116" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-114" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-117" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-114" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-118" value="2F 00 16 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-114" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-119" value="60 00 16 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-114" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-120" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1162" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-121" value="将0x1600 0x01映射为控制字" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-120" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-122" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-120" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-123" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-120" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-124" value="23 00 16 01 10 00 40 60" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-120" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-125" value="60 00 16 01 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-120" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-126" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1212" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-127" value="将0x1600 0x02映射为目标位置" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-126" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-128" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-126" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-129" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-126" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-130" value="23 00 16 02 20 00 7A 60" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-126" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-131" value="60 00 16 02 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-126" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-132" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1262" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-133" value="写入映射数量2" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-132" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-134" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-132" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-135" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-132" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-136" value="2F 00 16 00 02 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-132" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-137" value="60 00 16 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-132" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-138" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1312" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-139" value="开启RxPDO1" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-138" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-140" value="601" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-138" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-141" value="581" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-138" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-142" value="23 00 14 01 01 02 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-138" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-143" value="60 00 14 01 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-138" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-144" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1362" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-145" value="开启远程节点" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-144" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-146" value="00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-144" vertex="1">
+          <mxGeometry x="386" width="131" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-147" value="01 01" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-144" vertex="1">
+          <mxGeometry x="517" width="253" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-148" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1412" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-149" value="发送同步帧" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-148" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-150" value="080" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-148" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-151" value="181" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-148" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-152" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-148" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-153" value="70 02 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-148" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-158" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1462" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-159" value="RxPDO报文将关节设置为ready to switch" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-158" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-160" value="201" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-158" vertex="1">
+          <mxGeometry x="386" width="131" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-161" value="06 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-158" vertex="1">
+          <mxGeometry x="517" width="253" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-162" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1512" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-163" value="发送同步帧" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-162" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-164" value="080" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-162" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-165" value="181" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-162" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-166" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-162" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-167" value="70 02 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-162" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-168" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1562" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-169" value="RxPDO报文将关节设置为switch on" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-168" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-170" value="201" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-168" vertex="1">
+          <mxGeometry x="386" width="131" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-171" value="07 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-168" vertex="1">
+          <mxGeometry x="517" width="253" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-172" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1612" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-173" value="发送同步帧" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-172" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-174" value="080" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-172" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-175" value="181" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-172" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-176" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-172" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-177" value="31 02 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-172" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-178" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1662" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-179" value="RxPDO报文将关节设置为operation" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-178" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-180" value="201" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-178" vertex="1">
+          <mxGeometry x="386" width="131" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-181" value="0F 00 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-178" vertex="1">
+          <mxGeometry x="517" width="253" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-182" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1712" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-183" value="发送同步帧" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-182" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-184" value="080" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-182" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-185" value="181" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-182" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-186" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-182" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-187" value="33 02 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-182" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-188" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1762" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-189" value="RxPDO报文触发指令并将目标位置设置为393316pulse" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-188" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-190" value="201" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-188" vertex="1">
+          <mxGeometry x="386" width="131" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-191" value="1F 00 00 00 06 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-188" vertex="1">
+          <mxGeometry x="517" width="253" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-192" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="297" y="1812" width="770" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-193" value="发送同步帧" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-192" vertex="1">
+          <mxGeometry width="386" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-194" value="080" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-192" vertex="1">
+          <mxGeometry x="386" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-195" value="181" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-192" vertex="1">
+          <mxGeometry x="386" y="25" width="131" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-196" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-192" vertex="1">
+          <mxGeometry x="517" width="253" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="5UJv0FHEB4CSG4b_faXd-197" value="37 06 00 00 00 00" style="rounded=0;whiteSpace=wrap;html=1;" parent="5UJv0FHEB4CSG4b_faXd-192" vertex="1">
+          <mxGeometry x="517" y="25" width="253" height="25" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
