@@ -1,0 +1,6 @@
+# SEGGER Embedded Studio build output
+/Output/
+*.o
+*.elf
+*.hex
+*.map

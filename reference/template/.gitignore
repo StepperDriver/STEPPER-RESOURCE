@@ -1,0 +1,17 @@
+# SEGGER Embedded Studio build output - never commit
+Output/
+
+# AI chat session exports - local only
+.chat/
+
+# VS Code personal settings/tasks - local only
+.vscode/
+
+# Build artifacts
+*.o
+*.d
+*.elf
+*.hex
+*.map
+*.asm
+*.lst

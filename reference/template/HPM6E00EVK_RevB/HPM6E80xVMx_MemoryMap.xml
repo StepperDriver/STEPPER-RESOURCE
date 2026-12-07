@@ -1,0 +1,5 @@
+<!DOCTYPE Board_Memory_Definition_File>
+<root name="HPM6E80xVMx">
+  <MemorySegment name="RAM1" start="0x01180000" size="0x001C0000" access="Read/Write" />
+  <MemorySegment name="FLASH1" start="0x80003000" size="0x10000000" access="ReadOnly" />
+</root>
