@@ -1,0 +1,18 @@
+--- ecatslv.c	2024-09-04 14:17:45.031822100 +0800
++++ ecatslv.c	2024-09-02 14:42:49.502617300 +0800
+@@ -270,6 +270,7 @@
+     UINT32 u32Mask = 0;
+     HW_EscReadDWord(u32Mask, ESC_AL_EVENTMASK_OFFSET);
+     u32Mask &= (UINT32)intMask;
++    u32Mask &= ~(SYNC0_EVENT | SYNC1_EVENT); /* mask Sync0\Sync1 for PDI IRQ, because there are independent Sync0\Sync1 IRQ */
+ 
+ 
+ 
+@@ -290,6 +291,7 @@
+     UINT32 u32Mask = 0;
+     HW_EscReadDWord(u32Mask, ESC_AL_EVENTMASK_OFFSET);
+     u32Mask |= (UINT32)intMask;
++    u32Mask &= ~(SYNC0_EVENT | SYNC1_EVENT); /* mask Sync0\Sync1 for PDI IRQ, because there are independent Sync0\Sync1 IRQ */
+ 
+ 
+     DISABLE_ESC_INT();

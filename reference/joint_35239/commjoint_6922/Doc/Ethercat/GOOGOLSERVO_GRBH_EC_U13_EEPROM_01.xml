@@ -1,0 +1,1518 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EtherCATInfo xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="EtherCATInfo.xsd" Version="1.6">
+	<Vendor>
+		<Id>#x6B5</Id>
+		<Name>GOOGOL SERVO Drive Technology Co., Ltd.</Name>
+		<ImageData16x14>424D9203000000000000B202000028000000100000000E00000001000800000000000000000025160000251600009F0000009F000000FEFEFEFFFFFFFFFFF8F7FCFFE8E5F6FFE7E4F6FFE8E6F6FFFAF9FDFFFAFAFDFFEAE8F7FFEDEBF8FFFFFFFEFFEFEEF9FF7C6FD0FF4632BDFF4632BEFF4531BDFF5341C2FFC2BCE9FF4835BEFF4532BDFF432EBCFF7869CEFFF8F8FCFFFFFFFDFFAFA7E2FF3B26BAFF3824B9FF3924B9FF3823B9FF4D3BC0FF8478D2FF4330BCFF422FBCFF402CBBFF7F73D1FFFCFCFEFFFDFDFDFFECEBF9FFDFDDF5FFDFDCF4FFDFDCF3FFE3E0F5FFEDEDFAFFEBEAFAFFEBEBFAFFEAEAFAFFF1F0FAFFF0E8E8FFC29A95FFC9A49FFFFAF6F6FFFFFEFEFFFDFBF9FFF9F5F3FFD3B6B2FFC9A6A1FFC9A5A0FFC8A4A0FFDCC6C3FFFDFBFBFFDECAC8FF87372FFF9F5F59FFF9F6F6FFF3ECECFFAC7670FFB1807BFFA0635CFF7F2921FF812C24FF8A3D35FFDAC3C0FFDAC3C1FF87362EFFA86E68FFEBDFDDFF8B3D36FFA46861FFDBC6C3FFA46862FF9B5953FF9C5B54FF96514BFF833028FFBA8D89FFDCC7C5FF883931FF9B5952FFE6D6D4FFEDE1E0FFD6BBB8FF883830FFA9716CFFEFE5E4FFE9DBD9FFE5D5D4FFE6D7D6FFD4B9B7FFB88A86FFE7DBDAFF90463FFF843129FF8D4039FF8E433CFF8B3E37FFA0625BFF98554EFF914740FF8D413AFFCBABA8FFFAF8F8FFB3817CFF822F27FF9E5F59FF893A32FF822F26FF9C5C55FFF4ECECFFD4B9B6FFD0B2AFFFD0B3B0FFD1B3B0FFDAC4C1FFD2B5B2FFD0B3AFFFD2B5B1FFECE1E0FFDAC7C5FFDCC9C7FFDDCAC7FFDECCCAFFDFCDCBFFE0CECCFFD8C2BFFFDBC7C4FFE5D6D4FFDCC9C6FFDECDCAFFDDCBC9FFE0D0CEFFCFB6B2FFD4BBB8FFD3BBB8FFD1B8B5FFD3BAB7FFD2B9B7FFCEB1AEFFCFB4B1FFD2B8B5FFD3BBB9FFD6C0BDFFD9C5C2FFD8C3C0FFDAC6C4FFFBFAF9FFFCFBFBFFFCFBFAFFFEFDFDFFFDFCFCFF9A3B3B9B9C3B9D9E9E9B9E9E9E9E9B9D8C8D8E8F9091929382949596979698997F808182838485868788858988858A8B007576777778797A7B77777C7D7E01016E6F5370705353717273707070745D0163646566676853696A646B6B6C536D0155565758595A5B5C5D5E5F606146620148494A3B014B4C4D4E4F5051525354013C3D3E3F0140414243444545454647012F3031320133343536373738393A3B0124252627282727292A2B2C2C2C2D2E011718191A1B1B1C1D1E1F201F1F2122230A0B0C0D0E0E0F10110C120F1314151600010203040404050607080404040900</ImageData16x14>
+	</Vendor>
+	<Descriptions>
+		<Groups>
+			<Group>
+				<Type>GRBH</Type>
+				<Name>GOOGOLSERVO Joint Slaves</Name>
+				<ImageData16x14>424DD6020000000000003600000028000000100000000E0000000100180000000000A0020000120B0000120B00000000000000000000FDFFFCFFFFFEFFFEFFFFFDFFFFF9FCFFFCFEF5FCFFF5FDFDFFFFFEFFFDFCFEFAFFFFFDFFFFFAFFFFFCFFFDFFFFFAFEFFFDFFFCF9FDF8FFFFFFFCFAFAFFFFFEF0F1EFC6CECDC3CAC7CACAC4CFCCC7EEEEEEFFFEFFFEFEFEFFFFFFF9FBFBF9FEFDFDFFFBFDFFFBF6FAF4EBF0E7A6AD9E6F79695A6359434B4144443849493D5F675D9DA89EEFFBEFF5FEF4FDFFFCFDFFFEFCFFFAFDFFFBD8DBD2676E5F5D6651414D371C2717232A1D464737232414091205243123798978EAF7E9FAFEF9FEFEFEFBFFFFFCFFFDCBC8C34746383D432C565E474751413F483B373A2B3233233034281A24143A46349BA598FCFEFEFFFDFFFAFCFCFFFFFEB3ADA64640335C5B465F624C7D8477D2D7CED7D8CE86867A24261A393E2F3A432F6B7263E3E3E3FFFDFFFFFFFBFFFFF9948B82534C3D47442F5D5E4AFBFAF0FFFFFCFFFFFEFAF7F328261E020400303722525845C3C0BBFFFDFEFFFDF9DFDBD6787168484334696951777963F1F1E5FFFFFBFFFFFEF1F2F02E31280E13042D36213C422FC6C3BEFFFEFFFFFDFFE4DEDF87847F9B9E8F868F756D765B868C75BFC5B4CCD4CA838E864B584A4353413E4D382934246B6969FDF6FDFFFDFFFBF8FA8D8E8A7D847795A08C99A68E6C735E3E4838384743233633495D51475A49435643556155999B9CFFFDFFFBFDFDFDFFFEE2E6E17E827CA0A89E9DA59B81897F6F7C7A495C693D546333474832433A546054D7E0D6FAFFFEF9FFFEFFFFFFFFFFFEFAFBF9E3E7E2A9ACAAA3A7A28F938D7E8A8C4D6375536B7F3B4E537D8B87EFF7F0FBFFFBF9FEFCFAFFFFFFF9FDFFF4F7FCF8F7F4F5F3E9EAE8DCDCD6BDBBB0A5A9A4778797738798CCDDE0F6FFFCFBFFFAFFFFFCFFFEFEFFFCFEFFF5FDF3E4E8E6E0E1DFDDDCD8D6D5FFFFFAFFFFF4FFFFF8EFFDFFEAFDFFF1FFFFF8FFFCFCFDF9FFFFFEFFFDFFFFFDFF</ImageData16x14>
+			</Group>
+		</Groups>
+		<Devices>
+			<Device Physics="YY">
+				<Type ProductCode="#x0140758E" RevisionNo="#x00000001">GRBH CiA402 Motion Control 01</Type>
+				<Name>GRBH CiA402 Motion Control</Name>
+				<Info>
+					<StateMachine>
+						<Timeout>
+							<PreopTimeout>2000</PreopTimeout>
+							<SafeopOpTimeout>9000</SafeopOpTimeout>
+							<BackToInitTimeout>5000</BackToInitTimeout>
+							<BackToSafeopTimeout>200</BackToSafeopTimeout>
+						</Timeout>
+					</StateMachine>
+					<Mailbox>
+						<Timeout>
+							<RequestTimeout>100</RequestTimeout>
+							<ResponseTimeout>2000</ResponseTimeout>
+						</Timeout>
+					</Mailbox>
+					<EtherCATController>
+						<DpramSize>61440</DpramSize>
+						<SmCount>8</SmCount>
+						<FmmuCount>8</FmmuCount>
+					</EtherCATController>
+					<IdentificationReg134>true</IdentificationReg134>
+				</Info>
+				<GroupType>GRBH</GroupType>
+				<Profile>
+					<ChannelInfo>
+						<ProfileNo>402</ProfileNo>
+						<AddInfo>2</AddInfo>
+					</ChannelInfo>
+					<ChannelInfo>
+						<ProfileNo>402</ProfileNo>
+						<AddInfo>0</AddInfo>
+					</ChannelInfo>
+					<Dictionary>
+						<DataTypes>
+							<DataType>
+								<Name>STRING(3)</Name>
+								<BitSize>24</BitSize>
+							</DataType>
+							<DataType>
+								<Name>STRING(11)</Name>
+								<BitSize>88</BitSize>
+							</DataType>
+							<DataType>
+								<Name>USINT</Name>
+								<BitSize>8</BitSize>
+							</DataType>
+							<DataType>
+								<Name>UDINT</Name>
+								<BitSize>32</BitSize>
+							</DataType>
+							<DataType>
+								<Name>UINT</Name>
+								<BitSize>16</BitSize>
+							</DataType>
+							<DataType>
+								<Name>ULINT</Name>
+								<BitSize>64</BitSize>
+							</DataType>
+							<DataType>
+								<Name>BOOL</Name>
+								<BitSize>1</BitSize>
+							</DataType>
+							<DataType>
+								<Name>DT1018</Name>
+								<BitSize>144</BitSize>
+								<SubItem>
+									<SubIdx>0</SubIdx>
+									<Name>SubIndex 000</Name>
+									<Type>USINT</Type>
+									<BitSize>8</BitSize>
+									<BitOffs>0</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>1</SubIdx>
+									<Name>Vendor ID</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>16</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>2</SubIdx>
+									<Name>Product Code</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>48</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>3</SubIdx>
+									<Name>Revision Number</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>80</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>4</SubIdx>
+									<Name>Serial number</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>112</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+							</DataType>
+							<DataType>
+								<Name>DT10F1</Name>
+								<BitSize>64</BitSize>
+								<SubItem>
+									<SubIdx>0</SubIdx>
+									<Name>SubIndex 000</Name>
+									<Type>USINT</Type>
+									<BitSize>8</BitSize>
+									<BitOffs>0</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>1</SubIdx>
+									<Name>Local Error Reaction</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>16</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>2</SubIdx>
+									<Name>Sync Error Counter Limit</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>48</BitOffs>
+									<Flags>
+										<Access>rw</Access>
+									</Flags>
+								</SubItem>
+							</DataType>
+							<DataType>
+								<Name>DT1C00ARR</Name>
+								<BaseType>USINT</BaseType>
+								<BitSize>32</BitSize>
+								<ArrayInfo>
+									<LBound>1</LBound>
+									<Elements>4</Elements>
+								</ArrayInfo>
+							</DataType>
+							<DataType>
+								<Name>DT1C00</Name>
+								<BitSize>48</BitSize>
+								<SubItem>
+									<SubIdx>0</SubIdx>
+									<Name>SubIndex 000</Name>
+									<Type>USINT</Type>
+									<BitSize>8</BitSize>
+									<BitOffs>0</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<Name>Elements</Name>
+									<Type>DT1C00ARR</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>16</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+							</DataType>
+							<DataType>
+								<Name>DT1C12ARR</Name>
+								<BaseType>UINT</BaseType>
+								<BitSize>16</BitSize>
+								<ArrayInfo>
+									<LBound>1</LBound>
+									<Elements>2</Elements>
+								</ArrayInfo>
+							</DataType>
+							<DataType>
+								<Name>DT1C12</Name>
+								<BitSize>32</BitSize>
+								<SubItem>
+									<SubIdx>0</SubIdx>
+									<Name>SubIndex 000</Name>
+									<Type>USINT</Type>
+									<BitSize>8</BitSize>
+									<BitOffs>0</BitOffs>
+									<Flags>
+										<Access WriteRestrictions="PreOP">rw</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<Name>Elements</Name>
+									<Type>DT1C12ARR</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>16</BitOffs>
+									<Flags>
+										<Access WriteRestrictions="PreOP">rw</Access>
+									</Flags>
+								</SubItem>
+							</DataType>
+							<DataType>
+								<Name>DT1C13ARR</Name>
+								<BaseType>UINT</BaseType>
+								<BitSize>16</BitSize>
+								<ArrayInfo>
+									<LBound>1</LBound>
+									<Elements>2</Elements>
+								</ArrayInfo>
+							</DataType>
+							<DataType>
+								<Name>DT1C13</Name>
+								<BitSize>32</BitSize>
+								<SubItem>
+									<SubIdx>0</SubIdx>
+									<Name>SubIndex 000</Name>
+									<Type>USINT</Type>
+									<BitSize>8</BitSize>
+									<BitOffs>0</BitOffs>
+									<Flags>
+										<Access WriteRestrictions="PreOP">rw</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<Name>Elements</Name>
+									<Type>DT1C13ARR</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>16</BitOffs>
+									<Flags>
+										<Access WriteRestrictions="PreOP">rw</Access>
+									</Flags>
+								</SubItem>
+							</DataType>
+							<DataType>
+								<Name>DT1C32</Name>
+								<BitSize>488</BitSize>
+								<SubItem>
+									<SubIdx>0</SubIdx>
+									<Name>SubIndex 000</Name>
+									<Type>USINT</Type>
+									<BitSize>8</BitSize>
+									<BitOffs>0</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>1</SubIdx>
+									<Name>Synchronization Type</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>16</BitOffs>
+									<Flags>
+										<Access WriteRestrictions="PreOP">rw</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>2</SubIdx>
+									<Name>Cycle Time</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>32</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>4</SubIdx>
+									<Name>Synchronization Types supported</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>96</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>5</SubIdx>
+									<Name>Minimum Cycle Time</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>112</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>6</SubIdx>
+									<Name>Calc and Copy Time</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>144</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>8</SubIdx>
+									<Name>Get Cycle Time</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>208</BitOffs>
+									<Flags>
+										<Access>rw</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>9</SubIdx>
+									<Name>Delay Time</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>224</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>10</SubIdx>
+									<Name>Sync0 Cycle Time</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>256</BitOffs>
+									<Flags>
+										<Access>rw</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>11</SubIdx>
+									<Name>SM-Event Missed</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>288</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>12</SubIdx>
+									<Name>Cycle Time Too Small</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>304</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>13</SubIdx>
+									<Name>Shift Time Too Short Counter</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>320</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>32</SubIdx>
+									<Name>Sync Error</Name>
+									<Type>BOOL</Type>
+									<BitSize>1</BitSize>
+									<BitOffs>480</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+							</DataType>
+							<DataType>
+								<Name>DT1C33</Name>
+								<BitSize>488</BitSize>
+								<SubItem>
+									<SubIdx>0</SubIdx>
+									<Name>SubIndex 000</Name>
+									<Type>USINT</Type>
+									<BitSize>8</BitSize>
+									<BitOffs>0</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>1</SubIdx>
+									<Name>Synchronization Type</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>16</BitOffs>
+									<Flags>
+										<Access WriteRestrictions="PreOP">rw</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>2</SubIdx>
+									<Name>Cycle Time</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>32</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>4</SubIdx>
+									<Name>Synchronization Types supported</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>96</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>5</SubIdx>
+									<Name>Minimum Cycle Time</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>112</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>6</SubIdx>
+									<Name>Calc and Copy Time</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>144</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>8</SubIdx>
+									<Name>Get Cycle Time</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>208</BitOffs>
+									<Flags>
+										<Access>rw</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>9</SubIdx>
+									<Name>Delay Time</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>224</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>10</SubIdx>
+									<Name>Sync0 Cycle Time</Name>
+									<Type>UDINT</Type>
+									<BitSize>32</BitSize>
+									<BitOffs>256</BitOffs>
+									<Flags>
+										<Access>rw</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>11</SubIdx>
+									<Name>SM-Event Missed</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>288</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>12</SubIdx>
+									<Name>Cycle Time Too Small</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>304</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>13</SubIdx>
+									<Name>Shift Time Too Short Counter</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>320</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>32</SubIdx>
+									<Name>Sync Error</Name>
+									<Type>BOOL</Type>
+									<BitSize>1</BitSize>
+									<BitOffs>480</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+							</DataType>
+							<DataType>
+								<Name>DT6099</Name>
+								<BitSize>80</BitSize>
+								<SubItem>
+								  <SubIdx>0</SubIdx>
+								  <Name>SubIndex 000</Name>
+								  <Type>USINT</Type>
+								  <BitSize>8</BitSize>
+								  <BitOffs>0</BitOffs>
+								  <Flags>
+									<Access>ro</Access>
+								  </Flags>
+								</SubItem>
+								<SubItem>
+								  <SubIdx>1</SubIdx>
+								  <Name>Speed during search for switch</Name>
+								  <Type>UDINT</Type>
+								  <Comment LcId="1033">Speed during search for switch.</Comment>
+								  <BitSize>32</BitSize>
+								  <BitOffs>16</BitOffs>
+								  <Flags>
+									<Access>rw</Access>
+									<Backup>1</Backup>
+								  </Flags>
+								</SubItem>
+								<SubItem>
+								  <SubIdx>2</SubIdx>
+								  <Name>Speed during search for zero</Name>
+								  <Type>UDINT</Type>
+								  <Comment LcId="1033">Speed during search for zero.</Comment>
+								  <BitSize>32</BitSize>
+								  <BitOffs>48</BitOffs>
+								  <Flags>
+									<Access>rw</Access>
+									<Backup>1</Backup>
+								  </Flags>
+								</SubItem>
+							  </DataType>
+							<DataType>
+								<Name>DTF000</Name>
+								<BitSize>48</BitSize>
+								<SubItem>
+									<SubIdx>0</SubIdx>
+									<Name>SubIndex 000</Name>
+									<Type>USINT</Type>
+									<BitSize>8</BitSize>
+									<BitOffs>0</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>1</SubIdx>
+									<Name>Index distance</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>16</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<SubIdx>2</SubIdx>
+									<Name>Maximum number of modules</Name>
+									<Type>UINT</Type>
+									<BitSize>16</BitSize>
+									<BitOffs>32</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+							</DataType>
+							<DataType>
+								<Name>DTF010ARR</Name>
+								<BaseType>UDINT</BaseType>
+								<BitSize>64</BitSize>
+								<ArrayInfo>
+									<LBound>1</LBound>
+									<Elements>2</Elements>
+								</ArrayInfo>
+							</DataType>
+							<DataType>
+								<Name>DTF010</Name>
+								<BitSize>80</BitSize>
+								<SubItem>
+									<SubIdx>0</SubIdx>
+									<Name>SubIndex 000</Name>
+									<Type>USINT</Type>
+									<BitSize>8</BitSize>
+									<BitOffs>0</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<Name>Elements</Name>
+									<Type>DTF010ARR</Type>
+									<BitSize>64</BitSize>
+									<BitOffs>16</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+							</DataType>
+							<DataType>
+								<Name>DTF030ARR</Name>
+								<BaseType>UDINT</BaseType>
+								<BitSize>64</BitSize>
+								<ArrayInfo>
+									<LBound>1</LBound>
+									<Elements>2</Elements>
+								</ArrayInfo>
+							</DataType>
+							<DataType>
+								<Name>DTF030</Name>
+								<BitSize>80</BitSize>
+								<SubItem>
+									<SubIdx>0</SubIdx>
+									<Name>SubIndex 000</Name>
+									<Type>USINT</Type>
+									<BitSize>8</BitSize>
+									<BitOffs>0</BitOffs>
+									<Flags>
+										<Access WriteRestrictions="PreOP">rw</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<Name>Elements</Name>
+									<Type>DTF030ARR</Type>
+									<BitSize>64</BitSize>
+									<BitOffs>16</BitOffs>
+									<Flags>
+										<Access WriteRestrictions="PreOP">rw</Access>
+									</Flags>
+								</SubItem>
+							</DataType>
+							<DataType>
+								<Name>DTF050ARR</Name>
+								<BaseType>UDINT</BaseType>
+								<BitSize>64</BitSize>
+								<ArrayInfo>
+									<LBound>1</LBound>
+									<Elements>2</Elements>
+								</ArrayInfo>
+							</DataType>
+							<DataType>
+								<Name>DTF050</Name>
+								<BitSize>80</BitSize>
+								<SubItem>
+									<SubIdx>0</SubIdx>
+									<Name>SubIndex 000</Name>
+									<Type>USINT</Type>
+									<BitSize>8</BitSize>
+									<BitOffs>0</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+								<SubItem>
+									<Name>Elements</Name>
+									<Type>DTF050ARR</Type>
+									<BitSize>64</BitSize>
+									<BitOffs>16</BitOffs>
+									<Flags>
+										<Access>ro</Access>
+									</Flags>
+								</SubItem>
+							</DataType>
+						</DataTypes>
+						<Objects>
+							<Object>
+								<Index>#x1000</Index>
+								<Name>Device type</Name>
+								<Type>UDINT</Type>
+								<BitSize>32</BitSize>
+								<Info>
+									<DefaultData>92010000</DefaultData>
+								</Info>
+								<Flags>
+									<Access>ro</Access>
+								</Flags>
+							</Object>
+							<Object>
+								<Index>#x1001</Index>
+								<Name>Error register</Name>
+								<Type>USINT</Type>
+								<BitSize>8</BitSize>
+								<Info>
+									<DefaultData>00</DefaultData>
+								</Info>
+								<Flags>
+									<Access>ro</Access>
+								</Flags>
+							</Object>
+							<Object>
+								<Index>#x1008</Index>
+								<Name>Device name</Name>
+								<Type>STRING(11)</Type>
+								<BitSize>88</BitSize>
+								<Info>
+									<DefaultData>454341545F434941343032</DefaultData>
+								</Info>
+								<Flags>
+									<Access>ro</Access>
+								</Flags>
+							</Object>
+							<Object>
+								<Index>#x1009</Index>
+								<Name>Manufacturer Hardware version</Name>
+								<Type>STRING(11)</Type>
+								<BitSize>88</BitSize>
+								<Info>
+									<DefaultData>454341545F446576696365</DefaultData>
+								</Info>
+								<Flags>
+									<Access>ro</Access>
+								</Flags>
+							</Object>
+							<Object>
+								<Index>#x100A</Index>
+								<Name>Manufacturer Software version</Name>
+								<Type>STRING(3)</Type>
+								<BitSize>24</BitSize>
+								<Info>
+									<DefaultData>312E30</DefaultData>
+								</Info>
+								<Flags>
+									<Access>ro</Access>
+								</Flags>
+							</Object>
+							<Object>
+								<Index>#x1018</Index>
+								<Name>Identity Object</Name>
+								<Type>DT1018</Type>
+								<BitSize>144</BitSize>
+								<Info>
+									<SubItem>
+										<Name>SubIndex 000</Name>
+										<Info>
+											<DefaultData>04</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Vendor ID</Name>
+										<Info>
+											<DefaultData>B5060000</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Product Code</Name>
+										<Info>
+											<DefaultData>03000000</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Revision Number</Name>
+										<Info>
+											<DefaultData>01000000</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Serial number</Name>
+										<Info>
+											<DefaultData>00000000</DefaultData>
+										</Info>
+									</SubItem>
+								</Info>
+							</Object>
+							<Object>
+								<Index>#x10F1</Index>
+								<Name>Error Settings</Name>
+								<Type>DT10F1</Type>
+								<BitSize>64</BitSize>
+								<Info>
+									<SubItem>
+										<Name>SubIndex 000</Name>
+										<Info>
+											<DefaultData>02</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Local Error Reaction</Name>
+										<Info>
+											<DefaultData>01000000</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Sync Error Counter Limit</Name>
+										<Info>
+											<DefaultData>0400</DefaultData>
+										</Info>
+									</SubItem>
+								</Info>
+							</Object>
+							<Object>
+								<Index>#x10F8</Index>
+								<Name>Timestamp Object</Name>
+								<Type>ULINT</Type>
+								<BitSize>64</BitSize>
+								<Flags>
+									<Access>rw</Access>
+									<PdoMapping>t</PdoMapping>
+								</Flags>
+							</Object>
+							<Object>
+								<Index>#x1C00</Index>
+								<Name>Sync manager type</Name>
+								<Type>DT1C00</Type>
+								<BitSize>48</BitSize>
+								<Info>
+									<SubItem>
+										<Name>SubIndex 000</Name>
+										<Info>
+											<DefaultData>04</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>SubIndex 001</Name>
+										<Info>
+											<DefaultData>01</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>SubIndex 002</Name>
+										<Info>
+											<DefaultData>02</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>SubIndex 003</Name>
+										<Info>
+											<DefaultData>03</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>SubIndex 004</Name>
+										<Info>
+											<DefaultData>04</DefaultData>
+										</Info>
+									</SubItem>
+								</Info>
+							</Object>
+							<Object>
+					                <Index>#x1c12</Index>
+					                <Name>RxPDO assign</Name>
+					                <Type>DT1C12</Type>
+					                <BitSize>32</BitSize>
+					                <Info>
+									   <SubItem>
+										  <Name>Number of assigned RxPDO</Name>
+										  <Info>
+											 <DefaultValue>#x1</DefaultValue>
+										  </Info>
+									   </SubItem>
+									   <SubItem>
+										  <Name>SubIndex 1</Name>
+										  <Info>
+											 <DefaultValue>#x1600</DefaultValue>
+										  </Info>
+									   </SubItem>
+									</Info>
+					                <Flags>
+					                  <Access>ro</Access>
+					                  <Category>o</Category>
+					                </Flags>
+					              </Object>
+							<Object>
+					                <Index>#x1c13</Index>
+					                <Name>TxPDO assign</Name>
+					                <Type>DT1C13</Type>
+					                <BitSize>32</BitSize>
+					                <Info>
+					                   <SubItem>
+										  <Name>Number of assigned TxPDOs</Name>
+										  <Info>
+											 <DefaultValue>#x1</DefaultValue>
+										  </Info>
+									   </SubItem>
+									   <SubItem>
+										  <Name>SubIndex 1</Name>
+										  <Info>
+											 <DefaultValue>#x1a00</DefaultValue>
+										  </Info>
+									   </SubItem>
+					                </Info>
+					                <Flags>
+					                  <Access>ro</Access>
+					                  <Category>o</Category>
+					                </Flags>
+					              </Object>
+							<Object>
+								<Index>#x1C32</Index>
+								<Name>SM output parameter</Name>
+								<Type>DT1C32</Type>
+								<BitSize>488</BitSize>
+								<Info>
+									<SubItem>
+										<Name>SubIndex 000</Name>
+										<Info>
+											<DefaultData>20</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Synchronization Type</Name>
+										<Info>
+											<DefaultData>0100</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Synchronization Types supported</Name>
+										<Info>
+											<DefaultData>0780</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Minimum Cycle Time</Name>
+										<Info>
+											<DefaultData>E0790000</DefaultData>
+										</Info>
+									</SubItem>
+								</Info>
+							</Object>
+							<Object>
+								<Index>#x1C33</Index>
+								<Name>SM input parameter</Name>
+								<Type>DT1C33</Type>
+								<BitSize>488</BitSize>
+								<Info>
+									<SubItem>
+										<Name>SubIndex 000</Name>
+										<Info>
+											<DefaultData>20</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Synchronization Type</Name>
+										<Info>
+											<DefaultData>2200</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Synchronization Types supported</Name>
+										<Info>
+											<DefaultData>0780</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Minimum Cycle Time</Name>
+										<Info>
+											<DefaultData>E0790000</DefaultData>
+										</Info>
+									</SubItem>
+								</Info>
+							</Object>
+							<Object>
+								<Index>#x6060</Index>
+								<Name>Mode Of Operation</Name>
+								<Type>USINT</Type>
+								<BitSize>8</BitSize>
+								<Info>
+								  <DefaultValue>08</DefaultValue>
+								</Info>
+								<Flags>
+								  <Access>rw</Access>
+								  <PdoMapping>R</PdoMapping>
+								</Flags>
+							  </Object>
+							  <Object>
+								<Index>#x6061</Index>
+								<Name>Modes Of operation display</Name>
+								<Type>USINT</Type>
+								<BitSize>8</BitSize>
+								<Info>
+								  <DefaultValue>08</DefaultValue>
+								</Info>
+								<Flags>
+								  <Access>ro</Access>
+								  <PdoMapping>t</PdoMapping>
+								</Flags>
+							  </Object>
+							  <Object>
+								<Index>#x6064</Index>
+								<Name>Position actual value</Name>
+								<Type>DINT</Type>
+								<BitSize>32</BitSize>
+								<Info>
+								   <DefaultValue>#x0</DefaultValue>
+								</Info>
+								<Flags>
+								   <Access>ro</Access>
+								   <PdoMapping>t</PdoMapping>
+								</Flags>
+							 </Object>
+							 <Object>
+								<Index>#x6067</Index>
+								<Name>Position window</Name>
+								<Type>UDINT</Type>
+								<BitSize>32</BitSize>
+								<Info>
+								  <DefaultValue>00000000</DefaultValue>
+								</Info>
+								<Flags>
+								  <Access>rw</Access>
+								</Flags>
+							  </Object>
+							  <Object>
+								<Index>#x6068</Index>
+								<Name>Position Window Time </Name>
+								<Type>UINT</Type>
+								<BitSize>16</BitSize>
+								<Info>
+								   <DefaultValue>#xa</DefaultValue>
+								</Info>
+								<Flags>
+								   <Access>rw</Access>
+								</Flags>
+							 </Object>
+							 <Object>
+								<Index>#x606c</Index>
+								<Name>Velocity actual value</Name>
+								<Type>DINT</Type>
+								<BitSize>32</BitSize>
+								<Info>
+								   <DefaultValue>#x0</DefaultValue>
+								</Info>
+								<Flags>
+								   <Access>ro</Access>
+								   <PdoMapping>t</PdoMapping>
+								</Flags>
+							 </Object>
+							 <Object>
+								<Index>#x607a</Index>
+								<Name>Target position</Name>
+								<Type>DINT</Type>
+								<BitSize>32</BitSize>
+								<Info>
+								   <DefaultValue>#x0</DefaultValue>
+								</Info>
+								<Flags>
+								   <Access>rw</Access>
+								   <PdoMapping>r</PdoMapping>
+								</Flags>
+							 </Object>  
+							 <Object>
+								<Index>#x607C</Index>
+								<Name>Home Offset</Name>
+								<Type>DINT</Type>
+								<BitSize>32</BitSize>
+								<Info>
+								  <DefaultValue>00000000</DefaultValue>
+								</Info>
+								<Flags>
+								  <Access>rw</Access>
+								</Flags>
+							  </Object>
+							 <Object>
+								<Index>#x6081</Index>
+								<Name>Profile Velocity in Profile Position Mode</Name>
+								<Type>UDINT</Type>
+								<BitSize>32</BitSize>
+								<Flags>
+								   <Access>rw</Access>
+								   <PdoMapping>r</PdoMapping>
+								</Flags>
+							 </Object>
+							 <Object>
+								<Index>#x6083</Index>
+								<Name>Profile Acceleration</Name>
+								<Type>UDINT</Type>
+								<BitSize>32</BitSize>
+								<Flags>
+								   <Access>rw</Access>
+								   <PdoMapping>r</PdoMapping>
+								</Flags>
+							 </Object>
+							 <Object>
+								<Index>#x6084</Index>
+								<Name>Profile Deceleration</Name>
+								<Type>UDINT</Type>
+								<BitSize>32</BitSize>
+								<Flags>
+								   <Access>rw</Access>
+								   <PdoMapping>r</PdoMapping>
+								</Flags>
+							 </Object>
+							<Object>
+								<Index>#x6098</Index>
+								<Name>Homing method</Name>
+								<Type>SINT</Type>
+								<BitSize>8</BitSize>
+								<Info>
+								  <MinValue>0</MinValue>
+								  <MaxValue>110</MaxValue>
+								  <DefaultValue>1</DefaultValue>
+								</Info>
+								<Flags>
+								   <Access>rw</Access>
+								</Flags>
+							 </Object>
+							  <Object>
+								<Index>#x6099</Index>
+								<Name LcId="1033">Homing speeds</Name>
+								<Type>DT6099</Type>
+								<BitSize>80</BitSize>
+								<Info>
+								  <SubItem>
+									<Name>SubIndex 000</Name>
+									<Info>
+									  <DefaultValue>02</DefaultValue>
+									</Info>
+								  </SubItem>
+								  <SubItem>
+									<Name>Speed during search for switch</Name>
+									<Info>
+									  <MinValue>0</MinValue>
+									  <MaxValue>32767</MaxValue>
+									  <DefaultValue>#x00000000</DefaultValue>
+									</Info>
+								  </SubItem>
+								  <SubItem>
+									<Name>Speed during search for zero</Name>
+									<Info>
+									  <MinValue>0</MinValue>
+									  <MaxValue>32767</MaxValue>
+									  <DefaultValue>#x00000000</DefaultValue>
+									</Info>
+								  </SubItem>
+								</Info>
+								<Flags>
+								  <Access>ro</Access>
+								</Flags>
+							  </Object>
+							  <Object>
+								<Index>#x609a</Index>
+								<Name>Homing acceleration</Name>
+								<Type>UDINT</Type>
+								<BitSize>32</BitSize>
+								<Info>
+								   <MinValue>0</MinValue>
+								   <MaxValue>4294967295</MaxValue>
+								   <DefaultValue>#x1</DefaultValue>
+								</Info>
+								<Flags>
+								   <Access>rw</Access>
+								</Flags>
+							 </Object>
+							 <Object>
+								<Index>#x60F4</Index>
+								<Name LcId="1033">Following error actual value</Name>
+								<Comment LcId="1033">Following error actual value</Comment>
+								<Type>DINT</Type>
+								<BitSize>32</BitSize>
+								<Info>
+								  <DefaultValue>00000000</DefaultValue>
+								</Info>
+								<Flags>
+								  <Access>ro</Access>
+								  <PdoMapping>T</PdoMapping>
+								</Flags>
+							  </Object>
+							 <Object>
+								<Index>#x60FD</Index>
+								<Name LcId="1033">Digital inputs</Name>
+								<Comment LcId="1033">Digital inputs</Comment>
+								<Type>UDINT</Type>
+								<BitSize>32</BitSize>
+								<Info>
+								  <MinValue>#x00000000</MinValue>
+								  <MaxValue>#xFFFFFFFF</MaxValue>
+								  <DefaultValue>#x00000000</DefaultValue>
+								</Info>
+								<Flags>
+								  <Access>ro</Access>
+								  <PdoMapping>T</PdoMapping>
+								</Flags>
+							  </Object>
+							  <Object>
+								<Index>#x60FE</Index>
+								<Name LcId="1033">Digital outputs</Name>
+								<Comment LcId="1033">The bits in this object set the outputs of function signals allocated by servo parameters 3400 to 3407, 3410, and 3411 hex.</Comment>
+								<Type>DT60FE</Type>
+								<BitSize>80</BitSize>
+								<Info>
+								  <SubItem>
+									<Name>SubIndex 000</Name>
+									<Info>
+									  <DefaultValue>00</DefaultValue>
+									</Info>
+								  </SubItem>
+								  <SubItem>
+									<Name>Physical outputs</Name>
+									<Info>
+									  <MinValue>#x00000000</MinValue>
+									  <MaxValue>#xFFFFFFFF</MaxValue>
+									  <DefaultValue>#x00000000</DefaultValue>
+									</Info>
+								  </SubItem>
+								  <SubItem>
+									<Name>Bit mask</Name>
+									<Info>
+									  <MinValue>#x00000000</MinValue>
+									  <MaxValue>#xFFFFFFFF</MaxValue>
+									  <DefaultValue>#x00000000</DefaultValue>
+									</Info>
+								  </SubItem>
+								</Info>
+								<Flags>
+								  <Access>rw</Access>
+								  <PdoMapping>R</PdoMapping>
+								</Flags>
+							  </Object>
+							 <Object>
+								<Index>#x60FF</Index>
+								<Name LcId="1033">Target velocity</Name>
+								<Comment LcId="1033">Command speed for the csv mode</Comment>
+								<Type>DINT</Type>
+								<BitSize>32</BitSize>
+								<Info>
+								  <DefaultValue>#x00000000</DefaultValue>
+								</Info>
+								<Flags>
+								  <Access>rw</Access>
+								  <PdoMapping>R</PdoMapping>
+								</Flags>
+							  </Object>
+							<Object>
+								<Index>#xF000</Index>
+								<Name>Modular Device Profile</Name>
+								<Type>DTF000</Type>
+								<BitSize>48</BitSize>
+								<Info>
+									<SubItem>
+										<Name>SubIndex 000</Name>
+										<Info>
+											<DefaultData>02</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Index distance</Name>
+										<Info>
+											<DefaultData>0080</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>Maximum number of modules</Name>
+										<Info>
+											<DefaultData>0200</DefaultData>
+										</Info>
+									</SubItem>
+								</Info>
+							</Object>
+							<Object>
+								<Index>#xF010</Index>
+								<Name>Module Profile List</Name>
+								<Type>DTF010</Type>
+								<BitSize>80</BitSize>
+								<Info>
+									<SubItem>
+										<Name>SubIndex 000</Name>
+										<Info>
+											<DefaultData>02</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>SubIndex 001</Name>
+										<Info>
+											<DefaultData>02000000</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>SubIndex 002</Name>
+										<Info>
+											<DefaultData>00000000</DefaultData>
+										</Info>
+									</SubItem>
+								</Info>
+							</Object>
+							<Object>
+								<Index>#xF030</Index>
+								<Name>Configured Module Ident List</Name>
+								<Type>DTF030</Type>
+								<BitSize>80</BitSize>
+								<Info>
+									<SubItem>
+										<Name>SubIndex 000</Name>
+										<Info>
+											<DefaultData>02</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>SubIndex 001</Name>
+										<Info>
+											<DefaultData>00983100</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>SubIndex 002</Name>
+										<Info>
+											<MinData>00000000</MinData>
+											<DefaultData>00000000</DefaultData>
+										</Info>
+									</SubItem>
+								</Info>
+							</Object>
+							<Object>
+								<Index>#xF050</Index>
+								<Name>Module detected list</Name>
+								<Type>DTF050</Type>
+								<BitSize>80</BitSize>
+								<Info>
+									<SubItem>
+										<Name>SubIndex 000</Name>
+										<Info>
+											<DefaultData>02</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>SubIndex 001</Name>
+										<Info>
+											<DefaultData>00983100</DefaultData>
+										</Info>
+									</SubItem>
+									<SubItem>
+										<Name>SubIndex 002</Name>
+										<Info>
+											<DefaultData>00000000</DefaultData>
+										</Info>
+									</SubItem>
+								</Info>
+							</Object>
+						</Objects>
+					</Dictionary>
+				</Profile>
+				<Fmmu>Outputs</Fmmu>
+				<Fmmu>Inputs</Fmmu>
+				<Fmmu>MBoxState</Fmmu>
+				<Sm MinSize="#x24" MaxSize="#x10C" DefaultSize="#x80" StartAddress="#x1000" ControlByte="#x26" Enable="1">MBoxOut</Sm>
+				<Sm MinSize="#x24" MaxSize="#x10C" DefaultSize="#x80" StartAddress="#x1080" ControlByte="#x22" Enable="1">MBoxIn</Sm>
+				<Sm DefaultSize="0" StartAddress="#x1100" ControlByte="#x64" Enable="0">Outputs</Sm>
+				<Sm DefaultSize="0" StartAddress="#x1400" ControlByte="#x20" Enable="0">Inputs</Sm>
+				 <RxPdo Fixed="0" Sm="2">
+          <Index>#x1600</Index>
+          <Name>RXPDO 1</Name>
+          <Entry>
+            <Index>#x6040</Index>
+            <SubIndex>0</SubIndex>
+            <BitLen>16</BitLen>
+            <Name>Controlword</Name>
+            <Comment>object 0x6040:0</Comment>
+            <DataType>UINT</DataType>
+          </Entry>
+		  <Entry>
+            <Index>#x6060</Index>
+            <SubIndex>0</SubIndex>
+            <BitLen>8</BitLen>
+            <Name>Modes Of operation</Name>
+            <Comment>object 0x6060:0</Comment>
+            <DataType>USINT</DataType>
+          </Entry>
+          <Entry>
+            <Index>#x607A</Index>
+            <SubIndex>0</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Target position</Name>
+            <Comment>object 0x607A:0</Comment>
+            <DataType>DINT</DataType>
+          </Entry>
+		  <Entry>
+            <Index>#x60FF</Index>
+            <SubIndex>0</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Target velocity</Name>
+            <Comment>object 0x60FF:0</Comment>
+            <DataType>DINT</DataType>
+          </Entry>
+		   <Entry>
+            <Index>#x6071</Index>
+            <SubIndex>0</SubIndex>
+            <BitLen>16</BitLen>
+            <Name>Target torque</Name>
+            <Comment>object 0x6071:0</Comment>
+            <DataType>INT</DataType>
+          </Entry>
+		  <Entry>
+            <Index>#x60FE</Index>
+            <SubIndex>1</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Physical outputs</Name>
+            <Comment>object 0x60FE:1</Comment>
+            <DataType>UDINT</DataType>
+          </Entry>
+        </RxPdo>
+		
+		
+		
+		<TxPdo Fixed="0" Sm="3">
+          <Index>#x1a00</Index>
+          <Name>TXPDO 1</Name>
+          <Entry>
+            <Index>#x6041</Index>
+            <SubIndex>0</SubIndex>
+            <BitLen>16</BitLen>
+            <Name>Statusword</Name>
+            <Comment>object 0x6041:0</Comment>
+            <DataType>UINT</DataType>
+          </Entry>
+		  <Entry>
+            <Index>#x6061</Index>
+            <SubIndex>0</SubIndex>
+            <BitLen>8</BitLen>
+            <Name>Modes Of operation display</Name>
+            <Comment>object 0x6061:0</Comment>
+            <DataType>USINT</DataType>
+          </Entry>
+          <Entry>
+            <Index>#x6064</Index>
+            <SubIndex>0</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Position actual value</Name>
+            <Comment>object 0x6064:0</Comment>
+            <DataType>DINT</DataType>
+          </Entry>
+		  <Entry>
+			<Index>#x60F4</Index>
+			<SubIndex>0</SubIndex>
+			<BitLen>32</BitLen>
+			<Name>Following Error Actual Value</Name>
+			<DataType>DINT</DataType>
+           </Entry>
+		   <Entry>
+            <Index>#x606C</Index>
+            <SubIndex>0</SubIndex>
+            <BitLen>32</BitLen>
+            <Name>Velocity actual value</Name>
+            <Comment>object 0x606C:0</Comment>
+            <DataType>DINT</DataType>
+          </Entry>
+		  <Entry>
+            <Index>#x6077</Index>
+            <SubIndex>0</SubIndex>
+            <BitLen>16</BitLen>
+            <Name>Torque Actual Value</Name>
+            <Comment>object 0x6077:0</Comment>
+            <DataType>INT</DataType>
+          </Entry>
+		  <Entry>
+            <Index>#x603F</Index>
+            <SubIndex>0</SubIndex>
+            <BitLen>16</BitLen>
+            <Name>Error code</Name>
+            <Comment>object 0x603F:0</Comment>
+            <DataType>UINT</DataType>
+          </Entry>
+        </TxPdo>
+		
+		
+				<Mailbox DataLinkLayer="true">
+					<CoE SdoInfo="true" PdoAssign="true" PdoConfig="1" CompleteAccess="true" SegmentedSdo="true" />
+				</Mailbox>
+				<Dc>
+					<OpMode>
+						<Name>DC</Name>
+						<Desc>DC-Synchron</Desc>
+						<AssignActivate>#x300</AssignActivate>
+						<CycleTimeSync0 Factor="1">0</CycleTimeSync0>
+						<CycleTimeSync1 Factor="1">0</CycleTimeSync1>
+					</OpMode>
+					<OpMode>
+						<Name>Synchron</Name>
+						<Desc>SM-Synchron</Desc>
+						<AssignActivate>#x0</AssignActivate>
+					</OpMode> 
+					
+				</Dc>
+				
+				<Eeprom>
+					<ByteSize>2048</ByteSize>
+					<ConfigData>800C8166000000001234</ConfigData>
+				</Eeprom>
+				<ImageData16x14>424DD6020000000000003600000028000000100000000E0000000100180000000000A0020000120B0000120B00000000000000000000FDFFFCFFFFFEFFFEFFFFFDFFFFF9FCFFFCFEF5FCFFF5FDFDFFFFFEFFFDFCFEFAFFFFFDFFFFFAFFFFFCFFFDFFFFFAFEFFFDFFFCF9FDF8FFFFFFFCFAFAFFFFFEF0F1EFC6CECDC3CAC7CACAC4CFCCC7EEEEEEFFFEFFFEFEFEFFFFFFF9FBFBF9FEFDFDFFFBFDFFFBF6FAF4EBF0E7A6AD9E6F79695A6359434B4144443849493D5F675D9DA89EEFFBEFF5FEF4FDFFFCFDFFFEFCFFFAFDFFFBD8DBD2676E5F5D6651414D371C2717232A1D464737232414091205243123798978EAF7E9FAFEF9FEFEFEFBFFFFFCFFFDCBC8C34746383D432C565E474751413F483B373A2B3233233034281A24143A46349BA598FCFEFEFFFDFFFAFCFCFFFFFEB3ADA64640335C5B465F624C7D8477D2D7CED7D8CE86867A24261A393E2F3A432F6B7263E3E3E3FFFDFFFFFFFBFFFFF9948B82534C3D47442F5D5E4AFBFAF0FFFFFCFFFFFEFAF7F328261E020400303722525845C3C0BBFFFDFEFFFDF9DFDBD6787168484334696951777963F1F1E5FFFFFBFFFFFEF1F2F02E31280E13042D36213C422FC6C3BEFFFEFFFFFDFFE4DEDF87847F9B9E8F868F756D765B868C75BFC5B4CCD4CA838E864B584A4353413E4D382934246B6969FDF6FDFFFDFFFBF8FA8D8E8A7D847795A08C99A68E6C735E3E4838384743233633495D51475A49435643556155999B9CFFFDFFFBFDFDFDFFFEE2E6E17E827CA0A89E9DA59B81897F6F7C7A495C693D546333474832433A546054D7E0D6FAFFFEF9FFFEFFFFFFFFFFFEFAFBF9E3E7E2A9ACAAA3A7A28F938D7E8A8C4D6375536B7F3B4E537D8B87EFF7F0FBFFFBF9FEFCFAFFFFFFF9FDFFF4F7FCF8F7F4F5F3E9EAE8DCDCD6BDBBB0A5A9A4778797738798CCDDE0F6FFFCFBFFFAFFFFFCFFFEFEFFFCFEFFF5FDF3E4E8E6E0E1DFDDDCD8D6D5FFFFFAFFFFF4FFFFF8EFFDFFEAFDFFF1FFFFF8FFFCFCFDF9FFFFFEFFFDFFFFFDFF</ImageData16x14>
+			</Device>
+		</Devices>
+	
+	</Descriptions>
+</EtherCATInfo>

@@ -1,0 +1,141 @@
+/*
+ * Copyright (c) 2021-2023 HPMicro
+ * SPDX-License-Identifier: BSD-3-Clause
+ */
+
+
+define memory with size = 4G;
+
+/* Regions */
+define region ILM   = [from 0x00040000 size 256k];        /* ILM */
+define region DLM   = [from 0x00240000 size 128k];        /* DLM */
+define region NONCACHEABLE_RAM = [from 0x00260000 size 128k];    /* AXI SRAM1 */
+
+define region AXI_SRAM = [from 0x01280000 size 512k];
+
+
+//define region SHARE0_CMD_RAM = [from 0x01260000 size 64k];
+//define region SHARE0_DATA_RAM = [from 0x01270000 size 64k];
+//define region SHARE1_CMD_RAM = [from 0x012E0000 size 64k];
+//define region SHARE1_DATA_RAM = [from 0x012F0000 size 64k];
+//CORE0 DLM Mirror address
+define region SHARE0_CMD_RAM = [from 0x011F8000 size 8k];
+define region SHARE0_DATA_RAM = [from 0x011FA000 size 8k];
+define region SHARE1_CMD_RAM = [from 0x011FC000 size 8k];
+define region SHARE1_DATA_RAM = [from 0x011FE000 size 8k];
+
+/* Blocks */
+define block vectors with fixed order       { section .vector_table, section .isr_vector };
+define block vectors_s with fixed order     { section .vector_s_table, section .isr_s_vector };
+define block ctors                          { section .ctors,     section .ctors.*, block with         alphabetical order { init_array } };
+define block dtors                          { section .dtors,     section .dtors.*, block with reverse alphabetical order { fini_array } };
+define block eh_frame                       { section .eh_frame,  section .eh_frame.* };
+define block tbss                           { section .tbss,      section .tbss.*  };
+define block tdata                          { section .tdata,     section .tdata.* };
+define block tls   with fixed order         { block tbss, block tdata };
+define block tdata_load                     { copy of block tdata };
+define block cherryusb_usbh_class_info      { section .usbh_class_info };
+define block framebuffer                    { section .framebuffer };
+define block rtthread_FSymTab                                 { section FSymTab };
+define block rtthread_VSymTab                                 { section VSymTab };
+define block rtthread_rti_fn with alphabetical order          { section .rti_fn* };
+define block rtthread_RTMSymTab                               { section RTMSymTab };
+define block heap  with size = __HEAPSIZE__,  alignment = 8, /* fill =0x00, */ readwrite access { };
+define block stack with size = __STACKSIZE__, alignment = 8, /* fill =0xCD, */ readwrite access { };
+
+/* Symbols */
+define exported symbol __noncacheable_start__ = start of region NONCACHEABLE_RAM;
+define exported symbol __noncacheable_end__ = end of region NONCACHEABLE_RAM + 1;
+//define exported symbol __share_mem_start__ = start of region SHARE_RAM;
+//define exported symbol __share_mem_end__ = end of region SHARE_RAM + 1;
+define exported symbol __share_mem0cmd_start__ = start of region SHARE0_CMD_RAM;
+define exported symbol __share_mem0cmd_end__ = end of region SHARE0_CMD_RAM + 1;
+define exported symbol __share_mem0data_start__ = start of region SHARE0_DATA_RAM;
+define exported symbol __share_mem0data_end__ = end of region SHARE0_DATA_RAM + 1;
+define exported symbol __share_mem1cmd_start__ = start of region SHARE1_CMD_RAM;
+define exported symbol __share_mem1cmd_end__ = end of region SHARE1_CMD_RAM + 1;
+define exported symbol __share_mem1data_start__ = start of region SHARE1_DATA_RAM;
+define exported symbol __share_mem1data_end__ = end of region SHARE1_DATA_RAM + 1;
+
+
+define exported symbol _stack = end of block stack + 1;
+define exported symbol _stack_safe = end of block stack + 1;
+define exported symbol __usbh_class_info_start__ = start of block cherryusb_usbh_class_info;
+define exported symbol __usbh_class_info_end__ = end of block cherryusb_usbh_class_info + 1;
+
+define exported symbol __fsymtab_start = start of block rtthread_FSymTab;
+define exported symbol __fsymtab_end = end of block rtthread_FSymTab + 1;
+
+define exported symbol __vsymtab_start = start of block rtthread_VSymTab;
+define exported symbol __vsymtab_end = end of block rtthread_VSymTab + 1;
+
+define exported symbol __rt_init_start = start of block rtthread_rti_fn;
+define exported symbol __rt_init_end = end of block rtthread_rti_fn + 1;
+
+define exported symbol __rtmsymtab_start = start of block rtthread_RTMSymTab;
+define exported symbol __rtmsymtab_end = end of block rtthread_RTMSymTab + 1;
+
+/* Initialization */
+do not initialize                           { section .noncacheable };
+do not initialize                           { section .non_init, section .non_init.*, section .*.non_init, section .*.non_init.* };
+do not initialize                           { section .no_init, section .no_init.*, section .*.no_init, section .*.no_init.* };   // Legacy sections, kept for backwards compatibility
+do not initialize                           { section .noinit, section .noinit.*, section .*.noinit, section .*.noinit.* };       // Legacy sections, used by some SDKs/HALs
+
+initialize by copy with packing=auto        { section .noncacheable.init };
+initialize by copy with packing=none        { section .data, section .data.*, section .*.data, section .*.data.* };               // Static data sections
+initialize by copy with packing=auto        { section .sdata, section .sdata.* };
+initialize by copy with packing=auto        { section .fast, section .fast.*, section .*.fast, section .*.fast.* };               // "RAM Code" sections
+
+initialize by calling __SEGGER_init_heap    { block heap  };                                        // Init the heap if there is one
+initialize by calling __SEGGER_init_ctors   { block ctors };                                        // Call constructors for global objects which need to be constructed before reaching main (if any). Make sure this is done after setting up heap.
+
+/* Placement */
+place at start of ILM                       { symbol _start };
+place in ILM                                { block vectors, block vectors_s };                     // Vector table section
+place in ILM                                { section .fast, section .fast.* };                     // "ramfunc" section
+place in ILM with minimum size order        {
+                                              block tdata_load,                                     // Thread-local-storage load image
+                                              block ctors,                                          // Constructors block
+                                              block dtors,                                          // Destructors block
+                                              block eh_frame,                                       // Exception frames placed directly into flash overriding default placement (sections writable)
+                                              block rtthread_FSymTab,
+                                              block rtthread_VSymTab,
+                                              block rtthread_rti_fn,
+                                              block rtthread_RTMSymTab,
+                                              readonly,                                             // Catch-all for readonly data (e.g. .rodata, .srodata)
+                                              readexec                                              // Catch-all for (readonly) executable code (e.g. .text)
+                                            };
+
+//
+// The GNU compiler creates these exception-related sections as writeable.
+// Override the section header flag and make them readonly so they can be
+// placed into flash.
+//
+define access readonly { section .gcc_except_table, section .gcc_except_table.* };
+define access readonly { section .eh_frame, section .eh_frame.* };
+define access readonly { section .sdata.DW.* };
+
+place in AXI_SRAM                           { block cherryusb_usbh_class_info };
+place in AXI_SRAM                           { block framebuffer };
+place in AXI_SRAM                           {
+                                              block tls,                                            // Thread-local-storage block
+
+                                            };
+
+place in NONCACHEABLE_RAM                   { section .noncacheable, section .noncacheable.init, section .noncacheable.bss };  // Noncacheable
+
+place in SHARE0_CMD_RAM                        { section .sh0_mem_cmd, };                                     // Share memory section .sh_mem.*
+place in SHARE0_DATA_RAM                     { section .sh0_mem_data};
+place in SHARE1_CMD_RAM                        { section .sh1_mem_cmd, };                                     // Share memory
+place in SHARE1_DATA_RAM                     { section .sh1_mem_data};
+
+
+place in DLM                                { section .fast_ram};                                   // Fast access memory
+place in DLM                                { block heap,
+                                              readwrite,                                            // Catch-all for initialized/uninitialized data sections (e.g. .data, .noinit)
+                                              zeroinit                                              // Catch-all for zero-initialized data sections (e.g. .bss)
+                                            };                                         // Heap reserved block
+place at end of DLM                         { block stack };                                        // Stack reserved block
+
+/* Keep */
+keep { section .usbh_class_info, section FSymTab, section VSymTab, section .rti_fn*, section RTMSymTab };
