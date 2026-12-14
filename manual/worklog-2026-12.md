@@ -46,3 +46,33 @@
 
 **待 emBuild 和实板回归本轮 GPIO / 系统控制驱动的收敛改动**
 **下一步仍是 M1：PWM、ADC 最小闭环**
+
+---
+
+## 2026-12-11
+
+- 把驱动层定了"只分两类"的二次分层，判据一句话——"换一块板这个文件要不要改"：driver/ 拆成 periph/（片上外设 gpio/gptmr/sysctl，无状态直调 SDK）和 device/（板上器件 led/key，持硬件表）；SDK 本身就是无状态原语层，想通了不再在上面包透传壳。
+- 拆掉昨天建的 bsp_timer 样板，重写成 bsp_gptmr：MOTION/TICK 角色枚举选通道，init/start/stop 三个接口，start 收频率或微秒自动换算 reload；中断在驱动内部清标志后调弱钩子，应用覆写同名函数即可，零函数指针。
+- 新建 BSP.md 当驱动层唯一规范：三层定位、5 个现有驱动的 API 表、硬件表只存差异字段、命名统一"名词+动词"、明确不做清单，一次写全。
+- 把中断收口到各核 app/source/isr.c：弱钩子的强定义集中一处，main.c 瘦身到不再出现定时器和中断词汇，控制核实装了节拍标志接口（app_isr_init / app_isr_tick_take）。
+- 收尾统一了词汇：CPU 编号改 bsp_cpu_t 枚举、按键读取改 bsp_key_read（按下返 true）、软复位改 bsp_sysctl_reset，中断钩子全叫 irq_hook 不再混用 isr。
+- 把 buffer 分支 26 个提交压缩成 2 个节点（代码收敛 + 设计文档），推前核对新旧树零差异后强推覆盖 github/buffer；GitHub 仓库也改名为 GMDD-0422P5-ECX01。
+
+**待 emBuild 和实板回归本轮 gptmr / 分层改动**
+**下一步仍是 M1：PWM、ADC 最小闭环**
+
+---
+
+## 2026-12-14
+
+- 盘点了驱动层：5 个驱动（gpio/gptmr/sysctl/led/key）完成并过板验，中断收口与定时器测试提交已同步到 github/buffer（8da775c）。
+- 把 bsp_gptmr 补成生产完整版：新增 cnt_get（周期内相位/测耗时）、reset（清零不停表）、start 加 RESTART/LIVE 两种生效模式（LIVE 在线改 RLD 不停表；期间先加的独立 period_set 后并入 start 的 mode 枚举）。
+- status 查/清合成一个：status_check 查清一体（true = 到过点，读后即清）。
+- 中断架构两轮改名定稿：isr.c → irq.c/irq.h（去掉 app_ 前缀）；分层口径定死——芯片级（init/PLIC 开线/ISR 清标志）归 bsp 驱动，应用层中断逻辑归各核 app/irq.c。
+- 新增 irq_set 线开关约定：init 不开线、irq_set 开线、irq_init 列队（对齐 TI 的 PIEIER/IER 分层），后续带中断的驱动一律照此。
+- 删掉了 tick_take 轮询层和 app_isr_init 旧接口：中断钩子在 irq 上下文直接干活（参考 TI pwm_isrhandler 直调业务），start 里先 halt 再开的顺序确认保留。
+- 照 gpio 的写法给 gptmr 瘦身：删光参数守卫和 SDK 返回值检查、不抽私有 helper、寄存器操作直排——非法枚举靠分支 else 拒绝，调用方自律。
+- 学习了 GPTMR 手册（54/55 章）和 SDK 全量 API，沉淀进 BSP.md 新增的 §6「定时器相关」大章节：家族全景、计数重载语义、中断三道闸、四大功能块归属、同步机制、6E80 IP 特性（单次/外部计数/输入监控支持，burst 不支持）、SDK 按功能块逐个对照表；对照了 joint 的 timer 驱动：8 ops 能力全覆盖，ops 框架按决议不引入。
+
+**待：本轮改动未提交（emBuild 已绿），实板回归待跑**
+**下一步仍是 M1：PWM、ADC 最小闭环**
