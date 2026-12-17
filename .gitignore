@@ -1,2 +1,5 @@
 # SES IDE session state (window layout, open files, active project) - per-user, rewritten on every IDE use
 *.emSession
+
+# GSFDghPro reference dump: company-encrypted files (TSD ciphertext), local-only, never commit
+reference/GSFDghPro/
