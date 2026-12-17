@@ -1,0 +1,35 @@
+#ifndef __LE_GLOBAL_REG_H__
+#define __LE_GLOBAL_REG_H__
+
+#include "le_rodefs.h"
+
+// Macros for register global functions or variables
+#define LE_GLOBAL_SECTION_BASE lua_global
+
+#if CFG_LUA_USE_ROTABLE
+#define LE_GLOBAL_REGISTER_START() \
+__root const luaR_entry MA_VAR_NAME_START(LE_GLOBAL_SECTION_BASE) MA_SECTION_STR(MA_SECTION_SYM_START(LE_GLOBAL_SECTION_BASE)) = {0, 0};
+
+#define LE_GLOBAL_FUNC_REGISTER(name, func_val) \
+__root const luaR_entry MA_VAR_NAME_CONTENT(LE_GLOBAL_SECTION_BASE, name) MA_SECTION_STR(MA_SECTION_SYM_CONTENT(LE_GLOBAL_SECTION_BASE)) = {LSTRKEY(MA_TOSTRING(name)), LFUNCVAL(func_val)};
+
+#define LE_GLOBAL_NUM_REGISTER(name, num_val) \
+__root const luaR_entry MA_VAR_NAME_CONTENT(LE_GLOBAL_SECTION_BASE, name) MA_SECTION_STR(MA_SECTION_SYM_CONTENT(LE_GLOBAL_SECTION_BASE)) = {LSTRKEY(MA_TOSTRING(name)), LNUMVAL(num_val)};
+
+#define LE_GLOBAL_INT_REGISTER(name, int_val) \
+__root const luaR_entry MA_VAR_NAME_CONTENT(LE_GLOBAL_SECTION_BASE, name) MA_SECTION_STR(MA_SECTION_SYM_CONTENT(LE_GLOBAL_SECTION_BASE)) = {LSTRKEY(MA_TOSTRING(name)), LINTVAL(int_val)};
+
+#define LE_GLOBAL_REGISTER_END() \
+__root const luaR_entry MA_VAR_NAME_END(LE_GLOBAL_SECTION_BASE) MA_SECTION_STR(MA_SECTION_SYM_END(LE_GLOBAL_SECTION_BASE)) = {0, 0};
+
+#else
+#define LE_GLOBAL_REGISTER_START() 
+#define LE_GLOBAL_FUNC_REGISTER(name, func_val) 
+#define LE_GLOBAL_NUM_REGISTER(name, num_val) 
+#define LE_GLOBAL_INT_REGISTER(name, int_val) 
+#define LE_GLOBAL_REGISTER_END() 
+#endif
+
+
+
+#endif
