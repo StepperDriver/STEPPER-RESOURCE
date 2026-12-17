@@ -15,3 +15,9 @@ reference/GSFDghPro/**/*.ninja
 reference/GSFDghPro/**/.ninja_log
 reference/GSFDghPro/**/compile_commands.json
 reference/GSFDghPro/**/cmake_install.cmake
+
+# GSFDghPro binaries kept out: static libs, packaging leftovers, IDE variable dumps
+reference/GSFDghPro/**/*.a
+reference/GSFDghPro/**/*.zip
+reference/GSFDghPro/**/*.gif
+reference/GSFDghPro/**/*Variables*.txt
