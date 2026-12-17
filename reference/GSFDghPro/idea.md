@@ -148,9 +148,19 @@ fs 读明文 → 写 %TEMP% 下 `.bin` 文件 → `git hash-object -w <.bin>` �
 ### F4 普通文件零干预
 - 明文一致的文件，插件不改变原生行为
 
+### F5 推前探活 + 权威对账（一个按钮）
+- 独立命令「探活对账」：跑一次带超时保险丝的 `git -c http.lowSpeedLimit=1 -c http.lowSpeedTime=10 ls-remote origin`，10 秒封顶（spawn 定时 kill，任何情况不允许无限挂起拖死终端）
+- 探活拿到的远端 main sha **顺手做权威对账**（结论以 ls-remote 返回为准，不信本地 status 缓存）：
+  - 远端 sha == 本地 HEAD → **已同步**，安心干活
+  - 远端 sha 是本地 HEAD 的祖先（`git merge-base --is-ancestor` 判定）→ **本地领先 N**，提示可推
+  - 本地落后 / 已分叉 → 提示先 pull 或人工处理
+- 原生 Sync 推完后再点一次：远端 sha 变成最新提交才算「真推上去了」，仍显示领先就是没推成（实测推送会静默失败/挂起，本地输出不可信）
+- 推送动作本身仍走用户习惯的原生 Sync/手动推送，插件只负责探活 + 对账指路
+
 ## 4. 技术要点
 - 扩展宿主的 `fs.readFile` 就是白名单明文通道，读文件不要 spawn PowerShell
 - 所有 git 调用用 `child_process.spawn` 数组参数（防注入、防编码损坏）
+- 网络类 git 调用（探活/ls-remote/push）必须 spawn 带 timeout 定时 kill + `http.lowSpeedLimit/lowSpeedTime` 保险丝——实测裸 ls-remote/push 会无限挂起把终端拖死
 - TEMP 导出文件一律 `.bin` 扩展名（`.txt` 会被 git 读到密文/NUL，实测）
 - blob 验证独立成模块：查 `%TSD` 头、查 NUL、比对 sha，任何写库操作前必调
 
@@ -159,6 +169,7 @@ fs 读明文 → 写 %TEMP% 下 `.bin` 文件 → `git hash-object -w <.bin>` �
 2. 编辑热文件保存 → 按「安全提交」→ `git show HEAD:<path>` 为明文且含新改动 → 该文件仍显示 M（预期，幻影）
 3. 原生"+"暂存热文件 → 插件告警 → 一键恢复明文暂存
 4. 普通明文文件：原生按钮行为与无插件时完全一致
+5. 断网状态点「探活对账」→ 10 秒内报「网络不可达」，不挂起终端；网络恢复后再点 → 报「本地领先 N」；原生 Sync 推完再点 → 报「已同步」，若仍显示领先即推送实际未成功
 
 ## 6. 交付物
 TypeScript 源码（esbuild 打包）+ package.json 完整贡献点 + README（含 TSD 背景）+ 验收场景自测记录
