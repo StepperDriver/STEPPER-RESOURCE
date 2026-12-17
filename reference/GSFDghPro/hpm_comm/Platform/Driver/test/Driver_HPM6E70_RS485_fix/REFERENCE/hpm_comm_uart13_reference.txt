@@ -1,0 +1,100 @@
+HPM SDK board reference (unchanged)
+==================================
+
+board.c: board_init_uart()
+--------------------------
+  135: }
+  136: 
+  137: void board_init_uart(UART_Type *ptr)
+  138: {
+  139:     /* configure uart's pin before opening uart's clock */
+  140:     init_uart_pins(ptr);
+  141:     board_init_uart_clock(ptr);
+  142: }
+  143: 
+  144: void board_print_banner(void)
+
+board.c: UART13 clock
+---------------------
+  715:         freq = clock_get_frequency(clock_uart2);
+  716:     } else if (ptr == HPM_UART4) {
+  717:         clock_add_to_group(clock_uart4, 1);
+  718:         freq = clock_get_frequency(clock_uart4);
+  719:     } else if (ptr == HPM_UART13) {
+  720:         clock_add_to_group(clock_uart13, 1);
+  721:         freq = clock_get_frequency(clock_uart13);
+  722:     } else {
+  723:         /* Not supported */
+  724:     }
+  725:     return freq;
+
+board.c: init_uart_pins -> UART13
+---------------------------------
+ 1254:         init_uart1_pins();
+ 1255:     } else if (ptr == HPM_UART4) {
+ 1256:         init_uart4_pins();
+ 1257:     } else if (ptr == HPM_PUART) {
+ 1258:         init_puart_pins();
+ 1259:     } else if (ptr == HPM_UART13) {
+ 1260:         init_uart13_pins();
+ 1261:     } else {
+ 1262:         ;
+ 1263:     }
+ 1264: }
+
+pinmux.c: init_uart13_pins()
+----------------------------
+   48:     HPM_IOC->PAD[IOC_PAD_PF25].FUNC_CTL = IOC_PF25_FUNC_CTL_UART14_RXD;
+   49: }
+   50: void init_uart13_pins(void)
+   51: {
+   52:     HPM_IOC->PAD[IOC_PAD_PF23].FUNC_CTL = IOC_PF23_FUNC_CTL_UART13_TXD;
+   53: 
+   54:     HPM_IOC->PAD[IOC_PAD_PF22].FUNC_CTL = IOC_PF22_FUNC_CTL_UART13_RXD;
+   55: }
+   56: void init_puart_pins(void)
+   57: {
+   58:     HPM_PIOC->PAD[IOC_PAD_PY00].FUNC_CTL = PIOC_PY00_FUNC_CTL_PURT_TXD;
+
+hpm_comm.yaml
+-------------
+# Copyright (c) 2021-2024 HPMicro
+# SPDX-License-Identifier: BSD-3-Clause
+
+board:
+    soc: HPM6E80            # the name of SOC used on this board
+    device: HPM6E80xVMx     # device name used for jlink connection
+    openocd-soc: hpm6e80-dual-core    # used for openocd soc config file name: hpm6e80-dual-core.cfg
+    openocd-probe: ft2232    # used for openocd probe config file name: ft2232.cfg
+    on-board-ram:
+      type: sdram
+      size: 32M             # the size of on-board ram will be used in linker script as external ram size
+      width: 16bit
+    on-board-flash:
+      type: qspi-nor-flash
+      size: 16M             # the size of on-board flash which will be used in linker script
+    feature:
+      - board_sdram
+      - board_mtg
+      - board_sei
+      - board_qei
+      - board_audio_in # PDM
+      - board_audio_out # DAO
+      - board_audio_codec # I2S codec
+      - board_enet_phy
+      - board_tsw_phy
+      - board_motor_control
+      - board_puart_pin
+      - board_gpt_pin
+      - board_enet_pps_output_pin
+      - board_enet_pps_input_pin
+      - board_pwm_rgb_led
+      - board_wkup_pin
+      - board_usb_otg
+      - board_eeprom_i2c
+
+
+NOTE:
+The uploaded hpm_comm board YAML targets HPM6E80/HPM6E80xVMx.
+This comparison package does NOT rewrite that YAML to HPM6E70, because changing
+the board YAML alone is not a complete or safe SoC port.
