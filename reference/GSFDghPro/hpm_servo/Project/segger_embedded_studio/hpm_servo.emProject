@@ -1,0 +1,814 @@
+<!DOCTYPE CrossStudio_Project_File>
+<solution Name="hpm_servo" target="20" version="2">
+  <configuration
+    Name="Common"
+    c_preprocessor_definitions="FLASH_XIP=1;HPMSOC_HAS_HPMSDK_MULTICORE=y;HPMSOC_HAS_HPMSDK_GPIO=y;HPMSOC_HAS_HPMSDK_PLIC=y;HPMSOC_HAS_HPMSDK_MCHTMR=y;HPMSOC_HAS_HPMSDK_PLICSW=y;HPMSOC_HAS_HPMSDK_GPTMR=y;HPMSOC_HAS_HPMSDK_UART=y;HPMSOC_HAS_HPMSDK_I2C=y;HPMSOC_HAS_HPMSDK_SPI=y;HPMSOC_HAS_HPMSDK_CRC=y;HPMSOC_HAS_HPMSDK_TSNS=y;HPMSOC_HAS_HPMSDK_MBX=y;HPMSOC_HAS_HPMSDK_EWDG=y;HPMSOC_HAS_HPMSDK_DMAMUX=y;HPMSOC_HAS_HPMSDK_DMAV2=y;HPMSOC_HAS_HPMSDK_PPI=y;HPMSOC_HAS_HPMSDK_GPIOM=y;HPMSOC_HAS_HPMSDK_LOBS=y;HPMSOC_HAS_HPMSDK_ADC16=y;HPMSOC_HAS_HPMSDK_ACMP=y;HPMSOC_HAS_HPMSDK_I2S=y;HPMSOC_HAS_HPMSDK_DAO=y;HPMSOC_HAS_HPMSDK_PDMLITE=y;HPMSOC_HAS_HPMSDK_MCAN=y;HPMSOC_HAS_HPMSDK_PTPC=y;HPMSOC_HAS_HPMSDK_QEIV2=y;HPMSOC_HAS_HPMSDK_QEOV2=y;HPMSOC_HAS_HPMSDK_PWMV2=y;HPMSOC_HAS_HPMSDK_RDC=y;HPMSOC_HAS_HPMSDK_SDM=y;HPMSOC_HAS_HPMSDK_PLB=y;HPMSOC_HAS_HPMSDK_SYNT=y;HPMSOC_HAS_HPMSDK_SEI=y;HPMSOC_HAS_HPMSDK_TRGM=y;HPMSOC_HAS_HPMSDK_MTG=y;HPMSOC_HAS_HPMSDK_VSC=y;HPMSOC_HAS_HPMSDK_CLC=y;HPMSOC_HAS_HPMSDK_ENET=y;HPMSOC_HAS_HPMSDK_USB=y;HPMSOC_HAS_HPMSDK_TSW=y;HPMSOC_HAS_HPMSDK_ESC=y;HPMSOC_HAS_HPMSDK_FEMC=y;HPMSOC_HAS_HPMSDK_FFA=y;HPMSOC_HAS_HPMSDK_SDP=y;HPMSOC_HAS_HPMSDK_PSEC=y;HPMSOC_HAS_HPMSDK_PMON=y;HPMSOC_HAS_HPMSDK_RNG=y;HPMSOC_HAS_HPMSDK_KEYM=y;HPMSOC_HAS_HPMSDK_OTP=y;HPMSOC_HAS_HPMSDK_SYSCTL=y;HPMSOC_HAS_HPMSDK_IOC=y;HPMSOC_HAS_HPMSDK_PLLCTLV2=y;HPMSOC_HAS_HPMSDK_PPOR=y;HPMSOC_HAS_HPMSDK_PCFG=y;HPMSOC_HAS_HPMSDK_PDGO=y;HPMSOC_HAS_HPMSDK_PGPR=y;HPMSOC_HAS_HPMSDK_BACC=y;HPMSOC_HAS_HPMSDK_BPOR=y;HPMSOC_HAS_HPMSDK_BCFG=y;HPMSOC_HAS_HPMSDK_BGPR=y;HPMSOC_HAS_HPMSDK_BSEC=y;HPMSOC_HAS_HPMSDK_RTC=y;HPMSOC_HAS_HPMSDK_BKEY=y;HPMSOC_HAS_HPMSDK_BMON=y;HPMSOC_HAS_HPMSDK_TAMP=y;HPMSOC_HAS_HPMSDK_MONO=y;HPMSOC_HAS_HPMSDK_PMP=y;HPM_SES_USE_SEGGER_LD=1;"
+    debug_cpu_registers_file="..\..\hpm_sdk\app\hpm_servo\hpm_sdk_localized_for_hpm_servo\soc\HPM6E00\HPM6E80\hpm_ses_riscv_cpu_regs.xml"
+    debug_register_definition_file="..\..\hpm_sdk\app\hpm_servo\hpm_sdk_localized_for_hpm_servo\soc\HPM6E00\HPM6E80\hpm_ses_reg.xml"
+    debug_restrict_memory_access="No"
+    gdb_server_write_timeout="300"
+    link_symbol_definitions="_heap_size=0x4000;_stack_size=0x4000;_flash_size=16M;_extram_size=32M;_noncacheable_size=256K;" />
+  <configuration
+    Name="Debug"
+    c_preprocessor_definitions="DEBUG"
+    default_code_section=".slow"
+    default_const_section=".data"
+    default_data_section=".data"
+    gcc_debugging_level="Level 3"
+    gcc_optimization_level="None"
+    gdb_server_allow_memory_access_during_execution="Yes"
+    gdb_server_ignore_checksum_errors="No"
+    gdb_server_register_access="General and Individual" />
+  <configuration
+    Name="Release"
+    c_preprocessor_definitions="NDEBUG"
+    default_code_section=".slow"
+    default_const_section=".data"
+    gcc_debugging_level="Level 3"
+    gcc_omit_frame_pointer="Yes"
+    gcc_optimization_level="None" />
+  <project Name="hpm_servo - hpm_servo">
+    <configuration
+      LIBRARY_IO_TYPE="STD"
+      Name="Common"
+      RISCV_TOOLCHAIN_VARIANT="Standard"
+      arm_assembler_variant="SEGGER"
+      arm_compiler_variant="gcc"
+      arm_linker_heap_size="0x4000"
+      arm_linker_no_warn_on_mismatch="Yes"
+      arm_linker_stack_size="0x4000"
+      arm_linker_variant="SEGGER"
+      arm_rtl_variant="SEGGER"
+      build_generic_options_file_name=""
+      build_output_file_name="$(OutDir)/demo$(EXE)"
+      c_additional_options="-Wall;-Wundef;-Wno-format;-fomit-frame-pointer;-fno-builtin;-ffunction-sections;-fdata-sections;-g"
+      c_user_include_directories="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/arch;../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/arch/riscv/l1c;../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/arch/riscv/intc;../../hpm_sdk/boards/hpm_servo;../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80;../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/ip;../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/toolchains;../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/boot;../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/inc;../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/utils;../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/components/debug_console;../build_tmp/generated/include;"
+      debug_target_connection="J-Link"
+      gcc_all_warnings_command_line_options="-Wall;-Wextra;-Wno-format"
+      gcc_cplusplus_language_standard="c++11"
+      gcc_enable_all_warnings="Yes"
+      heap_size="0x4000"
+      libcxx="Yes"
+      link_linker_script_file="..\..\hpm_sdk\app\hpm_servo\hpm_sdk_localized_for_hpm_servo\soc\HPM6E00\HPM6E80\toolchains\segger\flash_xip.icf"
+      link_use_linker_script_file="Yes"
+      linker_output_format="bin"
+      linker_printf_fmt_level="int"
+      linker_printf_fp_enabled="Float"
+      linker_printf_wchar_enabled="No"
+      linker_printf_width_precision_supported="Yes"
+      linker_scanf_character_group_matching_enabled="No"
+      linker_scanf_fmt_level="int"
+      linker_scanf_fp_enabled="No"
+      post_build_command="&quot;$(OBJDUMP)&quot; -S -d &quot;$(OutDir)/demo$(EXE)&quot; &gt; &quot;$(OutDir)/demo.asm&quot;"
+      project_directory=""
+      project_type="Executable"
+      rv_abi="ilp32"
+      rv_arch_ext=""
+      rv_arch_zba="Yes"
+      rv_arch_zbb="Yes"
+      rv_arch_zbc="Yes"
+      rv_arch_zbs="Yes"
+      rv_arch_zicsr="Yes"
+      rv_arch_zifencei="Yes"
+      rv_architecture="rv32imac"
+      rv_debug_extensions="None"
+      rv_toolchain_prefix=""
+      stack_size="0x4000"
+      target_device_name="HPM6E80xVMx" />
+    <configuration
+      Name="Debug"
+      c_user_include_directories="$(ProjectDir)..\\..\\..\\Misc\\Include\\;$(ProjectDir)..\\..\\..\\Platform\\Driver\\Include;$(ProjectDir)..\\..\\..\\Platform\\Device\\Include;$(ProjectDir)..\\..\\..\\Platform\\Interface\\Include;$(ProjectDir)..\\..\\..\\Platform\\Application\\Include;$(ProjectDir)..\\..\\..\\Servo Control\\StdKernel\\include;$(ProjectDir)..\\..\\..\\Servo Control\\AccKernel\\include;$(ProjectDir)..\\..\\..\\Servo Control\\Auxiliary\\include;$(ProjectDir)..\\..\\..\\Servo Control\\HpvKernel\\include;$(ProjectDir)..\\..\\..\\BackGround\\include;$(ProjectDir)..\\..\\..\\BSP\\include;$(ProjectDir)..\\..\\..\\CommEntry\\include;$(ProjectDir)..\\..\\..\\CommEntry\\SdoConfig\\Include;$(ProjectDir)..\\..\\..\\Middle\\Inc\\"
+      default_code_section=".slow"
+      default_const_section=".data"
+      gcc_optimization_level="Level 2 balanced"
+      link_linker_script_file="$(ProjectDir)/flash_xip_core0_app.icf"
+      post_build_command="&quot;$(OBJDUMP)&quot; -S -d &quot;$(OutDir)/demo$(EXE)&quot; &gt; &quot;$(OutDir)/demo.asm&quot;" />
+    <configuration
+      Name="Release"
+      build_output_file_name="$(OutDir)/demo$(EXE)"
+      c_user_include_directories="$(ProjectDir)..\\..\\..\\Misc\\Include\\;$(ProjectDir)..\\..\\..\\Platform\\Driver\\Include;$(ProjectDir)..\\..\\..\\Platform\\Device\\Include;$(ProjectDir)..\\..\\..\\Platform\\Interface\\Include;$(ProjectDir)..\\..\\..\\Platform\\Application\\Include;$(ProjectDir)..\\..\\..\\Servo Control\\StdKernel\\include;$(ProjectDir)..\\..\\..\\Servo Control\\AccKernel\\include;$(ProjectDir)..\\..\\..\\Servo Control\\Auxiliary\\include;$(ProjectDir)..\\..\\..\\Servo Control\\HpvKernel\\include;$(ProjectDir)..\\..\\..\\BackGround\\include;$(ProjectDir)..\\..\\..\\BSP\\include;$(ProjectDir)..\\..\\..\\CommEntry\\include;$(ProjectDir)..\\..\\..\\CommEntry\\SdoConfig\\Include;$(ProjectDir)..\\..\\..\\Middle\\Inc\\."
+      default_code_section=".slow"
+      default_const_section=".data"
+      gcc_optimization_level="Level 2 balanced"
+      link_linker_script_file="$(ProjectDir)/flash_xip_core0_app.icf"
+      post_build_command="&quot;$(OBJDUMP)&quot; -S -d &quot;$(OutDir)/demo$(EXE)&quot; &gt; &quot;$(OutDir)/demo.asm&quot; &amp;&amp; cp &quot;$(OutDir)/demo.bin&quot; &quot;$(OutDir)/SD_154_HPM6E00_C0OF_SV_V154-XX-XX.h6E8cr0&quot;" />
+    <folder Name="BackGround">
+      <folder Name="include">
+        <file file_name="../../BackGround/include/BackGround.h" />
+        <file file_name="../../BackGround/include/BackGroundTask.h" />
+      </folder>
+      <folder Name="src">
+        <file file_name="../../BackGround/src/BackGround.c" />
+        <file file_name="../../BackGround/src/BackGroundTask.c" />
+      </folder>
+    </folder>
+    <folder Name="BSP">
+      <configuration Name="Common" gcc_optimization_level="None" />
+      <folder Name="include">
+        <file file_name="../../BSP/include/HalHardResRZT2M.h" />
+      </folder>
+      <folder Name="src">
+        <file file_name="../../BSP/src/HalHardResRZT2M.c">
+          <configuration
+            Name="Debug"
+            gcc_optimization_level="Level 2 balanced" />
+          <configuration
+            Name="Release"
+            gcc_optimization_level="Level 2 balanced" />
+        </file>
+      </folder>
+    </folder>
+    <folder Name="CommEntry">
+      <folder Name="include">
+        <file file_name="../../CommEntry/include/relay_packet.h" />
+        <file file_name="../../CommEntry/include/rn_com.h" />
+        <file file_name="../../CommEntry/include/rqueue.h" />
+        <file file_name="../../CommEntry/include/TuningCmd.h" />
+      </folder>
+      <folder Name="Inter">
+        <folder Name="include">
+          <file file_name="../../CommEntry/SdoConfig/Include/inter_access.h" />
+          <file file_name="../../CommEntry/SdoConfig/Include/inter_opfunction.h" />
+          <file file_name="../../CommEntry/SdoConfig/Include/inter_slave.h" />
+          <file file_name="../../CommEntry/SdoConfig/Include/inter_table.h" />
+        </folder>
+        <folder Name="src">
+          <file file_name="../../CommEntry/SdoConfig/Source/inter_access.c">
+            <configuration Name="Debug" gcc_optimization_level="None" />
+          </file>
+          <file file_name="../../CommEntry/SdoConfig/Source/inter_opfunction.c">
+            <configuration Name="Common" gcc_optimization_level="None" />
+            <configuration Name="Debug" gcc_optimization_level="None" />
+            <configuration
+              Name="Release"
+              gcc_optimization_level="Level 2 balanced" />
+          </file>
+          <file file_name="../../CommEntry/SdoConfig/Source/inter_slave.c" />
+          <file file_name="../../CommEntry/SdoConfig/Source/inter_table.c" />
+        </folder>
+      </folder>
+      <folder Name="src">
+        <configuration Name="Common" gcc_optimization_level="None" />
+        <file file_name="../../CommEntry/src/relay_packet.c" />
+        <file file_name="../../CommEntry/src/rn_com.c" />
+        <file file_name="../../CommEntry/src/rqueue.c" />
+        <file file_name="../../CommEntry/src/TuningCmd.c" />
+      </folder>
+    </folder>
+    <folder Name="hpm_sdk">
+      <configuration
+        Name="Common"
+        default_code_section=".text"
+        default_const_section=".rodata" />
+      <folder Name="arch">
+        <configuration Name="Common" default_code_section=".text" />
+        <folder Name="riscv">
+          <folder Name="l1c">
+            <configuration
+              Name="Common"
+              build_intermediate_directory="Output/$(Configuration)/Obj/$(ProjectName)/arch/riscv/l1c" />
+            <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/arch/riscv/l1c/hpm_l1c_drv.c">
+              <configuration
+                Name="Common"
+                build_object_file_name="$(IntDir)/hpm_l1c_drv.c$(OBJ)" />
+            </file>
+          </folder>
+        </folder>
+      </folder>
+      <folder Name="boards">
+        <configuration
+          Name="Common"
+          default_code_section=".slow"
+          default_const_section=".data" />
+        <folder Name="hpm_servo">
+          <configuration
+            Name="Common"
+            build_intermediate_directory="Output/$(Configuration)/Obj/$(ProjectName)/boards/hpm_servo" />
+          <file file_name="..\..\hpm_sdk\boards\hpm_servo\board.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/board.c$(OBJ)" />
+          </file>
+          <file file_name="..\..\hpm_sdk\boards\hpm_servo\pinmux.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/pinmux.c$(OBJ)" />
+          </file>
+        </folder>
+      </folder>
+      <folder Name="components">
+        <configuration
+          Name="Common"
+          default_code_section=".slow"
+          default_const_section=".data" />
+        <folder Name="debug_console">
+          <configuration
+            Name="Common"
+            build_intermediate_directory="Output/$(Configuration)/Obj/$(ProjectName)/components/debug_console" />
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/components/debug_console/hpm_debug_console.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_debug_console.c$(OBJ)" />
+          </file>
+        </folder>
+      </folder>
+      <folder Name="drivers">
+        <configuration
+          Name="Common"
+          default_code_section=".slow"
+          default_const_section=".data" />
+        <folder Name="src">
+          <configuration
+            Name="Common"
+            build_intermediate_directory="Output/$(Configuration)/Obj/$(ProjectName)/drivers/src" />
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_acmp_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_acmp_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_adc16_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_adc16_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_clc_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_clc_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_crc_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_crc_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_dao_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_dao_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_dmav2_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_dmav2_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_enc_pos_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_enc_pos_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_enet_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_enet_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_esc_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_esc_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_ewdg_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_ewdg_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_femc_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_femc_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_ffa_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_ffa_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_gpio_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_gpio_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_gptmr_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_gptmr_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_i2c_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_i2c_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_i2s_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_i2s_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_lobs_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_lobs_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_mcan_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_mcan_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_mchtmr_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_mchtmr_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_mtg_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_mtg_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_pcfg_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_pcfg_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_pdmlite_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_pdmlite_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_plb_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_plb_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_pllctlv2_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_pllctlv2_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_pmp_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_pmp_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_ppi.c" />
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_ppi_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_ppi_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_ptpc_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_ptpc_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_pwmv2_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_pwmv2_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_qeiv2_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_qeiv2_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_qeov2_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_qeov2_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_rdc_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_rdc_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_rng_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_rng_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_rtc_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_rtc_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_sdm_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_sdm_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_sdp_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_sdp_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_sei_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_sei_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_spi_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_spi_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_tamp_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_tamp_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_tsns_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_tsns_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_tsw_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_tsw_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_uart_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_uart_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_usb_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_usb_drv.c$(OBJ)" />
+          </file>
+          <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/drivers/src/hpm_vsc_drv.c">
+            <configuration
+              Name="Common"
+              build_object_file_name="$(IntDir)/hpm_vsc_drv.c$(OBJ)" />
+          </file>
+        </folder>
+      </folder>
+      <folder Name="soc">
+        <configuration
+          Name="Common"
+          default_code_section=".slow"
+          default_const_section=".data" />
+        <folder Name="HPM6E00">
+          <folder Name="HPM6E80">
+            <configuration
+              Name="Common"
+              build_intermediate_directory="Output/$(Configuration)/Obj/$(ProjectName)/soc/HPM6E00/HPM6E80" />
+            <folder Name="boot">
+              <configuration
+                Name="Common"
+                build_intermediate_directory="Output/$(Configuration)/Obj/$(ProjectName)/soc/HPM6E00/HPM6E80/boot" />
+              <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/boot/hpm_bootheader.c">
+                <configuration
+                  Name="Common"
+                  build_object_file_name="$(IntDir)/hpm_bootheader.c$(OBJ)" />
+              </file>
+            </folder>
+            <folder Name="toolchains">
+              <configuration
+                Name="Common"
+                build_intermediate_directory="Output/$(Configuration)/Obj/$(ProjectName)/soc/HPM6E00/HPM6E80/toolchains" />
+              <configuration Name="Debug" default_code_section=".text" />
+              <configuration Name="Release" default_code_section=".text" />
+              <folder Name="segger">
+                <configuration
+                  Name="Common"
+                  build_intermediate_directory="Output/$(Configuration)/Obj/$(ProjectName)/soc/HPM6E00/HPM6E80/toolchains/segger" />
+                <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/toolchains/segger/startup.s">
+                  <configuration
+                    Name="Common"
+                    build_object_file_name="$(IntDir)/startup.s$(OBJ)" />
+                </file>
+              </folder>
+              <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/toolchains/reset.c">
+                <configuration
+                  Name="Common"
+                  build_object_file_name="$(IntDir)/reset.c$(OBJ)" />
+              </file>
+              <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/toolchains/trap.c">
+                <configuration
+                  Name="Common"
+                  build_object_file_name="$(IntDir)/trap.c$(OBJ)" />
+              </file>
+            </folder>
+            <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/hpm_clock_drv.c">
+              <configuration
+                Name="Common"
+                build_object_file_name="$(IntDir)/hpm_clock_drv.c$(OBJ)" />
+            </file>
+            <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/hpm_otp_drv.c">
+              <configuration
+                Name="Common"
+                build_object_file_name="$(IntDir)/hpm_otp_drv.c$(OBJ)" />
+            </file>
+            <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/hpm_qeiv2_soc_drv.c">
+              <configuration
+                Name="Common"
+                build_object_file_name="$(IntDir)/hpm_qeiv2_soc_drv.c$(OBJ)" />
+            </file>
+            <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/hpm_sysctl_drv.c">
+              <configuration
+                Name="Common"
+                build_object_file_name="$(IntDir)/hpm_sysctl_drv.c$(OBJ)" />
+            </file>
+            <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/hpm_trgm_soc_drv.c">
+              <configuration
+                Name="Common"
+                build_object_file_name="$(IntDir)/hpm_trgm_soc_drv.c$(OBJ)" />
+            </file>
+            <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/soc/HPM6E00/HPM6E80/system.c">
+              <configuration
+                Name="Common"
+                build_object_file_name="$(IntDir)/system.c$(OBJ)" />
+            </file>
+          </folder>
+        </folder>
+      </folder>
+      <folder Name="utils">
+        <configuration
+          Name="Common"
+          default_code_section=".slow"
+          default_const_section=".data" />
+        <configuration
+          Name="Common"
+          build_intermediate_directory="Output/$(Configuration)/Obj/$(ProjectName)/utils" />
+        <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/utils/hpm_crc32.c">
+          <configuration
+            Name="Common"
+            build_object_file_name="$(IntDir)/hpm_crc32.c$(OBJ)" />
+        </file>
+        <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/utils/hpm_ffssi.c">
+          <configuration
+            Name="Common"
+            build_object_file_name="$(IntDir)/hpm_ffssi.c$(OBJ)" />
+        </file>
+        <file file_name="../../hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo/utils/hpm_swap.c">
+          <configuration
+            Name="Common"
+            build_object_file_name="$(IntDir)/hpm_swap.c$(OBJ)" />
+        </file>
+      </folder>
+    </folder>
+    <folder Name="Middle">
+      <configuration Name="Debug" gcc_optimization_level="Level 2 balanced" />
+      <folder Name="include">
+        <file file_name="../../Middle/inc/ecatCia402.h" />
+        <file file_name="../../Middle/inc/gs_axis_cfg.h" />
+        <file file_name="../../Middle/inc/gs_caps.h" />
+        <file file_name="../../Middle/inc/gs_cfg.h" />
+        <file file_name="../../Middle/inc/gs_dev_apply.h" />
+        <file file_name="../../Middle/inc/gs_dev_table.h" />
+        <file file_name="../../Middle/inc/gs_device_manager.h" />
+        <file file_name="../../Middle/inc/gs_device_port.h" />
+        <file file_name="../../Middle/inc/gs_drv_registry.h" />
+        <file file_name="../../Middle/inc/gs_enc.h" />
+        <file file_name="../../Middle/inc/gs_ether.h" />
+        <file file_name="../../Middle/inc/gs_hw_inventory.h" />
+        <file file_name="../../Middle/inc/gs_hw_roles.h" />
+        <file file_name="../../Middle/inc/gs_od_write.h" />
+        <file file_name="../../Middle/inc/gs_param_store.h" />
+        <file file_name="../../Middle/inc/gs_ph_res.h" />
+        <file file_name="../../Middle/inc/gs_pos_cmp.h" />
+        <file file_name="../../Middle/inc/gs_props.h" />
+        <file file_name="../../Middle/inc/gs_types.h" />
+      </folder>
+      <folder Name="src">
+        <file file_name="../../Middle/src/ecatCia402.c">
+          <configuration Name="Common" gcc_optimization_level="None" />
+          <configuration
+            Name="Release"
+            gcc_optimization_level="Level 2 balanced" />
+        </file>
+        <file file_name="../../Middle/src/example.c" />
+        <file file_name="../../Middle/src/gs_axis_cfg.c" />
+        <file file_name="../../Middle/src/gs_caps.c" />
+        <file file_name="../../Middle/src/gs_cfg.c" />
+        <file file_name="../../Middle/src/gs_dev_apply.c" />
+        <file file_name="../../Middle/src/gs_dev_table.c" />
+        <file file_name="../../Middle/src/gs_device_manager.c">
+          <configuration
+            Name="Common"
+            gcc_debugging_level="None"
+            gcc_optimization_level="None" />
+          <configuration
+            Name="Release"
+            gcc_optimization_level="Level 2 balanced" />
+        </file>
+        <file file_name="../../Middle/src/gs_device_port.c">
+          <configuration Name="Debug" gcc_optimization_level="None" />
+        </file>
+        <file file_name="../../Middle/src/gs_drv_registry.c">
+          <configuration
+            Name="Common"
+            gcc_debugging_level="None"
+            gcc_optimization_level="None" />
+          <configuration
+            Name="Debug"
+            gcc_optimization_level="Level 2 balanced" />
+          <configuration
+            Name="Release"
+            gcc_optimization_level="Level 2 balanced" />
+        </file>
+        <file file_name="../../Middle/src/gs_enc.c">
+          <configuration Name="Common" gcc_debugging_level="None" />
+          <configuration Name="Debug" gcc_optimization_level="None" />
+        </file>
+        <file file_name="../../Middle/src/gs_enc_registry.c">
+          <configuration
+            Name="Common"
+            gcc_debugging_level="None"
+            gcc_optimization_level="None" />
+          <configuration
+            Name="Debug"
+            gcc_optimization_level="Level 2 balanced" />
+          <configuration
+            Name="Release"
+            gcc_optimization_level="Level 2 balanced" />
+        </file>
+        <file file_name="../../Middle/src/gs_ether.c" />
+        <file file_name="../../Middle/src/gs_hw_inventory.c" />
+        <file file_name="../../Middle/src/gs_od_write.c" />
+        <file file_name="../../Middle/src/gs_param_store.c" />
+        <file file_name="../../Middle/src/gs_pos_cmp.c">
+          <configuration Name="Debug" gcc_optimization_level="None" />
+        </file>
+        <file file_name="../../Middle/src/gs_press_easy_craft.c" />
+        <file file_name="../../Middle/src/gs_props.c" />
+      </folder>
+    </folder>
+    <folder Name="Misc">
+      <folder Name="include">
+        <file file_name="../../Misc/Include/misc_assert.h" />
+        <file file_name="../../Misc/Include/misc_basic.h" />
+        <file file_name="../../Misc/Include/misc_config.h" />
+        <file file_name="../../Misc/Include/misc_crc_cal.h" />
+        <file file_name="../../Misc/Include/misc_export.h" />
+      </folder>
+      <folder Name="src">
+        <file file_name="../../Misc/Source/misc_assert.c" />
+        <file file_name="../../Misc/Source/misc_crc_cal.c" />
+        <file file_name="../../Misc/Source/misc_fsm.c" />
+        <file file_name="../../Misc/Source/misc_queue.c" />
+      </folder>
+    </folder>
+    <folder Name="Platform">
+      <folder Name="App">
+        <configuration
+          Name="Common"
+          default_code_section=".fast"
+          default_const_section=".data" />
+        <folder Name="include">
+          <file file_name="../../Platform/Application/Include/app_virtual_memory.h" />
+          <file file_name="../../Platform/Application/Include/d_common_api.h" />
+          <file file_name="../../Platform/Application/Include/d_shm_api.h" />
+          <file file_name="../../Platform/Application/Include/d_shm_struct.h" />
+          <file file_name="../../Platform/Application/Include/shm_fields.h" />
+          <file file_name="../../Platform/Application/Include/shm_io.h" />
+          <file file_name="../../Platform/Application/Include/spiFramOpt.h" />
+          <file file_name="../../Platform/Application/Include/wave_record_flash.h" />
+        </folder>
+        <folder Name="src">
+          <file file_name="../../Platform/Application/Source/app_virtual_memory.c" />
+          <file file_name="../../Platform/Application/Source/d_shm_struct.c" />
+          <file file_name="../../Platform/Application/Source/shm_fields.c" />
+          <file file_name="../../Platform/Application/Source/shm_io.c">
+            <configuration Name="Common" gcc_optimization_level="None" />
+          </file>
+          <file file_name="../../Platform/Application/Source/spiFramOpt.c" />
+          <file file_name="../../Platform/Application/Source/wave_record_flash.c">
+            <configuration Name="Debug" gcc_optimization_level="None" />
+          </file>
+        </folder>
+      </folder>
+      <folder Name="Device">
+        <folder Name="include">
+          <file file_name="../../Platform/Device/Include/hal_adc.h" />
+          <file file_name="../../Platform/Device/Include/hal_core_com.h" />
+          <file file_name="../../Platform/Device/Include/hal_device.h" />
+          <file file_name="../../Platform/Device/Include/hal_fram.h" />
+          <file file_name="../../Platform/Device/Include/hal_pin.h" />
+          <file file_name="../../Platform/Device/Include/hal_sflash.h" />
+          <file file_name="../../Platform/Device/Include/hal_sysctl.h" />
+          <file file_name="../../Platform/Device/Include/hal_timer.h" />
+        </folder>
+        <folder Name="src">
+          <file file_name="../../Platform/Device/Source/hal_adc.c" />
+          <file file_name="../../Platform/Device/Source/hal_core_com.c" />
+          <file file_name="../../Platform/Device/Source/hal_device.c" />
+          <file file_name="../../Platform/Device/Source/hal_fram.c" />
+          <file file_name="../../Platform/Device/Source/hal_pin.c" />
+          <file file_name="../../Platform/Device/Source/hal_sflash.c" />
+          <file file_name="../../Platform/Device/Source/hal_sysctl.c" />
+          <file file_name="../../Platform/Device/Source/hal_timer.c" />
+        </folder>
+      </folder>
+      <folder Name="Driver">
+        <folder Name="include">
+          <file file_name="../../Platform/Driver/Include/drv_adc.h" />
+          <file file_name="../../Platform/Driver/Include/drv_core_com.h" />
+          <file file_name="../../Platform/Driver/Include/drv_fram.h" />
+          <file file_name="../../Platform/Driver/Include/drv_pin.h" />
+          <file file_name="../../Platform/Driver/Include/drv_sflash.h" />
+          <file file_name="../../Platform/Driver/Include/drv_sram.h" />
+          <file file_name="../../Platform/Driver/Include/drv_sysctl.h" />
+          <file file_name="../../Platform/Driver/Include/drv_timer.h" />
+        </folder>
+        <folder Name="src">
+          <file file_name="../../Platform/Driver/Source/drv_adc.c" />
+          <file file_name="../../Platform/Driver/Source/drv_core_com.c">
+            <configuration
+              Name="Common"
+              gcc_optimization_level="Level 2 balanced" />
+          </file>
+          <file file_name="../../Platform/Driver/Source/drv_fram.c" />
+          <file file_name="../../Platform/Driver/Source/drv_pin.c" />
+          <file file_name="../../Platform/Driver/Source/drv_sflash.c" />
+          <file file_name="../../Platform/Driver/Source/drv_sram.c" />
+          <file file_name="../../Platform/Driver/Source/drv_sysctl.c" />
+          <file file_name="../../Platform/Driver/Source/drv_timer.c" />
+        </folder>
+      </folder>
+      <folder Name="Interface">
+        <folder Name="include">
+          <file file_name="../../Platform/Interface/Include/hal_interface.h" />
+        </folder>
+        <folder Name="src">
+          <file file_name="../../Platform/Interface/Source/hal_interface.c" />
+        </folder>
+      </folder>
+    </folder>
+    <folder Name="Servo Control">
+      <configuration
+        Name="Common"
+        default_code_section=".fast"
+        default_const_section=".data" />
+      <folder Name="AccKernel">
+        <folder Name="include">
+          <file file_name="../../Servo Control/AccKernel/include/AlmProtMonit.h" />
+          <file file_name="../../Servo Control/AccKernel/include/CurrCtlKernel.h" />
+          <file file_name="../../Servo Control/AccKernel/include/FluxPosAdj.h" />
+          <file file_name="../../Servo Control/AccKernel/include/HalMeasDrive.h" />
+          <file file_name="../../Servo Control/AccKernel/include/HalResource.h" />
+          <file file_name="../../Servo Control/AccKernel/include/ModelParaDetect.h" />
+          <file file_name="../../Servo Control/AccKernel/include/MotorParams.h" />
+          <file file_name="../../Servo Control/AccKernel/include/StatePredictEst.h" />
+        </folder>
+        <folder Name="src">
+          <file file_name="../../Servo Control/AccKernel/src/AlmProtMonit.c" />
+          <file file_name="../../Servo Control/AccKernel/src/FluxPosAdj.c" />
+          <file file_name="../../Servo Control/AccKernel/src/HalMeasDrive.c" />
+          <file file_name="../../Servo Control/AccKernel/src/ModelParaDetect.c" />
+          <file file_name="../../Servo Control/AccKernel/src/MotorParams.c" />
+        </folder>
+      </folder>
+      <folder Name="Auxiliary">
+        <folder Name="include">
+          <file file_name="../../Servo Control/Auxiliary/include/PrmMacroDef.h" />
+          <file file_name="../../Servo Control/Auxiliary/include/ServoApp.h" />
+          <file file_name="../../Servo Control/Auxiliary/include/SevObjDictTbl.h" />
+          <file file_name="../../Servo Control/Auxiliary/include/SevObjMang.h" />
+          <file file_name="../../Servo Control/Auxiliary/include/SevTaskSched.h" />
+        </folder>
+        <folder Name="src">
+          <file file_name="../../Servo Control/Auxiliary/src/ServoApp.c">
+            <configuration Name="Debug" gcc_optimization_level="None" />
+          </file>
+          <file file_name="../../Servo Control/Auxiliary/src/SevObjDictTbl.c" />
+          <file file_name="../../Servo Control/Auxiliary/src/SevObjMang.c" />
+          <file file_name="../../Servo Control/Auxiliary/src/SevTaskSched.c" />
+        </folder>
+      </folder>
+      <folder Name="HpvKernel">
+        <folder Name="include">
+          <file file_name="../../Servo Control/HpvKernel/include/AdvCtlKernel.h" />
+          <file file_name="../../Servo Control/HpvKernel/include/EmbdAppKernel.h" />
+          <file file_name="../../Servo Control/HpvKernel/include/IteratLearnCtl.h" />
+          <file file_name="../../Servo Control/HpvKernel/include/PcmdMaker.h" />
+          <file file_name="../../Servo Control/HpvKernel/include/PosCtlKernel.h" />
+          <file file_name="../../Servo Control/HpvKernel/include/PreFitCtlKernel.h" />
+          <file file_name="../../Servo Control/HpvKernel/include/RefFilt.h" />
+          <file file_name="../../Servo Control/HpvKernel/include/SeqCtlKernel.h" />
+          <file file_name="../../Servo Control/HpvKernel/include/VelCtlKernel.h" />
+        </folder>
+        <folder Name="src">
+          <file file_name="../../Servo Control/HpvKernel/src/EmbdAppKernel.c" />
+          <file file_name="../../Servo Control/HpvKernel/src/IteratLearnCtl.c" />
+          <file file_name="../../Servo Control/HpvKernel/src/PreFitCtlKernel.c" />
+          <file file_name="../../Servo Control/HpvKernel/src/SeqCtlKernel.c" />
+        </folder>
+      </folder>
+      <folder Name="StdKernel">
+        <folder Name="include">
+          <file file_name="../../Servo Control/StdKernel/include/DspCpu.h" />
+          <file file_name="../../Servo Control/StdKernel/include/FunLutTbl.h" />
+          <file file_name="../../Servo Control/StdKernel/include/Kernel.h" />
+          <file file_name="../../Servo Control/StdKernel/include/VirFloatMath.h" />
+        </folder>
+        <folder Name="src">
+          <file file_name="../../Servo Control/StdKernel/src/ServoCtlLib.a" />
+          <file file_name="../../Servo Control/StdKernel/src/ServoStdLib.a" />
+        </folder>
+      </folder>
+    </folder>
+    <file file_name="../../hpm_sdk/app/hpm_servo/src/main.c">
+      <configuration
+        Name="Common"
+        build_object_file_name="$(IntDir)/main.c$(OBJ)" />
+    </file>
+  </project>
+</solution>

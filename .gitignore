@@ -1,5 +1,17 @@
 # SES IDE session state (window layout, open files, active project) - per-user, rewritten on every IDE use
 *.emSession
 
-# GSFDghPro reference dump: company-encrypted files (TSD ciphertext), local-only, never commit
-reference/GSFDghPro/
+# GSFDghPro reference dump: skip vendored SDK copies and build artifacts
+reference/GSFDghPro/hpm_comm/hpm_sdk/
+reference/GSFDghPro/hpm_servo/hpm_sdk/
+reference/GSFDghPro/**/*.pbi
+reference/GSFDghPro/**/build_tmp/
+reference/GSFDghPro/**/Debug/
+reference/GSFDghPro/**/Release/
+reference/GSFDghPro/**/.cmake/
+reference/GSFDghPro/**/CMakeFiles/
+reference/GSFDghPro/**/CMakeCache.txt
+reference/GSFDghPro/**/*.ninja
+reference/GSFDghPro/**/.ninja_log
+reference/GSFDghPro/**/compile_commands.json
+reference/GSFDghPro/**/cmake_install.cmake

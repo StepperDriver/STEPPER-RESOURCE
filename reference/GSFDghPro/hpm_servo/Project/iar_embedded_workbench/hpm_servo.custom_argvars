@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<iarUserArgVars>
+<group name="HPM_SDK" active="true">
+<variable>
+<name>HPM_SDK_BASE</name>
+<value>D:/HPM_EC/hpm_servo/hpm_sdk/app/hpm_servo/hpm_sdk_localized_for_hpm_servo</value>
+</variable>
+</group>
+</iarUserArgVars>
