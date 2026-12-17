@@ -65,14 +65,50 @@
 
 ## 2026-12-14
 
-- 盘点了驱动层：5 个驱动（gpio/gptmr/sysctl/led/key）完成并过板验，中断收口与定时器测试提交已同步到 github/buffer（8da775c）。
+- 盘点了驱动层，5 个驱动（gpio/gptmr/sysctl/led/key）完成并过板验，中断收口与定时器测试提交已同步到 github/buffer（da775c）。
 - 把 bsp_gptmr 补成生产完整版：新增 cnt_get（周期内相位/测耗时）、reset（清零不停表）、start 加 RESTART/LIVE 两种生效模式（LIVE 在线改 RLD 不停表；期间先加的独立 period_set 后并入 start 的 mode 枚举）。
 - status 查/清合成一个：status_check 查清一体（true = 到过点，读后即清）。
 - 中断架构两轮改名定稿：isr.c → irq.c/irq.h（去掉 app_ 前缀）；分层口径定死——芯片级（init/PLIC 开线/ISR 清标志）归 bsp 驱动，应用层中断逻辑归各核 app/irq.c。
-- 新增 irq_set 线开关约定：init 不开线、irq_set 开线、irq_init 列队（对齐 TI 的 PIEIER/IER 分层），后续带中断的驱动一律照此。
+- 新增 irq_set 线开关约定：init 不开线、irq_set 开线、irq_init 列队（对应 TI 的 PIEIER/IER 分层），后续带中断的驱动一律照此。
 - 删掉了 tick_take 轮询层和 app_isr_init 旧接口：中断钩子在 irq 上下文直接干活（参考 TI pwm_isrhandler 直调业务），start 里先 halt 再开的顺序确认保留。
 - 照 gpio 的写法给 gptmr 瘦身：删光参数守卫和 SDK 返回值检查、不抽私有 helper、寄存器操作直排——非法枚举靠分支 else 拒绝，调用方自律。
-- 学习了 GPTMR 手册（54/55 章）和 SDK 全量 API，沉淀进 BSP.md 新增的 §6「定时器相关」大章节：家族全景、计数重载语义、中断三道闸、四大功能块归属、同步机制、6E80 IP 特性（单次/外部计数/输入监控支持，burst 不支持）、SDK 按功能块逐个对照表；对照了 joint 的 timer 驱动：8 ops 能力全覆盖，ops 框架按决议不引入。
+- 学习了 GPTMR 手册（54/55 章）和 SDK 全量 API，沉淀进 BSP.md 新增的 §6「定时器相关」大章节：家族全景、计数重载语义、中断三道闸、四大功能块归属、同步机制、6E80 IP 特性（单次/外部计数/输入监控支持，burst 不支持）、SDK 按功能块逐个对照表；对照了 joint 的 timer 驱动，ops 能力全覆盖，ops 框架按决议不引入。
 
-**待：本轮改动未提交（emBuild 已绿），实板回归待跑**
+**待办：本轮改动未提交（emBuild 已绿），实板回归待跑**
 **下一步仍是 M1：PWM、ADC 最小闭环**
+
+
+---
+
+## 2026-12-15
+
+- 重造了 master 分支：压成 3 个节点（重构根 + 分层收敛 + 实板验证），文档只留精简版 README，master/odd 同步强推 gitlab 和 github。
+- boot 的跳转逻辑独立成对：boot/include/boot_launch.h + boot/source/boot_launch.c，与 copy/upgrade/verify 并列，boot_retarget.c 删除。
+- boot 的废弃串口桩退役：挂上三核共用的 debug_console 组件，RTL 钩子换成真 UART 实现，boot 可直接 printf；README 的 I/O 政策行同步更正为三核统一真串口。
+- board 层公开 API 收敛到只剩 board_init：删零调用的 board_delay_us 和 3 行转发的 board_delay_ms，5 个调用文件改直调 SDK 的 clock_cpu_delay_ms。
+- LED 三个逐灯的活跃电平宏统一成一个 BOARD_PIN_LED_ACTIVE_LEVEL，与按键宏同构。
+- boot 工程挂上 DrvKernel（Board 只挂 board.h、Periph 只挂 bsp_gpio、Device 挂 bsp_led/bsp_key，按需裁剪）：引脚宏退役改用 bsp 层，boot_hw.c 的硬件初始化缩成 bsp_led_init + bsp_key_init，main 换 bsp_led_set / bsp_key_read。
+- 补了 PMP 概念：RISC-V 保护层 + HPM 扩展的 PMA 属性层，NONCACHEABLE_RAM / SHARE_RAM 各 32K 靠它标成非缓存，README 红线 #4 的硬件背景。
+- 修了 worklog 的混合编码（上一节 UTF-8 混进 GBK 文件导致乱码），全文统一 UTF-8。
+- 分三批提交：注释清扫、board_clock_init 修缮、boot_launch + debug_console。
+
+**待办：board 收敛 / LED 宏统一 / DrvKernel 接入三批改动待提交（emBuild 已绿），实板回归待跑**
+
+---
+
+## 2026-12-16
+
+- 建立了 IPC.md 核间通信设计提议稿：对照 joint 的核间通信（纯共享内存四区 + 魔数握手，不用 MBX 外设），提出了方向命名的四区划分、16 字节 seq/ack 帧头和 M1→M3 实施路线。
+- 扩写了 README：补齐架构、目录、内存规划、开发路线、构建红线、分支约定六节，目录与 API 命名同步定稿（三核目录大写、单 board.h、释放副核和全局中断的接口名）。
+- 配好了 VS Code 的 IntelliSense 三核各一份配置，查实 SES 内置工具链没有独立 gcc 驱动、编译器路径留空靠头文件路径解析，Ctrl+点击可以直跳定义了。
+- 改名了定时器驱动的启停接口（set → run），头文件、源文件、控制核调用点和 BSP.md 的 API 表四处同步。
+- 对照了 gptmr 和 uart 两个驱动的硬件表写法，结论具名指定初始化更稳（位置写法中间插删会静默错位、编译不报错），把 gptmr 的基址表和时钟表统一改成具名。
+- 摸清了 joint 核间通信传输层的全景：四区分工、故障双向握手（置位/应答一对魔数）、SDO 单深度信箱、PDO 裸区无同步；顺手纠正了之前"对端核链接脚本没划四区、PMP 不对称"的误读，实读确认两侧是对称的。
+- 提取了《双核通讯软件架构.pdf》全部 20 页，逐条核对与 joint 代码的一致性：帧结构、opcode、快速 SDO、对象字典、PDO 打包五大件逐字段吻合；散文里"帧头 6 字节"找到了出处（旧版头文件就是 6 字节，改成 8 后文档没跟上）；文档里的映射表名和示例值与实际代码有出入，确认以代码为准。
+- 把 PDF 协议层要点沉淀进 IPC.md 新增的参考小节，参考索引补了四处代码锚点。
+- 全栈对照了 joint 和我们的核间通信方案：传输层（帧头带序号/应答、写序红线）我们占优，差距在协议层——CMD 通道载荷还没定语义，给出折中倾向（借快速 SDO 包格式 + 极简参数表，不搬完整对象字典）。
+- 定案了 IPC.md 的文件落点：契约头和两侧重复的机制函数收进 IPC 目录（include 放格式、source 放机制件，两核工程挂同一份），comm 目录只放按文档来的翻译面，参数面归控制核；joint 的契约头两份拷贝改版漏同步的坑从根上避开。
+- 配套更新了 IPC.md 的实施步骤和待拍板清单：撤掉两条已定案项，新增控制核参数面落点一条，CMD 载荷改成三选一（裸结构体 / 快速 SDO 包 + 极简参数表 / 完整对象字典）。
+
+**待办：今天的文档与驱动改动未提交（IPC.md / README / bsp_gptmr 改名与具名表 / BSP.md）**
+**待拍板：IPC.md 里 ctrl 参数面目录、M2 CMD 载荷方案、帧头方案终选**
