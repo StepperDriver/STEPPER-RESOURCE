@@ -1,0 +1,2453 @@
+diff -ruN /mnt/data/middle_src/Middle/inc/gs_axis_cfg.h /mnt/data/work5/Middle_migrated/inc/gs_axis_cfg.h
+--- /mnt/data/middle_src/Middle/inc/gs_axis_cfg.h	2026-05-07 05:48:50.036305400 +0000
++++ /mnt/data/work5/Middle_migrated/inc/gs_axis_cfg.h	2026-05-07 06:18:48.462296253 +0000
+@@ -1,97 +1,197 @@
+-#ifndef GS_AXIS_CFG_H
+-#define GS_AXIS_CFG_H
+-
+-#ifdef __cplusplus
+-extern "C" {
+-#endif
+-
+-#include "d_common_api.h"
+-
+-/* --------------------------------------------------------------------------
+- * Axis configuration model
+- *
+- * This file defines the plain-data axis configuration used by:
+- *   - gs_device_manager (runtime cached config)
+- *   - gs_param_store    (persistent key/value mapping)
+- *   - gs_od_write       (online update / apply)
+- *
+- * Design goals:
+- *   1. No runtime pointers or opaque handles in this structure
+- *   2. Safe to copy, compare, initialize, validate
+- *   3. Independent from EEPROM/flash binary layout
+- * -------------------------------------------------------------------------- */
+-
+-
+-
+-
+-
+-/* Persistent axis field ids.
+- * Use together with GS_PROP_MAKE_AXIS(axis, field).
+- */
+-#define GS_AXIS_FIELD_MOT_SPD_LIMIT_MOLE         0x01u
+-#define GS_AXIS_FIELD_MOT_SPD_LIMIT_DENO         0x02u
+-
+-
+-/* Module encoding for per-axis prop ids.
+- * Layout:
+- *   bits 15..12 : module
+- *   bits 11..8  : axis id
+- *   bits 7..0   : field id
+- */
+-#define GS_PROP_MOD_AXIS  0x1u
+-
+-#define GS_PROP_MAKE_AXIS(axis, field) \
+-    (uint16_t)(((GS_PROP_MOD_AXIS & 0x0Fu) << 12) | (((axis) & 0x0Fu) << 8) | ((field) & 0xFFu))
+-
+-#define GS_PROP_AXIS_GET_AXIS(prop)   (uint8_t)(((uint16_t)(prop) >> 8) & 0x0Fu)
+-#define GS_PROP_AXIS_GET_FIELD(prop)  (uint8_t)((uint16_t)(prop) & 0xFFu)
+-#define GS_PROP_IS_AXIS(prop)         ((((uint16_t)(prop) >> 12) & 0x0Fu) == GS_PROP_MOD_AXIS)
+-
+-/* Default values */
+-#define GS_AXIS_CFG_DEFAULT_MOT_SPD_LIMIT_MOLE         0u
+-#define GS_AXIS_CFG_DEFAULT_MOT_SPD_LIMIT_DENO         0u
+-
+-
+-typedef enum
+-{
+-    GS_AXIS_CFG_OK            = 0,
+-    GS_AXIS_CFG_EINVAL        = -1,
+-    GS_AXIS_CFG_ERANGE        = -2,
+-    GS_AXIS_CFG_EUNSUPPORTED  = -3
+-} gs_axis_cfg_rc_t;
+-
+-/* Plain-data runtime axis config snapshot */
+-typedef struct
+-{
+-   uint8_t  axis_id;
+-   uint32_t motSpdLimitMole;
+-   uint32_t motSpdLimitDeno;
+-   
+-    //tqr
+-    uint32_t k_torque_para;
+-   
+-} gs_axis_cfg_t;
+-
+-typedef struct
+-{
+-    //tqr
+-    uint16_t objPositiveTorqueLimitValue; /**< \brief Positive Torque Limit Value (0x60E0)*/
+-    uint16_t objNegativeTorqueLimitValue; /**< \brief Negative Torque Limit Value (0x60E1)*/
+-    uint16_t ObjMaxCurrentLimit;
+-  
+-    int16_t torqueLimitMax;
+-    int16_t torqueLimitMin;
+-}gs_axis_ctl_t;
+-
+-/* Core lifecycle */
+-void gs_axis_cfg_init(gs_axis_cfg_t *cfg, uint8_t axis_id);
+-void gs_axis_cfg_init_default(gs_axis_cfg_t *cfg);
+-int  gs_axis_cfg_validate(const gs_axis_cfg_t *cfg);
+-int  gs_axis_cfg_is_valid_axis(uint8_t axis_id);
+-
+-
+-#ifdef __cplusplus
+-}
+-#endif
+-
+-#endif /* GS_AXIS_CFG_H */
++#ifndef GS_AXIS_CFG_H
++#define GS_AXIS_CFG_H
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++#include "d_common_api.h"
++
++/* --------------------------------------------------------------------------
++ * Axis configuration model
++ *
++ * This file defines the plain-data axis configuration used by:
++ *   - gs_device_manager (runtime cached config)
++ *   - gs_param_store    (persistent key/value mapping)
++ *   - gs_od_write       (online update / apply)
++ *
++ * Design goals:
++ *   1. No runtime pointers or opaque handles in this structure
++ *   2. Safe to copy, compare, initialize, validate
++ *   3. Independent from EEPROM/flash binary layout
++ * -------------------------------------------------------------------------- */
++
++
++
++
++
++/* Persistent axis field ids.
++ * Use together with GS_PROP_MAKE_AXIS(axis, field).
++ */
++#define GS_AXIS_FIELD_MOT_SPD_LIMIT_MOLE         0x01u
++#define GS_AXIS_FIELD_MOT_SPD_LIMIT_DENO         0x02u
++
++
++/* Module encoding for per-axis prop ids.
++ * Layout:
++ *   bits 15..12 : module
++ *   bits 11..8  : axis id
++ *   bits 7..0   : field id
++ */
++#define GS_PROP_MOD_AXIS  0x1u
++
++#define GS_PROP_MAKE_AXIS(axis, field) \
++    (uint16_t)(((GS_PROP_MOD_AXIS & 0x0Fu) << 12) | (((axis) & 0x0Fu) << 8) | ((field) & 0xFFu))
++
++#define GS_PROP_AXIS_GET_AXIS(prop)   (uint8_t)(((uint16_t)(prop) >> 8) & 0x0Fu)
++#define GS_PROP_AXIS_GET_FIELD(prop)  (uint8_t)((uint16_t)(prop) & 0xFFu)
++#define GS_PROP_IS_AXIS(prop)         ((((uint16_t)(prop) >> 12) & 0x0Fu) == GS_PROP_MOD_AXIS)
++
++/* Default values */
++#define GS_AXIS_CFG_DEFAULT_MOT_SPD_LIMIT_MOLE         0u
++#define GS_AXIS_CFG_DEFAULT_MOT_SPD_LIMIT_DENO         0u
++
++
++
++#ifndef GS_PRESS_STATIC_MODE_ENABLE_DEFAULT
++#define GS_PRESS_STATIC_MODE_ENABLE_DEFAULT 1u
++#endif
++
++#ifndef GS_PRESS_EACT_PSRC_SEL_DEFAULT
++#define GS_PRESS_EACT_PSRC_SEL_DEFAULT    2u
++#define GS_PRESS_EACT_VSRC_SEL_DEFAULT    2u
++#define GS_PRESS_EACT_CSRC_SEL_DEFAULT    2u
++#define GS_PRESS_EACT_CMD_SRC_SEL_DEFAULT 1u
++#endif
++
++#ifndef GS_PRESS_FORCE_PSRC_SEL_DEFAULT
++#define GS_PRESS_FORCE_PSRC_SEL_DEFAULT    0u
++#define GS_PRESS_FORCE_VSRC_SEL_DEFAULT    4u
++#define GS_PRESS_FORCE_CSRC_SEL_DEFAULT    0u
++#define GS_PRESS_FORCE_CMD_SRC_SEL_DEFAULT 4u
++#endif
++
++#ifndef GS_PRESS_CRAFT_TYPE_DEFAULT
++#define GS_PRESS_CRAFT_TYPE_DEFAULT GS_PRESS_CRAFT_TYPE_EASY
++#endif
++
++#ifndef GS_PRESS_FLEXIBLE_RESET_STEP_DEFAULT
++#define GS_PRESS_FLEXIBLE_RESET_STEP_DEFAULT 0u
++#endif
++
++typedef struct gs_axis_cfg gs_axis_cfg_t;
++typedef struct gs_axis_ctl gs_axis_ctl_t;
++typedef struct gs_axis_api gs_axis_api_t;
++
++typedef int16_t (*gs_axis_press_craft_process_t)(void *p_sev,
++                                                 int16_t n_axis,
++                                                 const gs_axis_cfg_t *axis_cfg,
++                                                 gs_axis_ctl_t *axis_ctl);
++
++typedef struct
++{
++    uint16_t psrc_sel;
++    uint16_t vsrc_sel;
++    uint16_t csrc_sel;
++    uint16_t cmd_src_sel;
++} gs_axis_src_sel_t;
++
++typedef enum
++{
++    GS_PRESS_CRAFT_TYPE_NONE     = 0u,
++    GS_PRESS_CRAFT_TYPE_EASY     = 1u,
++    GS_PRESS_CRAFT_TYPE_FLEXIBLE = 2u
++} gs_press_craft_type_t;
++
++typedef enum
++{
++    GS_AXIS_CFG_OK            = 0,
++    GS_AXIS_CFG_EINVAL        = -1,
++    GS_AXIS_CFG_ERANGE        = -2,
++    GS_AXIS_CFG_EUNSUPPORTED  = -3
++} gs_axis_cfg_rc_t;
++
++/* Plain-data runtime axis config snapshot */
++struct gs_axis_cfg
++{
++    uint8_t  axis_id;
++    uint32_t motSpdLimitMole;
++    uint32_t motSpdLimitDeno;
++
++    /* tqr */
++    uint32_t k_torque_para;
++
++    /* press/force-control static configuration */
++    uint16_t press_enable_static_mode;
++    uint16_t press_craft_type;
++    uint16_t press_flexible_reset_step;
++    gs_axis_src_sel_t press_eact_src;
++    gs_axis_src_sel_t press_force_src;
++};
++
++struct gs_axis_ctl
++{
++    /* tqr */
++    uint16_t objPositiveTorqueLimitValue; /**< \brief Positive Torque Limit Value (0x60E0)*/
++    uint16_t objNegativeTorqueLimitValue; /**< \brief Negative Torque Limit Value (0x60E1)*/
++    uint16_t ObjMaxCurrentLimit;
++
++    int16_t torqueLimitMax;
++    int16_t torqueLimitMin;
++
++    /* press/force-control PDO mirror.
++     * These fields are the only data that the pressure craft logic reads from
++     * or writes to the EtherCAT craft PDO.  The PDO synchronization layer copies
++     * pECAT_PDO_STR <-> these fields once per bus cycle.
++     */
++    uint16_t press_rx_obj_craft_control_word;   /* Ecat_RxPdo.ObjCraftControlWord.ALL */
++    uint16_t press_tx_obj_press_ctl_pml_flag;   /* Ecat_TxPdo.objPressCtlPmlFlag */
++    uint16_t press_tx_obj_press_pre_hold_flag;  /* Ecat_TxPdo.objPressPreHoldFlag */
++    int32_t  press_tx_obj_inn_press_fed;        /* Ecat_TxPdo.ObjInnPressFed */
++    uint16_t press_tx_obj_press_ctl_cnt;        /* Ecat_TxPdo.objPressCtlCnt */
++    uint16_t press_tx_obj_craft_work_mode;      /* Ecat_TxPdo.ObjCraftWordkMode */
++
++    /* press/force-control pGS_Para mirror.
++     * These fields replace direct pGS_Para->sev_para[n_axis] access inside
++     * pressure craft logic.  The synchronization boundary copies the original
++     * craft_sts / craftStep / craft_ctl_old / pre_first fields to and from
++     * this per-axis control structure once per cycle.
++     */
++    uint16_t press_craft_ctl_word;       /* current ObjCraftControlWord.ALL */
++    uint16_t press_craft_ctl_word_last;  /* pGS_Para->sev_para[].craft_ctl_old.ALL */
++    uint16_t press_mode_display;
++    uint16_t press_mode_set;
++    uint16_t press_act_func;
++    uint16_t press_craft_flow_step;      /* pGS_Para->sev_para[].craftStep */
++    uint16_t press_pre_first;            /* pGS_Para->sev_para[].pre_first */
++    uint16_t press_craft_sts_word;       /* pGS_Para->sev_para[].craft_sts.ALL */
++    uint16_t press_step;                 /* pGS_Para->sev_para[].craft_sts.BIT.step */
++    uint16_t press_s_mode;               /* pGS_Para->sev_para[].craft_sts.BIT.s_mode */
++    uint16_t press_d_mode;               /* pGS_Para->sev_para[].craft_sts.BIT.d_mode */
++    uint16_t press_stop_flag;            /* pGS_Para->sev_para[].craft_sts.BIT.stop_flag */
++    uint16_t press_lppress;              /* pGS_Para->sev_para[].craft_sts.BIT.lppress */
++    uint16_t press_pml_flag;
++    uint16_t press_pre_hold_flag;
++    int32_t  press_inner_pressure_fed;
++    uint16_t press_ctl_cnt;
++};
++
++/* Per-axis API table.  Runtime function pointers stay outside axis_cfg/axis_ctl. */
++struct gs_axis_api
++{
++    gs_axis_press_craft_process_t press_craft_process;
++};
++
++/* Core lifecycle */
++void gs_axis_cfg_init(gs_axis_cfg_t *cfg, uint8_t axis_id);
++void gs_axis_cfg_init_default(gs_axis_cfg_t *cfg);
++void gs_axis_api_init(gs_axis_api_t *api);
++int  gs_axis_cfg_validate(const gs_axis_cfg_t *cfg);
++int  gs_axis_cfg_is_valid_axis(uint8_t axis_id);
++
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* GS_AXIS_CFG_H */
+diff -ruN /mnt/data/middle_src/Middle/inc/gs_device_manager.h /mnt/data/work5/Middle_migrated/inc/gs_device_manager.h
+--- /mnt/data/middle_src/Middle/inc/gs_device_manager.h	2026-05-07 05:48:50.037759757 +0000
++++ /mnt/data/work5/Middle_migrated/inc/gs_device_manager.h	2026-05-07 05:42:22.739760492 +0000
+@@ -1,38 +1,40 @@
+-#ifndef GS_DEVICE_MANAGER_H
+-#define GS_DEVICE_MANAGER_H
+-#include "gs_enc.h"
+-#include "d_common_api.h"
+-#include "gs_axis_cfg.h"
+-
+-typedef struct {
+-    const gs_enc_driver_t *drv;
+-    gs_enc_handle_t handle;
+-} gs_enc_device_t;
+-
+-typedef struct {
+-    gs_enc_device_t dev_enc[DEVICE_ENC_NUM];
+-    gs_enc_handle_t *fieldbus_map1;
+-    gs_enc_handle_t *fieldbus_map2;
+-    gs_axis_cfg_t axis_cfg;
+-    gs_axis_ctl_t axis_ctl;
+-} gs_axis_device_t;
+-
+-
+-
+-typedef struct {
+-    gs_axis_device_t axis_enc[DEVICE_AXIS_NUM];
+-} gs_device_t;
+-
+-extern gs_device_t g_devices;
+-
+-gs_device_t * gs_device_root(void);
+-void gs_device_manager_init(gs_device_t *dev);
+-gs_enc_handle_t* get_axis_enc_handle(int16_t n_axis,int16_t chl);
+-const gs_enc_cfg_t* get_axis_enc_handle_cfg(int16_t n_axis,int16_t chl);
+-const void* get_axis_enc_handle_ctx(int16_t n_axis,int16_t chl);
+-const gs_axis_cfg_t* get_axis_cfg(int16_t n_axis);
+-gs_axis_ctl_t* get_axis_ctl(int16_t n_axis);
+-const gs_enc_cfg_t* get_axis_enc_enc(int16_t n_axis,int16_t chl);
+-#endif
+-
+-
++#ifndef GS_DEVICE_MANAGER_H
++#define GS_DEVICE_MANAGER_H
++#include "gs_enc.h"
++#include "d_common_api.h"
++#include "gs_axis_cfg.h"
++
++typedef struct {
++    const gs_enc_driver_t *drv;
++    gs_enc_handle_t handle;
++} gs_enc_device_t;
++
++typedef struct {
++    gs_enc_device_t dev_enc[DEVICE_ENC_NUM];
++    gs_enc_handle_t *fieldbus_map1;
++    gs_enc_handle_t *fieldbus_map2;
++    gs_axis_cfg_t axis_cfg;
++    gs_axis_ctl_t axis_ctl;
++    gs_axis_api_t axis_api;
++} gs_axis_device_t;
++
++
++
++typedef struct {
++    gs_axis_device_t axis_enc[DEVICE_AXIS_NUM];
++} gs_device_t;
++
++extern gs_device_t g_devices;
++
++gs_device_t * gs_device_root(void);
++void gs_device_manager_init(gs_device_t *dev);
++gs_enc_handle_t* get_axis_enc_handle(int16_t n_axis,int16_t chl);
++const gs_enc_cfg_t* get_axis_enc_handle_cfg(int16_t n_axis,int16_t chl);
++const void* get_axis_enc_handle_ctx(int16_t n_axis,int16_t chl);
++const gs_axis_cfg_t* get_axis_cfg(int16_t n_axis);
++gs_axis_ctl_t* get_axis_ctl(int16_t n_axis);
++gs_axis_api_t* get_axis_api(int16_t n_axis);
++const gs_enc_cfg_t* get_axis_enc_enc(int16_t n_axis,int16_t chl);
++#endif
++
++
+diff -ruN /mnt/data/middle_src/Middle/inc/gs_press_easy_craft.h /mnt/data/work5/Middle_migrated/inc/gs_press_easy_craft.h
+--- /mnt/data/middle_src/Middle/inc/gs_press_easy_craft.h	1970-01-01 00:00:00.000000000 +0000
++++ /mnt/data/work5/Middle_migrated/inc/gs_press_easy_craft.h	2026-05-07 06:18:03.544070645 +0000
+@@ -0,0 +1,79 @@
++#ifndef GS_PRESS_EASY_CRAFT_H
++#define GS_PRESS_EASY_CRAFT_H
++
++#include "gs_axis_cfg.h"
++
++#ifndef GS_ENABLE_PRESS_EASY_CRAFT
++#define GS_ENABLE_PRESS_EASY_CRAFT 0
++#endif
++
++/* New generic switch; keep GS_ENABLE_PRESS_EASY_CRAFT for old build scripts. */
++#ifndef GS_ENABLE_PRESS_CRAFT
++#define GS_ENABLE_PRESS_CRAFT GS_ENABLE_PRESS_EASY_CRAFT
++#endif
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/*
++ * Press/force-control extension hook for EcatSevMachine.
++ *
++ * EcatSevMachine only calls get_axis_api(axis)->press_craft_process(...).
++ * The concrete process can be selected during axis_api initialization:
++ *   - gs_press_easy_craft_process     : migrated pressEasyCraft logic
++ *   - gs_press_flexible_craft_process : migrated pressFlexibleCraft logic
++ */
++int16_t gs_press_easy_craft_process(void *p_sev,
++                                    int16_t n_axis,
++                                    const gs_axis_cfg_t *axis_cfg,
++                                    gs_axis_ctl_t *axis_ctl);
++
++int16_t gs_press_flexible_craft_process(void *p_sev,
++                                        int16_t n_axis,
++                                        const gs_axis_cfg_t *axis_cfg,
++                                        gs_axis_ctl_t *axis_ctl);
++
++gs_axis_press_craft_process_t gs_press_craft_select_process(uint16_t press_craft_type);
++
++/*
++ * External state synchronization boundary.  Pressure craft process functions
++ * only use gs_axis_ctl_t.  These helpers are the only places that map the
++ * original global PDO / pGS_Para fields to/from axis_ctl.
++ */
++#if (GS_ENABLE_PRESS_CRAFT == 1)
++void gs_press_craft_pdo_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl);
++void gs_press_craft_axis_ctl_to_pdo(int16_t n_axis, const gs_axis_ctl_t *axis_ctl);
++void gs_press_craft_gspara_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl);
++void gs_press_craft_axis_ctl_to_gspara(int16_t n_axis, const gs_axis_ctl_t *axis_ctl);
++#else
++static inline void gs_press_craft_pdo_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl)
++{
++    (void)n_axis;
++    (void)axis_ctl;
++}
++
++static inline void gs_press_craft_axis_ctl_to_pdo(int16_t n_axis, const gs_axis_ctl_t *axis_ctl)
++{
++    (void)n_axis;
++    (void)axis_ctl;
++}
++
++static inline void gs_press_craft_gspara_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl)
++{
++    (void)n_axis;
++    (void)axis_ctl;
++}
++
++static inline void gs_press_craft_axis_ctl_to_gspara(int16_t n_axis, const gs_axis_ctl_t *axis_ctl)
++{
++    (void)n_axis;
++    (void)axis_ctl;
++}
++#endif
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* GS_PRESS_EASY_CRAFT_H */
+diff -ruN /mnt/data/middle_src/Middle/src/ecatCia402.c /mnt/data/work5/Middle_migrated/src/ecatCia402.c
+--- /mnt/data/middle_src/Middle/src/ecatCia402.c	2026-05-07 05:48:50.049072522 +0000
++++ /mnt/data/work5/Middle_migrated/src/ecatCia402.c	2026-05-07 06:18:03.549109713 +0000
+@@ -1,210 +1,234 @@
+-#include "ecatCia402.h"
+-#include "SevObjMang.h"
+-#include "d_shm_api.h"
+-#include "gs_param_store.h"
+-#include "gs_device_manager.h"
+-#include "gs_device_port.h"
+-
+-int16_t EcatSevMachine(void *p_sev,int16_t n_axis)
+-{
+-  
+-  //if ((uint16_t)n_axis >= (sizeof(g_axis_fpga_map)/sizeof(g_axis_fpga_map[0]))) return -1;
+-  int16_t n_enc=0;
+-  st_ecat_input_io_sts m_input_io={0};
+-  SERVO_OBJ	* m_sev;
+-  m_sev			=	(SERVO_OBJ *)(p_sev);
+-  
+-  //按总线周期来执行
+-  
+-  tDrvInsStsW sts_word_tmp;//保证原子性
+-  
+-//  static tDrvInsStsW test_sts_word={0};
+-  //static tDrvInsCtlW test_ctl_word={0};
+-//  static uint16_t cur_mode=2,set_mode=0;
+-  
+-  //为了高效，不然可以用shm_io进行操作,下面这些跟模式没有关系的，
+-  
+-  *g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].psev_ctl_word=pGS_SHMDATA->region[n_axis].wd_region.sev_ctl_word;//写
+-  
+-  m_input_io.BIT.IoSts=*g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].pfpga_input_io;
+-  
+-  //m_sev->pos.seq.ctl_word.all=pGS_SHMDATA->region[n_axis].wd_region.sev_ctl_word;
+-  //test_ctl_word.all=pGS_SHMDATA->region[n_axis].wd_region.sev_ctl_word;
+-  
+-  sts_word_tmp.all=m_sev->pos.seq.sts_word.all;//*pFPGA_AXIS1_DSP_RAM_SEV_STS_WORD;//
+-  pGS_SHMDATA->region[n_axis].rd_region.sev_sts_word=sts_word_tmp.all;//m_sev->pos.seq.sts_word.all;
+-  pGS_SHMDATA->region[n_axis].rd_region.sev_cur_mode=sts_word_tmp.bit.OMSS;//m_sev->pos.seq.prm.usr_mode;
+-  m_sev->pos.apio.prm.grad_three_task=pGS_SHMDATA->region[n_axis].wd_region.sev_set_mode;//EXOIN==TRUE
+-  pGS_SHMDATA->region[n_axis].rd_region.usr_cur_mode=m_sev->pos.seq.prm.usr_mode;
+-  
+-  
+-  
+-  switch(sts_word_tmp.bit.OMSS)
+-  {
+-          case	PROF_VEL_INS_MODE:
+-          {
+-                  
+-                  break;
+-          }
+-          case	HOME_INS_MODE:
+-          {
+-                  pGS_SHMDATA->region[n_axis].rd_region.port_home_finish_flag=m_sev->mfj.home_finish_flag;
+-                  pGS_SHMDATA->region[n_axis].rd_region.port_fix_pos_flag=m_sev->pos.seq.fix_pos_flag;
+-                  pGS_SHMDATA->region[n_axis].rd_region.port_home_type=m_sev->mfj.prm.home_type;
+-                  
+-                  m_sev->pos.apio.home_n35_en_flag=pGS_SHMDATA->region[n_axis].wd_region.set_home_n35_en_flag;
+-                  
+-                  if(m_sev->pos.seq.fix_pos_flag == TRUE)
+-                  {
+-                    gs_set_home_finish_action((void *)get_axis_enc_handle_ctx(n_axis,n_enc));
+-                  }
+-                  break;
+-          }	
+-          case	INTEP_POS_INS_MODE:
+-          {
+-                  m_sev->pos.apio.prm.mask_flag.bit.TNEST=pGS_SHMDATA->region[n_axis].wd_region.pp_tar_pos_online_update;
+-                  pGS_SHMDATA->region[n_axis].rd_region.ppcmd=m_sev->pos.seq.pcmd_in_lst;//30FC
+-                  
+-                  // 写
+-                  *g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].pfpga_pos_ref=gs_get_pp_pcmd(n_axis);
+-                  break;
+-          }		
+-          case	SYN_POS_INS_MODE:
+-          {
+-                 
+-                  break;
+-          }			
+-          case	SYN_VEL_INS_MODE:
+-          {
+-                 
+-                  break;
+-          }			
+-          case	SYN_TQR_INS_MODE:
+-          {
+-                 
+-                  break;
+-          }	
+-          case	QUIK_STOP_INS_MODE:
+-          {
+-                 
+-                  break;
+-          }
+-          case     IDLE_INS_MODE:
+-          {
+-                  
+-                  break;
+-          }
+-          default:
+-          {
+-                  
+-                  break;
+-          }
+-  }
+-  
+-  if(m_input_io.BIT.IoSts&m_sev->pos.apio.prm.pos_lim_sw_ioi_mask)
+-  {
+-    m_input_io.BIT.posLimitIo=1;
+-  }
+-  else
+-  {
+-    m_input_io.BIT.posLimitIo=0;
+-  }
+-  
+-  if(m_input_io.BIT.IoSts&m_sev->pos.apio.prm.neg_lim_sw_ioi_mask)
+-  {
+-    m_input_io.BIT.negLimitIo=1;
+-  }
+-  else
+-  {
+-    m_input_io.BIT.negLimitIo=0;
+-  }
+-  
+-  if(m_input_io.BIT.IoSts&m_sev->pos.apio.prm.home_sw_ioi_mask)
+-  {
+-    m_input_io.BIT.homeLimitIo=1;
+-  }
+-  else
+-  {
+-    m_input_io.BIT.homeLimitIo=0;
+-  }
+-  
+-  pGS_SHMDATA->region[n_axis].rd_region.input_io.ALL=m_input_io.ALL;
+-  
+-  return TRUE;
+-  
+-}
+-
+-
+-int16_t EcatSevInnData(void *p_sev,int16_t n_axis)
+-{
+-  SERVO_OBJ	* m_sev;
+-  m_sev			=	(SERVO_OBJ *)(p_sev);
+-  
+-  int32_t cur_vel;
+-  
+-  if(n_axis>DEVICE_AXIS_NUM)
+-  {
+-    return false;
+-  }
+-  
+-  const void* pctx1=&g_devices.axis_enc[n_axis].dev_enc[0];
+-  
+-  for(int16_t n_enc=0;n_enc<DEVICE_ENC_NUM;n_enc++)
+-  {
+-  
+-    gs_enc_handle_t *enc_handle=get_axis_enc_handle(n_axis,n_enc);
+-    //const void* pctx=enc_handle->ctx;
+-    
+-    //定周期
+-    gs_enc_poll(enc_handle);
+-    gs_set_inn_fl_fed(n_axis,enc_handle->cfg.field_out_path,enc_handle->st.pos_raw);
+-  }
+-  
+-  switch(m_sev->pos.seq.sts_word.bit.OMSS)
+-  {
+-          case	SYN_POS_INS_MODE:
+-          {
+-            int32_t cps_cmd_in,csp_cmd_out;
+-            gs_get_csp_cmd(n_axis);
+-            gs_csp_gear_in(pctx1,&cps_cmd_in,&csp_cmd_out);
+-            *g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].pfpga_pos_ref=csp_cmd_out;
+-            break;
+-          }
+-          case PROF_VEL_INS_MODE:
+-          case SYN_VEL_INS_MODE:
+-          {
+-            int32_t m_csv_cmd_in,m_csc_cmd_out;
+-            m_csv_cmd_in=gs_get_csv_cmd(n_axis);
+-            gs_csv_gear_in(pctx1,&m_csv_cmd_in,&m_csc_cmd_out);
+-            *g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].pfpga_vel_ref=m_csc_cmd_out;
+-            m_sev->prft.prm.prob_pos_max=m_csv_cmd_in;
+-            
+-            break;
+-          }
+-          case SYN_TQR_INS_MODE:
+-          {
+-             int16_t cst_cmd_in,cst_cmd_out;
+-             cst_cmd_in=gs_get_cst_cmd(n_axis);
+-             gs_cst_gear_in(pctx1,&cst_cmd_in,&cst_cmd_out);
+-            *g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].pfpga_tor_ref=(int32_t)cst_cmd_out;
+-            break;
+-          }
+-  }
+-  
+-  gs_csv_gear_out(pctx1,&m_sev->cur.rsv.mot_spd,&cur_vel);
+-  gs_set_csv_fed(n_axis,&cur_vel);
+-
+-  
+-  m_sev->prft.prm.prob_pos_min=cur_vel;
+-  m_sev->prft.qua_insp_data[0]=pGS_SHMDATA->region[n_axis].wd_region.obe_fieldbus_var1;
+-  m_sev->prft.qua_insp_data[1]=pGS_SHMDATA->region[n_axis].wd_region.obe_fieldbus_var2;
+-  m_sev->prft.qua_insp_data[2]=pGS_SHMDATA->region[n_axis].wd_region.obe_fieldbus_var3;
+-  m_sev->prft.qua_insp_data[3]=pGS_SHMDATA->region[n_axis].wd_region.obe_fieldbus_var4;
+-  m_sev->prft.qua_insp_data[4]=g_devices.axis_enc[n_axis].fieldbus_map1->st.pos_raw;
+-  m_sev->prft.prm.prob_pos_max=g_devices.axis_enc[n_axis].fieldbus_map2->st.pos_raw;
+-//  m_sev->prft.prm.pre_hold_cmd=pGS_SHMDATA->m3CoreSts.ecat_observe_data1[2];//2016
+-//  m_sev->prft.prm.pre_hold_tim=pGS_SHMDATA->m3CoreSts.ecat_observe_data1[3];//201A
+-  
+-  return TRUE;
+-  
+-}
++#include "ecatCia402.h"
++#include "SevObjMang.h"
++#include "d_shm_api.h"
++#include "gs_param_store.h"
++#include "gs_device_manager.h"
++#include "gs_device_port.h"
++#include "gs_press_easy_craft.h"
++
++int16_t EcatSevMachine(void *p_sev,int16_t n_axis)
++{
++  
++  //if ((uint16_t)n_axis >= (sizeof(g_axis_fpga_map)/sizeof(g_axis_fpga_map[0]))) return -1;
++  int16_t n_enc=0;
++  st_ecat_input_io_sts m_input_io={0};
++  SERVO_OBJ	* m_sev;
++  m_sev			=	(SERVO_OBJ *)(p_sev);
++
++  const gs_axis_cfg_t *axis_cfg = get_axis_cfg(n_axis);
++  gs_axis_ctl_t *axis_ctl = get_axis_ctl(n_axis);
++  gs_axis_api_t *axis_api = get_axis_api(n_axis);
++  
++  //按总线周期来执行
++  
++  tDrvInsStsW sts_word_tmp;//保证原子性
++  
++//  static tDrvInsStsW test_sts_word={0};
++  //static tDrvInsCtlW test_ctl_word={0};
++//  static uint16_t cur_mode=2,set_mode=0;
++  
++  //为了高效，不然可以用shm_io进行操作,下面这些跟模式没有关系的，
++  
++  *g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].psev_ctl_word=pGS_SHMDATA->region[n_axis].wd_region.sev_ctl_word;//写
++  
++  m_input_io.BIT.IoSts=*g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].pfpga_input_io;
++  
++  //m_sev->pos.seq.ctl_word.all=pGS_SHMDATA->region[n_axis].wd_region.sev_ctl_word;
++  //test_ctl_word.all=pGS_SHMDATA->region[n_axis].wd_region.sev_ctl_word;
++  
++  sts_word_tmp.all=m_sev->pos.seq.sts_word.all;//*pFPGA_AXIS1_DSP_RAM_SEV_STS_WORD;//
++  pGS_SHMDATA->region[n_axis].rd_region.sev_sts_word=sts_word_tmp.all;//m_sev->pos.seq.sts_word.all;
++  pGS_SHMDATA->region[n_axis].rd_region.sev_cur_mode=sts_word_tmp.bit.OMSS;//m_sev->pos.seq.prm.usr_mode;
++  m_sev->pos.apio.prm.grad_three_task=pGS_SHMDATA->region[n_axis].wd_region.sev_set_mode;//EXOIN==TRUE
++  if (axis_ctl != (gs_axis_ctl_t *)0)
++  {
++    axis_ctl->press_mode_set = pGS_SHMDATA->region[n_axis].wd_region.sev_set_mode;
++    axis_ctl->press_act_func = 0u;
++    gs_press_craft_pdo_to_axis_ctl(n_axis, axis_ctl);
++    gs_press_craft_gspara_to_axis_ctl(n_axis, axis_ctl);
++  }
++  pGS_SHMDATA->region[n_axis].rd_region.usr_cur_mode=m_sev->pos.seq.prm.usr_mode;
++
++  /* Optional per-axis pressure craft process. */
++  if ((axis_api != (gs_axis_api_t *)0) &&
++      (axis_ctl != (gs_axis_ctl_t *)0) &&
++      (axis_api->press_craft_process != (gs_axis_press_craft_process_t)0))
++  {
++    if (axis_api->press_craft_process((void *)m_sev, n_axis, axis_cfg, axis_ctl) == TRUE)
++    {
++      pGS_SHMDATA->region[n_axis].rd_region.sev_cur_mode = axis_ctl->press_mode_display;
++      m_sev->pos.apio.prm.grad_three_task = axis_ctl->press_mode_set;
++      gs_press_craft_axis_ctl_to_gspara(n_axis, axis_ctl);
++      gs_press_craft_axis_ctl_to_pdo(n_axis, axis_ctl);
++    }
++  }
++  
++  switch(sts_word_tmp.bit.OMSS)
++  {
++          case	PROF_VEL_INS_MODE:
++          {
++                  
++                  break;
++          }
++          case	HOME_INS_MODE:
++          {
++                  pGS_SHMDATA->region[n_axis].rd_region.port_home_finish_flag=m_sev->mfj.home_finish_flag;
++                  pGS_SHMDATA->region[n_axis].rd_region.port_fix_pos_flag=m_sev->pos.seq.fix_pos_flag;
++                  pGS_SHMDATA->region[n_axis].rd_region.port_home_type=m_sev->mfj.prm.home_type;
++                  
++                  m_sev->pos.apio.home_n35_en_flag=pGS_SHMDATA->region[n_axis].wd_region.set_home_n35_en_flag;
++                  
++                  if(m_sev->pos.seq.fix_pos_flag == TRUE)
++                  {
++                    gs_set_home_finish_action((void *)get_axis_enc_handle_ctx(n_axis,n_enc));
++                  }
++                  break;
++          }	
++          case	INTEP_POS_INS_MODE:
++          {
++                  m_sev->pos.apio.prm.mask_flag.bit.TNEST=pGS_SHMDATA->region[n_axis].wd_region.pp_tar_pos_online_update;
++                  pGS_SHMDATA->region[n_axis].rd_region.ppcmd=m_sev->pos.seq.pcmd_in_lst;//30FC
++                  
++                  // 写
++                  *g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].pfpga_pos_ref=gs_get_pp_pcmd(n_axis);
++                  break;
++          }		
++          case	SYN_POS_INS_MODE:
++          {
++                 
++                  break;
++          }			
++          case	SYN_VEL_INS_MODE:
++          {
++                 
++                  break;
++          }			
++          case	SYN_TQR_INS_MODE:
++          {
++                 
++                  break;
++          }	
++          case	QUIK_STOP_INS_MODE:
++          {
++                 
++                  break;
++          }
++          case     IDLE_INS_MODE:
++          {
++                  
++                  break;
++          }
++          default:
++          {
++                  
++                  break;
++          }
++  }
++  
++  if(m_input_io.BIT.IoSts&m_sev->pos.apio.prm.pos_lim_sw_ioi_mask)
++  {
++    m_input_io.BIT.posLimitIo=1;
++  }
++  else
++  {
++    m_input_io.BIT.posLimitIo=0;
++  }
++  
++  if(m_input_io.BIT.IoSts&m_sev->pos.apio.prm.neg_lim_sw_ioi_mask)
++  {
++    m_input_io.BIT.negLimitIo=1;
++  }
++  else
++  {
++    m_input_io.BIT.negLimitIo=0;
++  }
++  
++  if(m_input_io.BIT.IoSts&m_sev->pos.apio.prm.home_sw_ioi_mask)
++  {
++    m_input_io.BIT.homeLimitIo=1;
++  }
++  else
++  {
++    m_input_io.BIT.homeLimitIo=0;
++  }
++  
++  pGS_SHMDATA->region[n_axis].rd_region.input_io.ALL=m_input_io.ALL;
++  
++  return TRUE;
++  
++}
++
++
++int16_t EcatSevInnData(void *p_sev,int16_t n_axis)
++{
++  SERVO_OBJ	* m_sev;
++  m_sev			=	(SERVO_OBJ *)(p_sev);
++  
++  int32_t cur_vel;
++  
++  if(n_axis>DEVICE_AXIS_NUM)
++  {
++    return false;
++  }
++  
++  const void* pctx1=&g_devices.axis_enc[n_axis].dev_enc[0];
++  
++  for(int16_t n_enc=0;n_enc<DEVICE_ENC_NUM;n_enc++)
++  {
++  
++    gs_enc_handle_t *enc_handle=get_axis_enc_handle(n_axis,n_enc);
++    //const void* pctx=enc_handle->ctx;
++    
++    //定周期
++    gs_enc_poll(enc_handle);
++    gs_set_inn_fl_fed(n_axis,enc_handle->cfg.field_out_path,enc_handle->st.pos_raw);
++  }
++  
++  switch(m_sev->pos.seq.sts_word.bit.OMSS)
++  {
++          case	SYN_POS_INS_MODE:
++          {
++            int32_t cps_cmd_in,csp_cmd_out;
++            gs_get_csp_cmd(n_axis);
++            gs_csp_gear_in(pctx1,&cps_cmd_in,&csp_cmd_out);
++            *g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].pfpga_pos_ref=csp_cmd_out;
++            break;
++          }
++          case PROF_VEL_INS_MODE:
++          case SYN_VEL_INS_MODE:
++          {
++            int32_t m_csv_cmd_in,m_csc_cmd_out;
++            m_csv_cmd_in=gs_get_csv_cmd(n_axis);
++            gs_csv_gear_in(pctx1,&m_csv_cmd_in,&m_csc_cmd_out);
++            *g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].pfpga_vel_ref=m_csc_cmd_out;
++            m_sev->prft.prm.prob_pos_max=m_csv_cmd_in;
++            
++            break;
++          }
++          case SYN_TQR_INS_MODE:
++          {
++             int16_t cst_cmd_in,cst_cmd_out;
++             cst_cmd_in=gs_get_cst_cmd(n_axis);
++             gs_cst_gear_in(pctx1,&cst_cmd_in,&cst_cmd_out);
++            *g_axis_fpga_map[g_axis_fpga_map[n_axis].n_axis].pfpga_tor_ref=(int32_t)cst_cmd_out;
++            break;
++          }
++  }
++  
++  gs_csv_gear_out(pctx1,&m_sev->cur.rsv.mot_spd,&cur_vel);
++  gs_set_csv_fed(n_axis,&cur_vel);
++
++  
++  m_sev->prft.prm.prob_pos_min=cur_vel;
++  m_sev->prft.qua_insp_data[0]=pGS_SHMDATA->region[n_axis].wd_region.obe_fieldbus_var1;
++  m_sev->prft.qua_insp_data[1]=pGS_SHMDATA->region[n_axis].wd_region.obe_fieldbus_var2;
++  m_sev->prft.qua_insp_data[2]=pGS_SHMDATA->region[n_axis].wd_region.obe_fieldbus_var3;
++  m_sev->prft.qua_insp_data[3]=pGS_SHMDATA->region[n_axis].wd_region.obe_fieldbus_var4;
++  m_sev->prft.qua_insp_data[4]=g_devices.axis_enc[n_axis].fieldbus_map1->st.pos_raw;
++  m_sev->prft.prm.prob_pos_max=g_devices.axis_enc[n_axis].fieldbus_map2->st.pos_raw;
++//  m_sev->prft.prm.pre_hold_cmd=pGS_SHMDATA->m3CoreSts.ecat_observe_data1[2];//2016
++//  m_sev->prft.prm.pre_hold_tim=pGS_SHMDATA->m3CoreSts.ecat_observe_data1[3];//201A
++  
++  return TRUE;
++  
++}
+diff -ruN /mnt/data/middle_src/Middle/src/gs_axis_cfg.c /mnt/data/work5/Middle_migrated/src/gs_axis_cfg.c
+--- /mnt/data/middle_src/Middle/src/gs_axis_cfg.c	2026-05-07 05:48:50.050434111 +0000
++++ /mnt/data/work5/Middle_migrated/src/gs_axis_cfg.c	2026-05-07 05:46:18.025488984 +0000
+@@ -1,69 +1,93 @@
+-#include "gs_axis_cfg.h"
+-
+-#include <stddef.h>
+-#include <string.h>
+-
+-#include "gs_param_store.h"
+-
+-/* --------------------------------------------------------------------------
+- * Internal helpers
+- * -------------------------------------------------------------------------- */
+-
+-static int gs_axis_cfg_field_supported(uint8_t field_id)
+-{
+-    switch (field_id)
+-    {
+-   
+-        return 1;
+-    default:
+-        return 0;
+-    }
+-}
+-
+-int gs_axis_cfg_is_valid_axis(uint8_t axis_id)
+-{
+-    return (axis_id < (uint8_t)DEVICE_AXIS_NUM) ? 1 : 0;
+-}
+-
+-void gs_axis_cfg_init_default(gs_axis_cfg_t *cfg)
+-{
+-    if (cfg == (gs_axis_cfg_t*)0)
+-    {
+-        return;
+-    }
+-
+-    (void)memset(cfg, 0, sizeof(*cfg));
+-
+-    cfg->motSpdLimitDeno           = (uint8_t)GS_AXIS_CFG_DEFAULT_MOT_SPD_LIMIT_DENO;
+-    cfg->motSpdLimitMole   = (uint8_t)GS_AXIS_CFG_DEFAULT_MOT_SPD_LIMIT_MOLE;
+-}
+-
+-void gs_axis_cfg_init(gs_axis_cfg_t *cfg, uint8_t axis_id)
+-{
+-    if (cfg == (gs_axis_cfg_t*)0)
+-    {
+-        return;
+-    }
+-
+-    gs_axis_cfg_init_default(cfg);
+-    cfg->axis_id = axis_id;
+-}
+-
+-int gs_axis_cfg_validate(const gs_axis_cfg_t *cfg)
+-{
+-    if (cfg == (const gs_axis_cfg_t*)0)
+-    {
+-        return GS_AXIS_CFG_EINVAL;
+-    }
+-
+-    if (!gs_axis_cfg_is_valid_axis(cfg->axis_id))
+-    {
+-        return GS_AXIS_CFG_ERANGE;
+-    }
+-
+-    return GS_AXIS_CFG_OK;
+-}
+-
+-
+-
+-
++#include "gs_axis_cfg.h"
++
++#include <stddef.h>
++#include <string.h>
++
++#include "gs_param_store.h"
++
++/* --------------------------------------------------------------------------
++ * Internal helpers
++ * -------------------------------------------------------------------------- */
++
++static int gs_axis_cfg_field_supported(uint8_t field_id)
++{
++    switch (field_id)
++    {
++   
++        return 1;
++    default:
++        return 0;
++    }
++}
++
++int gs_axis_cfg_is_valid_axis(uint8_t axis_id)
++{
++    return (axis_id < (uint8_t)DEVICE_AXIS_NUM) ? 1 : 0;
++}
++
++void gs_axis_cfg_init_default(gs_axis_cfg_t *cfg)
++{
++    if (cfg == (gs_axis_cfg_t*)0)
++    {
++        return;
++    }
++
++    (void)memset(cfg, 0, sizeof(*cfg));
++
++    cfg->motSpdLimitDeno = (uint8_t)GS_AXIS_CFG_DEFAULT_MOT_SPD_LIMIT_DENO;
++    cfg->motSpdLimitMole = (uint8_t)GS_AXIS_CFG_DEFAULT_MOT_SPD_LIMIT_MOLE;
++
++    cfg->press_enable_static_mode = (uint16_t)GS_PRESS_STATIC_MODE_ENABLE_DEFAULT;
++    cfg->press_craft_type = (uint16_t)GS_PRESS_CRAFT_TYPE_DEFAULT;
++    cfg->press_flexible_reset_step = (uint16_t)GS_PRESS_FLEXIBLE_RESET_STEP_DEFAULT;
++
++    cfg->press_eact_src.psrc_sel    = (uint16_t)GS_PRESS_EACT_PSRC_SEL_DEFAULT;
++    cfg->press_eact_src.vsrc_sel    = (uint16_t)GS_PRESS_EACT_VSRC_SEL_DEFAULT;
++    cfg->press_eact_src.csrc_sel    = (uint16_t)GS_PRESS_EACT_CSRC_SEL_DEFAULT;
++    cfg->press_eact_src.cmd_src_sel = (uint16_t)GS_PRESS_EACT_CMD_SRC_SEL_DEFAULT;
++
++    cfg->press_force_src.psrc_sel    = (uint16_t)GS_PRESS_FORCE_PSRC_SEL_DEFAULT;
++    cfg->press_force_src.vsrc_sel    = (uint16_t)GS_PRESS_FORCE_VSRC_SEL_DEFAULT;
++    cfg->press_force_src.csrc_sel    = (uint16_t)GS_PRESS_FORCE_CSRC_SEL_DEFAULT;
++    cfg->press_force_src.cmd_src_sel = (uint16_t)GS_PRESS_FORCE_CMD_SRC_SEL_DEFAULT;
++}
++
++void gs_axis_api_init(gs_axis_api_t *api)
++{
++    if (api == (gs_axis_api_t *)0)
++    {
++        return;
++    }
++
++    (void)memset(api, 0, sizeof(*api));
++}
++
++void gs_axis_cfg_init(gs_axis_cfg_t *cfg, uint8_t axis_id)
++{
++    if (cfg == (gs_axis_cfg_t*)0)
++    {
++        return;
++    }
++
++    gs_axis_cfg_init_default(cfg);
++    cfg->axis_id = axis_id;
++}
++
++int gs_axis_cfg_validate(const gs_axis_cfg_t *cfg)
++{
++    if (cfg == (const gs_axis_cfg_t*)0)
++    {
++        return GS_AXIS_CFG_EINVAL;
++    }
++
++    if (!gs_axis_cfg_is_valid_axis(cfg->axis_id))
++    {
++        return GS_AXIS_CFG_ERANGE;
++    }
++
++    return GS_AXIS_CFG_OK;
++}
++
++
++
++
+diff -ruN /mnt/data/middle_src/Middle/src/gs_device_manager.c /mnt/data/work5/Middle_migrated/src/gs_device_manager.c
+--- /mnt/data/middle_src/Middle/src/gs_device_manager.c	2026-05-07 05:48:50.051724211 +0000
++++ /mnt/data/work5/Middle_migrated/src/gs_device_manager.c	2026-05-07 05:47:45.030644999 +0000
+@@ -1,365 +1,382 @@
+-#include "gs_enc.h"
+-#include "gs_drv_registry.h"
+-#include "gs_device_manager.h"
+-#include  "shm_io.h"
+-#include "gs_param_store.h"
+-#include "gs_device_port.h"
+-
+-#include  "PrmMacroDef.h"
+-#include "spiFramOpt.h"
+-#include "SeqCtlKernel.h"
+-
+-
+-gs_device_t g_devices={.axis_enc[0].fieldbus_map1=&g_devices.axis_enc[0].dev_enc[0].handle,.axis_enc[0].fieldbus_map2=&g_devices.axis_enc[0].dev_enc[1].handle};
+-
+-gs_device_t * gs_device_root(void)
+-{
+-  return &g_devices;
+-}
+-
+-static void setup_enc_out(int16_t axis_num,int16_t enc_num,gs_enc_cfg_t *enc_cfg)
+-{
+-  uint16_t u16_a,u16_b,u16_c,u16_d, max_vel,interploateTim,cmd_input_rate;
+-  uint32_t u32,pulseOut_den,pulseOut_num,pulseIn_den,pulseIn_num,m_enc_res,acc_res;
+-  uint64_t in_encrev,vfb_gear;
+-  
+-  SclFramInit_Read16(axis_num, SEV_OBJ_POS_SEQ_PRM_PCMD_IP_TIM, &interploateTim);
+-  SclFramInit_Read16(axis_num, SEV_OBJ_CUR_MOT_NOS_1, &max_vel);//直线电机的r/min就是最大转速除以极距乘以60就是了。
+-  SclFramInit_Read16(axis_num, SEV_OBJ_POS_MKR_PRM_MASK_FLAG, &cmd_input_rate);	//这个是电流分辨率的PRM_ENC_CFG_EXT_PULSE_SHIFT_NUM
+-  SclFramInit_Read32(axis_num, SEV_OBJ_POS_MKR_PRM_ROT_RES, &acc_res);//2158
+-  
+-  if(cmd_input_rate & 0x01)
+-  {
+-      enc_cfg->high_resolution=1;
+-      enc_cfg->pulse_shift = 1<<24;
+-  }
+-  else
+-  {
+-      enc_cfg->high_resolution=0;
+-      enc_cfg->pulse_shift = 1<<16;
+-  }
+-  
+-  //AB脉冲输出分辨率主编配置及第二路编码器
+-  u32=(enc_num==0 ?PRM_PULSE_SCALING_DENOMINATOR_LOW:PRM_PULSE_SCALING_DENOMINATOR_LOW_SEC);
+-  SclFramInit_Read16(axis_num, u32, &u16_a);
+-  u32=(enc_num==0 ?PRM_PULSE_SCALING_DENOMINATOR_HIGH:PRM_PULSE_SCALING_DENOMINATOR_HIGH_SEC);
+-  SclFramInit_Read16(axis_num, u32, &u16_b);
+-  u32=u16_b;
+-  u32=((u32<<16)|(uint32_t)u16_a);
+-  pulseOut_den=u32;
+-  
+-  u32=(enc_num==0 ?PRM_PULSE_SCALING_NUMERATOR_LOW:PRM_PULSE_SCALING_NUMERATOR_LOW_SEC);
+-  SclFramInit_Read16(axis_num, u32, &u16_a);
+-  u32=(enc_num==0 ?PRM_PULSE_SCALING_NUMERATOR_HIGH:PRM_PULSE_SCALING_NUMERATOR_HIGH_SEC);
+-  SclFramInit_Read16(axis_num, u32, &u16_b);
+-  u32=u16_b;
+-  u32=((u32<<16)|(uint32_t)u16_a);
+-  pulseOut_num=u32;
+-  //////////
+- 
+-  
+-   //AB脉冲输入分辨率主编配置及第二路编码器
+-  SclFramInit_Read32(axis_num, SEV_OBJ_POS_GEAR_PRM_C, &u32);
+-  pulseIn_num=u32;
+-  
+-  SclFramInit_Read32(axis_num, SEV_OBJ_POS_GEAR_PRM_D, &u32);
+-  pulseIn_den=u32;
+-  
+-  u16_a=(enc_num==0?SEV_OBJ_CUR_RSV_PRM_LINE_NUM_3:SEV_OBJ_CUR_RSV_PRM_LINE_NUM_SEC);
+-  SclFramInit_Read32(axis_num,u16_a,&u32);
+-  
+-  if(u32==0)
+-  {
+-    u32=0xFFFFFFFF;
+-  }
+-  
+-  m_enc_res=u32;
+-        
+-  //编码器输出分辨率计算
+-  uint64_t out_encrev=((uint64_t)m_enc_res)*(uint64_t)pulseOut_num;
+-  out_encrev=out_encrev/pulseOut_den;
+-  out_encrev=out_encrev>>4;
+-  
+-  enc_cfg->fbNorFactorNum=out_encrev;
+-  enc_cfg->fbNorFactorDen=m_enc_res;
+-  enc_cfg->fbNorFactorDenHalf=m_enc_res>>1;
+-  enc_cfg->fbNorFactorNumHalf=out_encrev>>1;
+-  
+-  
+-    
+-  
+-  //编码器输入分辨率计算
+-  in_encrev=enc_cfg->pulse_shift;
+-  in_encrev=in_encrev*(uint64_t)pulseIn_num;
+-  in_encrev=in_encrev/(uint64_t)interploateTim;
+-  in_encrev=in_encrev/(uint64_t)pulseIn_den;
+-  enc_cfg->in_rev=(int32_t)in_encrev;
+-  
+-  vfb_gear=(uint64_t)max_vel;
+-  vfb_gear=vfb_gear*(uint64_t)out_encrev;
+-  enc_cfg->v_fbNorFactor=(int32_t)(vfb_gear/60);
+-  
+-  
+-  vfb_gear=(uint64_t)max_vel;
+-  vfb_gear=vfb_gear*(uint64_t)in_encrev;
+-  enc_cfg->v_rfNorFactor=(int32_t)(vfb_gear/60);
+-  
+-  enc_cfg->mt_acc_feed_b=(int64_t)in_encrev*SERVO_OBJ_INNACC_REF;
+-  enc_cfg->mt_acc_feed_a=(int64_t)acc_res;
+-  
+-}
+-
+-void gs_device_manager_init(gs_device_t *dev)
+-{
+-  
+-  uint16_t	u16Val,axis_num,uEncInfo,max_vel,cur_enc_out_channel,Imax_1,Irat_1;
+-  int16_t       bus_pos_out_path=0;
+-  uint32_t	u32Val;
+-  int32_t       abs_single_offset,abs_multi_offset;
+-  
+-  gs_enc_cfg_t mcfg;
+-  memset(&mcfg,0,sizeof(mcfg));
+-   
+-  const gs_drv_registry_view_t *reg =
+-      gs_drv_get_registry(GS_DRV_CLASS_AXIS1_FIRST_ENCODER);
+-
+-  if (reg->count > 0) {
+-      dev->axis_enc[0].dev_enc[0].drv = (const gs_enc_driver_t*)reg->items[0];//这里就是注册后的驱动
+-  }
+-  
+-  const gs_drv_registry_view_t *reg2 =
+-      gs_drv_get_registry(GS_DRV_CLASS_AXIS1_SECOND_ENCODER);
+-
+-  if (reg2->count > 0) {
+-      dev->axis_enc[0].dev_enc[1].drv = (const gs_enc_driver_t*)reg2->items[0];//这里就是注册后的驱动
+-  }
+-  
+-  ///////////////////////////////////////////////////////////////////////////////////////////////////////axis
+-  for (axis_num = 0; axis_num < DEVICE_AXIS_NUM; axis_num++)
+-  {
+-    gs_axis_cfg_t *paxis_cfg=&dev->axis_enc[axis_num].axis_cfg;
+-    
+-    mcfg.n_axis=axis_num;
+-    
+-    
+-    SclFramInit_Read16(axis_num, PRM_ABS_ENC_CFG_HIGH, &u16Val);//测试2296
+-    cur_enc_out_channel=(u16Val&0x3000)>>12;
+-    if(cur_enc_out_channel==0)
+-    {
+-      
+-    }
+-    else
+-    {
+-      bus_pos_out_path=1;
+-      g_devices.axis_enc[axis_num].fieldbus_map1=&g_devices.axis_enc[axis_num].dev_enc[1].handle;
+-      g_devices.axis_enc[axis_num].fieldbus_map2=&g_devices.axis_enc[axis_num].dev_enc[0].handle;
+-    }
+-  
+-    /////////////////////////////////////////////////////////////////////////////////////////////////////enc
+-    for(int16_t n_enc=0;n_enc<DEVICE_ENC_NUM;n_enc++)
+-    {
+-      const gs_enc_driver_t *mdrv= dev->axis_enc[axis_num].dev_enc[n_enc].drv;
+-      mcfg.n_enc_chl=n_enc;
+-      
+-      if(bus_pos_out_path)
+-      {
+-        if(n_enc==0)
+-          mcfg.field_out_path=1;
+-        else
+-          mcfg.field_out_path=0;
+-      }
+-      else
+-      {
+-        if(n_enc==0)
+-          mcfg.field_out_path=0;
+-        else
+-          mcfg.field_out_path=1;
+-      }
+-      u32Val=(n_enc==0)?PRM_ENC_CFG_EXT_ENC_COMB_TYPE:PRM_ENC_CFG_EXT_ENC_COMB_TYPE_SEC;//21C2
+-      SclFramInit_Read16(axis_num, u32Val, &u16Val);//第一路编码器，还有辅编，先搞一路吧
+-      u32Val=(n_enc==0?PRM_ENC_CFG_EXT_ENC_CTRL_EXT_HIGH:PRM_ENC_CFG_EXT_ENC_CTRL_EXT_HIGH_SEC);//后面的单圈和多圈数据
+-      SclFramInit_Read16(axis_num, u32Val, &uEncInfo);
+-          
+-      if((u16Val==0u)||(u16Val==1u))//两大类，增量和绝对值，绝对值还得细分一下单圈和多圈才行2=SIN_COS_PLUS_ABS_COMB_TYPE 0=ABS_ONLY_COMB_TYPE AB_PLUS_ABS_COMB_TYPE=6
+-      {
+-        mcfg.enc_type=GS_ENC_TYPE_ABS;
+-      }
+-      else if(u16Val==2u)
+-      {
+-        mcfg.enc_type=GS_ENC_TYPE_SINCOS_ABS;
+-      }
+-      else if(u16Val==5u)
+-      {
+-        mcfg.enc_type=GS_ENC_TYPE_INC;
+-      }
+-      else
+-      {
+-        mcfg.enc_type=GS_ENC_TYPE_VIRTUAL_ABS;
+-      }
+-      
+-      switch(mcfg.enc_type)
+-      {
+-      case GS_ENC_TYPE_VIRTUAL_ABS:
+-      case GS_ENC_TYPE_ABS:
+-        {
+-          mdrv->ops->read_abs=gs_get_gear_abs_enc_out;
+-          
+-          if(((uEncInfo&0x1000u)==1u))//是直线电机
+-          {
+-            mcfg.gs_abs_multi_flag=32u;
+-          }
+-          else if(mcfg.enc_type==GS_ENC_TYPE_VIRTUAL_ABS)//正余弦+绝对值
+-          {
+-            mcfg.gs_abs_multi_flag=0u;
+-          }
+-          else
+-          {
+-            mcfg.gs_abs_multi_flag=(uint16_t)((uEncInfo>>6)&0x003F);
+-          }
+-          
+-          mcfg.multiReso=(uint32_t)GS_BIT(mcfg.gs_abs_multi_flag);
+-          mcfg.multiResoHalf=mcfg.multiReso>>1;
+-          
+-          break;
+-        }
+-      case GS_ENC_TYPE_SINCOS_ABS:
+-        {
+-          mdrv->ops->read_abs=gs_get_gear_abs_enc_out;
+-          
+-          mcfg.gs_abs_multi_flag=(uint16_t)((uEncInfo>>6)&0x003F);
+-          
+-          if(mcfg.gs_abs_multi_flag!=0u)
+-          {
+-            mcfg.multiReso=INCENC_OUTRES_MASKBIT;
+-            mcfg.multiResoHalf=mcfg.multiReso>>1;
+-          }
+-          break;
+-        }
+-      case GS_ENC_TYPE_INC:
+-        {
+-          mcfg.gs_abs_multi_flag=0;
+-          
+-          mdrv->ops->read_inc=gs_get_gear_inc_enc_out;
+-          break;
+-        }
+-      default:
+-        {
+-          
+-          break;
+-        }
+-      }
+-      setup_enc_out(axis_num,n_enc,&mcfg);
+-      
+-      u32Val=(n_enc==0?PRM_ENC_CFG_EXT_PULSE_AB_MODEL:PRM_ENC_CFG_EXT_PULSE_AB_MODEL_SEC);
+-      SclFramInit_Read16(axis_num, u32Val, &u16Val);		
+-      mcfg.pulseOutRev=(u16Val&0x0004)>>2;
+-      
+-      
+-      SclFramInit_Read16(axis_num, PRM_ENC_CFG_EXT_AUX_ENC_CFG_ALL, &u16Val);
+-      mcfg.pcmd_dir=(u16Val&0x0100)>>8;
+-      mcfg.vfb_dir=mcfg.pcmd_dir;
+-      shm_write_u16(axis_num,SHM_F_CFG_PCMD_DIR,mcfg.pcmd_dir);
+-      
+-      
+-      if (gs_enc_handle_create(&dev->axis_enc[axis_num].dev_enc[n_enc].handle, (gs_axis_id_t)0, &mcfg) != GS_ENC_OK)
+-      {
+-         return;
+-      }
+-    }
+-    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////enc
+-    //pcmd
+-    SclFramInit_Read16(axis_num, SEV_OBJ_POS_SEQ_PRM_PSRC_SEL, &u16Val);
+-    if(u16Val==PROF_POS_NET_SET_PCMD)
+-    {
+-      *g_axis_fpga_map[g_axis_fpga_map[axis_num].n_axis].pfpga_cmd_cfg=0x0001; //指令来自DSP
+-       gs_set_sev_mode_chg_method(axis_num,1);//
+-    }
+-    else if(u16Val==LINK_NET_PCMD)//ecat用的
+-    {
+-      //*g_axis_fpga_map[g_axis_fpga_map[axis_num].n_axis].pfpga_cmd_cfg=0x0003; //开插值和指令来自DSP
+-    }
+-    shm_write_u16(axis_num,SHM_F_PCMD_SRC,u16Val);
+-    
+-    //ABS
+-    SclFramInit_Read32(axis_num, SEV_OBJ_EBAP_APM_PRM_SIG_ABS_ENC_OFST, &abs_single_offset);
+-    SclFramInit_Read32(axis_num, SEV_OBJ_EBAP_APM_PRM_MUTI_ABS_ENC_OFST, &abs_multi_offset);
+-    mcfg.singleOffset=abs_single_offset;
+-    mcfg.multiOffset=abs_multi_offset;
+-    
+-    
+-    //tqr
+-    SclFramInit_Read16(axis_num, SEV_OBJ_CUR_MOT_IRAT_1, &Irat_1);
+-    SclFramInit_Read16(axis_num, SEV_OBJ_CUR_MOT_IMAX_1, &Imax_1);
+-             
+-    paxis_cfg->k_torque_para=(((uint32_t)Imax_1)*1000)/(uint32_t)Irat_1;
+-    
+-    //modbus
+-    SclFramInit_Read16(axis_num, PC_PRM_RESERVE_AS_STANDBY_ONE, &u16Val);
+-     if((u16Val&0x0020))
+-     {
+-       shm_write_u16(axis_num,SHM_F_MODBUS_INV_DATA,0x01);//22DF 填32
+-     }
+-     
+-     SclFramInit_Read16(axis_num, SEV_OBJ_CUR_MOT_NOS_1, &max_vel);
+-     
+-     paxis_cfg->motSpdLimitMole=SERVO_OBJ_INNVEL_MAX;
+-     paxis_cfg->motSpdLimitDeno=max_vel;
+-     
+-     
+-     SclFramInit_Read16(axis_num, ETH_PRM_RESERVE_FOR_DEVP_12, &u16Val);//modbus的软件站号设置
+-   
+-     if(u16Val!=0xFFFF)
+-     {
+-       shm_write_u16(axis_num,SHM_F_SF_MODBUS_STATION,u16Val);
+-     }
+-      shm_write_u16(axis_num,SHM_F_DIP_SWITCH,*g_axis_fpga_map[g_axis_fpga_map[axis_num].n_axis].pfpga_dip_switch);
+-	  
+-	   //modbusTCP
+-  }
+-  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////axis
+-     //led init 8.
+-  for(int16_t i=0;i<SHM_AXIS_MAX;i++)
+-  {
+-    shm_write_u16(i,SHM_F_LED1_DATA,0xFF);
+-    shm_write_u16(i,SHM_F_MAIN_CORE_INIT,0x01);
+-  }
+-  
+-	//gs_udp_init();
+-}
+-
+-
+-gs_enc_handle_t* get_axis_enc_handle(int16_t n_axis,int16_t chl)
+-{
+-  return &g_devices.axis_enc[n_axis].dev_enc[chl].handle;
+-}
+-
+-
+-const gs_enc_cfg_t* get_axis_enc_handle_cfg(int16_t n_axis,int16_t chl)
+-{
+-  return &g_devices.axis_enc[n_axis].dev_enc[chl].handle.cfg;
+-}
+-
+-
+-const gs_axis_cfg_t* get_axis_cfg(int16_t n_axis)
+-{
+-  return &g_devices.axis_enc[n_axis].axis_cfg;
+-}
+-
+-
+-const void* get_axis_enc_handle_ctx(int16_t n_axis,int16_t chl)
+-{
+-  return g_devices.axis_enc[n_axis].dev_enc[chl].handle.ctx;
+-}
+-
+-gs_axis_ctl_t* get_axis_ctl(int16_t n_axis)
+-{
+-  return &g_devices.axis_enc[n_axis].axis_ctl;
+-}
+-  
+-const gs_enc_cfg_t* get_axis_enc_enc(int16_t n_axis,int16_t chl)
+-{
+-  return &g_devices.axis_enc[n_axis].dev_enc[chl].handle.cfg;
+-}
+-
+-
+-
++#include "gs_enc.h"
++#include "gs_drv_registry.h"
++#include "gs_device_manager.h"
++#include  "shm_io.h"
++#include "gs_param_store.h"
++#include "gs_device_port.h"
++#include "gs_press_easy_craft.h"
++
++#include  "PrmMacroDef.h"
++#include "spiFramOpt.h"
++#include "SeqCtlKernel.h"
++
++
++gs_device_t g_devices={.axis_enc[0].fieldbus_map1=&g_devices.axis_enc[0].dev_enc[0].handle,.axis_enc[0].fieldbus_map2=&g_devices.axis_enc[0].dev_enc[1].handle};
++
++gs_device_t * gs_device_root(void)
++{
++  return &g_devices;
++}
++
++static void setup_enc_out(int16_t axis_num,int16_t enc_num,gs_enc_cfg_t *enc_cfg)
++{
++  uint16_t u16_a,u16_b,u16_c,u16_d, max_vel,interploateTim,cmd_input_rate;
++  uint32_t u32,pulseOut_den,pulseOut_num,pulseIn_den,pulseIn_num,m_enc_res,acc_res;
++  uint64_t in_encrev,vfb_gear;
++  
++  SclFramInit_Read16(axis_num, SEV_OBJ_POS_SEQ_PRM_PCMD_IP_TIM, &interploateTim);
++  SclFramInit_Read16(axis_num, SEV_OBJ_CUR_MOT_NOS_1, &max_vel);//直线电机的r/min就是最大转速除以极距乘以60就是了。
++  SclFramInit_Read16(axis_num, SEV_OBJ_POS_MKR_PRM_MASK_FLAG, &cmd_input_rate);	//这个是电流分辨率的PRM_ENC_CFG_EXT_PULSE_SHIFT_NUM
++  SclFramInit_Read32(axis_num, SEV_OBJ_POS_MKR_PRM_ROT_RES, &acc_res);//2158
++  
++  if(cmd_input_rate & 0x01)
++  {
++      enc_cfg->high_resolution=1;
++      enc_cfg->pulse_shift = 1<<24;
++  }
++  else
++  {
++      enc_cfg->high_resolution=0;
++      enc_cfg->pulse_shift = 1<<16;
++  }
++  
++  //AB脉冲输出分辨率主编配置及第二路编码器
++  u32=(enc_num==0 ?PRM_PULSE_SCALING_DENOMINATOR_LOW:PRM_PULSE_SCALING_DENOMINATOR_LOW_SEC);
++  SclFramInit_Read16(axis_num, u32, &u16_a);
++  u32=(enc_num==0 ?PRM_PULSE_SCALING_DENOMINATOR_HIGH:PRM_PULSE_SCALING_DENOMINATOR_HIGH_SEC);
++  SclFramInit_Read16(axis_num, u32, &u16_b);
++  u32=u16_b;
++  u32=((u32<<16)|(uint32_t)u16_a);
++  pulseOut_den=u32;
++  
++  u32=(enc_num==0 ?PRM_PULSE_SCALING_NUMERATOR_LOW:PRM_PULSE_SCALING_NUMERATOR_LOW_SEC);
++  SclFramInit_Read16(axis_num, u32, &u16_a);
++  u32=(enc_num==0 ?PRM_PULSE_SCALING_NUMERATOR_HIGH:PRM_PULSE_SCALING_NUMERATOR_HIGH_SEC);
++  SclFramInit_Read16(axis_num, u32, &u16_b);
++  u32=u16_b;
++  u32=((u32<<16)|(uint32_t)u16_a);
++  pulseOut_num=u32;
++  //////////
++ 
++  
++   //AB脉冲输入分辨率主编配置及第二路编码器
++  SclFramInit_Read32(axis_num, SEV_OBJ_POS_GEAR_PRM_C, &u32);
++  pulseIn_num=u32;
++  
++  SclFramInit_Read32(axis_num, SEV_OBJ_POS_GEAR_PRM_D, &u32);
++  pulseIn_den=u32;
++  
++  u16_a=(enc_num==0?SEV_OBJ_CUR_RSV_PRM_LINE_NUM_3:SEV_OBJ_CUR_RSV_PRM_LINE_NUM_SEC);
++  SclFramInit_Read32(axis_num,u16_a,&u32);
++  
++  if(u32==0)
++  {
++    u32=0xFFFFFFFF;
++  }
++  
++  m_enc_res=u32;
++        
++  //编码器输出分辨率计算
++  uint64_t out_encrev=((uint64_t)m_enc_res)*(uint64_t)pulseOut_num;
++  out_encrev=out_encrev/pulseOut_den;
++  out_encrev=out_encrev>>4;
++  
++  enc_cfg->fbNorFactorNum=out_encrev;
++  enc_cfg->fbNorFactorDen=m_enc_res;
++  enc_cfg->fbNorFactorDenHalf=m_enc_res>>1;
++  enc_cfg->fbNorFactorNumHalf=out_encrev>>1;
++  
++  
++    
++  
++  //编码器输入分辨率计算
++  in_encrev=enc_cfg->pulse_shift;
++  in_encrev=in_encrev*(uint64_t)pulseIn_num;
++  in_encrev=in_encrev/(uint64_t)interploateTim;
++  in_encrev=in_encrev/(uint64_t)pulseIn_den;
++  enc_cfg->in_rev=(int32_t)in_encrev;
++  
++  vfb_gear=(uint64_t)max_vel;
++  vfb_gear=vfb_gear*(uint64_t)out_encrev;
++  enc_cfg->v_fbNorFactor=(int32_t)(vfb_gear/60);
++  
++  
++  vfb_gear=(uint64_t)max_vel;
++  vfb_gear=vfb_gear*(uint64_t)in_encrev;
++  enc_cfg->v_rfNorFactor=(int32_t)(vfb_gear/60);
++  
++  enc_cfg->mt_acc_feed_b=(int64_t)in_encrev*SERVO_OBJ_INNACC_REF;
++  enc_cfg->mt_acc_feed_a=(int64_t)acc_res;
++  
++}
++
++void gs_device_manager_init(gs_device_t *dev)
++{
++  
++  uint16_t	u16Val,axis_num,uEncInfo,max_vel,cur_enc_out_channel,Imax_1,Irat_1;
++  int16_t       bus_pos_out_path=0;
++  uint32_t	u32Val;
++  int32_t       abs_single_offset,abs_multi_offset;
++  
++  gs_enc_cfg_t mcfg;
++  memset(&mcfg,0,sizeof(mcfg));
++   
++  const gs_drv_registry_view_t *reg =
++      gs_drv_get_registry(GS_DRV_CLASS_AXIS1_FIRST_ENCODER);
++
++  if (reg->count > 0) {
++      dev->axis_enc[0].dev_enc[0].drv = (const gs_enc_driver_t*)reg->items[0];//这里就是注册后的驱动
++  }
++  
++  const gs_drv_registry_view_t *reg2 =
++      gs_drv_get_registry(GS_DRV_CLASS_AXIS1_SECOND_ENCODER);
++
++  if (reg2->count > 0) {
++      dev->axis_enc[0].dev_enc[1].drv = (const gs_enc_driver_t*)reg2->items[0];//这里就是注册后的驱动
++  }
++  
++  ///////////////////////////////////////////////////////////////////////////////////////////////////////axis
++  for (axis_num = 0; axis_num < DEVICE_AXIS_NUM; axis_num++)
++  {
++    gs_axis_cfg_t *paxis_cfg=&dev->axis_enc[axis_num].axis_cfg;
++    gs_axis_ctl_t *paxis_ctl=&dev->axis_enc[axis_num].axis_ctl;
++    gs_axis_api_t *paxis_api=&dev->axis_enc[axis_num].axis_api;
++
++    gs_axis_cfg_init(paxis_cfg, (uint8_t)axis_num);
++    memset(paxis_ctl, 0, sizeof(*paxis_ctl));
++    gs_axis_api_init(paxis_api);
++#if (GS_ENABLE_PRESS_CRAFT == 1)
++    paxis_api->press_craft_process = gs_press_craft_select_process(paxis_cfg->press_craft_type);
++#else
++    paxis_api->press_craft_process = (gs_axis_press_craft_process_t)0;
++#endif
++    
++    mcfg.n_axis=axis_num;
++    
++    
++    SclFramInit_Read16(axis_num, PRM_ABS_ENC_CFG_HIGH, &u16Val);//测试2296
++    cur_enc_out_channel=(u16Val&0x3000)>>12;
++    if(cur_enc_out_channel==0)
++    {
++      
++    }
++    else
++    {
++      bus_pos_out_path=1;
++      g_devices.axis_enc[axis_num].fieldbus_map1=&g_devices.axis_enc[axis_num].dev_enc[1].handle;
++      g_devices.axis_enc[axis_num].fieldbus_map2=&g_devices.axis_enc[axis_num].dev_enc[0].handle;
++    }
++  
++    /////////////////////////////////////////////////////////////////////////////////////////////////////enc
++    for(int16_t n_enc=0;n_enc<DEVICE_ENC_NUM;n_enc++)
++    {
++      const gs_enc_driver_t *mdrv= dev->axis_enc[axis_num].dev_enc[n_enc].drv;
++      mcfg.n_enc_chl=n_enc;
++      
++      if(bus_pos_out_path)
++      {
++        if(n_enc==0)
++          mcfg.field_out_path=1;
++        else
++          mcfg.field_out_path=0;
++      }
++      else
++      {
++        if(n_enc==0)
++          mcfg.field_out_path=0;
++        else
++          mcfg.field_out_path=1;
++      }
++      u32Val=(n_enc==0)?PRM_ENC_CFG_EXT_ENC_COMB_TYPE:PRM_ENC_CFG_EXT_ENC_COMB_TYPE_SEC;//21C2
++      SclFramInit_Read16(axis_num, u32Val, &u16Val);//第一路编码器，还有辅编，先搞一路吧
++      u32Val=(n_enc==0?PRM_ENC_CFG_EXT_ENC_CTRL_EXT_HIGH:PRM_ENC_CFG_EXT_ENC_CTRL_EXT_HIGH_SEC);//后面的单圈和多圈数据
++      SclFramInit_Read16(axis_num, u32Val, &uEncInfo);
++          
++      if((u16Val==0u)||(u16Val==1u))//两大类，增量和绝对值，绝对值还得细分一下单圈和多圈才行2=SIN_COS_PLUS_ABS_COMB_TYPE 0=ABS_ONLY_COMB_TYPE AB_PLUS_ABS_COMB_TYPE=6
++      {
++        mcfg.enc_type=GS_ENC_TYPE_ABS;
++      }
++      else if(u16Val==2u)
++      {
++        mcfg.enc_type=GS_ENC_TYPE_SINCOS_ABS;
++      }
++      else if(u16Val==5u)
++      {
++        mcfg.enc_type=GS_ENC_TYPE_INC;
++      }
++      else
++      {
++        mcfg.enc_type=GS_ENC_TYPE_VIRTUAL_ABS;
++      }
++      
++      switch(mcfg.enc_type)
++      {
++      case GS_ENC_TYPE_VIRTUAL_ABS:
++      case GS_ENC_TYPE_ABS:
++        {
++          mdrv->ops->read_abs=gs_get_gear_abs_enc_out;
++          
++          if(((uEncInfo&0x1000u)==1u))//是直线电机
++          {
++            mcfg.gs_abs_multi_flag=32u;
++          }
++          else if(mcfg.enc_type==GS_ENC_TYPE_VIRTUAL_ABS)//正余弦+绝对值
++          {
++            mcfg.gs_abs_multi_flag=0u;
++          }
++          else
++          {
++            mcfg.gs_abs_multi_flag=(uint16_t)((uEncInfo>>6)&0x003F);
++          }
++          
++          mcfg.multiReso=(uint32_t)GS_BIT(mcfg.gs_abs_multi_flag);
++          mcfg.multiResoHalf=mcfg.multiReso>>1;
++          
++          break;
++        }
++      case GS_ENC_TYPE_SINCOS_ABS:
++        {
++          mdrv->ops->read_abs=gs_get_gear_abs_enc_out;
++          
++          mcfg.gs_abs_multi_flag=(uint16_t)((uEncInfo>>6)&0x003F);
++          
++          if(mcfg.gs_abs_multi_flag!=0u)
++          {
++            mcfg.multiReso=INCENC_OUTRES_MASKBIT;
++            mcfg.multiResoHalf=mcfg.multiReso>>1;
++          }
++          break;
++        }
++      case GS_ENC_TYPE_INC:
++        {
++          mcfg.gs_abs_multi_flag=0;
++          
++          mdrv->ops->read_inc=gs_get_gear_inc_enc_out;
++          break;
++        }
++      default:
++        {
++          
++          break;
++        }
++      }
++      setup_enc_out(axis_num,n_enc,&mcfg);
++      
++      u32Val=(n_enc==0?PRM_ENC_CFG_EXT_PULSE_AB_MODEL:PRM_ENC_CFG_EXT_PULSE_AB_MODEL_SEC);
++      SclFramInit_Read16(axis_num, u32Val, &u16Val);		
++      mcfg.pulseOutRev=(u16Val&0x0004)>>2;
++      
++      
++      SclFramInit_Read16(axis_num, PRM_ENC_CFG_EXT_AUX_ENC_CFG_ALL, &u16Val);
++      mcfg.pcmd_dir=(u16Val&0x0100)>>8;
++      mcfg.vfb_dir=mcfg.pcmd_dir;
++      shm_write_u16(axis_num,SHM_F_CFG_PCMD_DIR,mcfg.pcmd_dir);
++      
++      
++      if (gs_enc_handle_create(&dev->axis_enc[axis_num].dev_enc[n_enc].handle, (gs_axis_id_t)0, &mcfg) != GS_ENC_OK)
++      {
++         return;
++      }
++    }
++    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////enc
++    //pcmd
++    SclFramInit_Read16(axis_num, SEV_OBJ_POS_SEQ_PRM_PSRC_SEL, &u16Val);
++    if(u16Val==PROF_POS_NET_SET_PCMD)
++    {
++      *g_axis_fpga_map[g_axis_fpga_map[axis_num].n_axis].pfpga_cmd_cfg=0x0001; //指令来自DSP
++       gs_set_sev_mode_chg_method(axis_num,1);//
++    }
++    else if(u16Val==LINK_NET_PCMD)//ecat用的
++    {
++      //*g_axis_fpga_map[g_axis_fpga_map[axis_num].n_axis].pfpga_cmd_cfg=0x0003; //开插值和指令来自DSP
++    }
++    shm_write_u16(axis_num,SHM_F_PCMD_SRC,u16Val);
++    
++    //ABS
++    SclFramInit_Read32(axis_num, SEV_OBJ_EBAP_APM_PRM_SIG_ABS_ENC_OFST, &abs_single_offset);
++    SclFramInit_Read32(axis_num, SEV_OBJ_EBAP_APM_PRM_MUTI_ABS_ENC_OFST, &abs_multi_offset);
++    mcfg.singleOffset=abs_single_offset;
++    mcfg.multiOffset=abs_multi_offset;
++    
++    
++    //tqr
++    SclFramInit_Read16(axis_num, SEV_OBJ_CUR_MOT_IRAT_1, &Irat_1);
++    SclFramInit_Read16(axis_num, SEV_OBJ_CUR_MOT_IMAX_1, &Imax_1);
++             
++    paxis_cfg->k_torque_para=(((uint32_t)Imax_1)*1000)/(uint32_t)Irat_1;
++    
++    //modbus
++    SclFramInit_Read16(axis_num, PC_PRM_RESERVE_AS_STANDBY_ONE, &u16Val);
++     if((u16Val&0x0020))
++     {
++       shm_write_u16(axis_num,SHM_F_MODBUS_INV_DATA,0x01);//22DF 填32
++     }
++     
++     SclFramInit_Read16(axis_num, SEV_OBJ_CUR_MOT_NOS_1, &max_vel);
++     
++     paxis_cfg->motSpdLimitMole=SERVO_OBJ_INNVEL_MAX;
++     paxis_cfg->motSpdLimitDeno=max_vel;
++     
++     
++     SclFramInit_Read16(axis_num, ETH_PRM_RESERVE_FOR_DEVP_12, &u16Val);//modbus的软件站号设置
++   
++     if(u16Val!=0xFFFF)
++     {
++       shm_write_u16(axis_num,SHM_F_SF_MODBUS_STATION,u16Val);
++     }
++      shm_write_u16(axis_num,SHM_F_DIP_SWITCH,*g_axis_fpga_map[g_axis_fpga_map[axis_num].n_axis].pfpga_dip_switch);
++	  
++	   //modbusTCP
++  }
++  //////////////////////////////////////////////////////////////////////////////////////////////////////////////////axis
++     //led init 8.
++  for(int16_t i=0;i<SHM_AXIS_MAX;i++)
++  {
++    shm_write_u16(i,SHM_F_LED1_DATA,0xFF);
++    shm_write_u16(i,SHM_F_MAIN_CORE_INIT,0x01);
++  }
++  
++	//gs_udp_init();
++}
++
++
++gs_enc_handle_t* get_axis_enc_handle(int16_t n_axis,int16_t chl)
++{
++  return &g_devices.axis_enc[n_axis].dev_enc[chl].handle;
++}
++
++
++const gs_enc_cfg_t* get_axis_enc_handle_cfg(int16_t n_axis,int16_t chl)
++{
++  return &g_devices.axis_enc[n_axis].dev_enc[chl].handle.cfg;
++}
++
++
++const gs_axis_cfg_t* get_axis_cfg(int16_t n_axis)
++{
++  return &g_devices.axis_enc[n_axis].axis_cfg;
++}
++
++
++const void* get_axis_enc_handle_ctx(int16_t n_axis,int16_t chl)
++{
++  return g_devices.axis_enc[n_axis].dev_enc[chl].handle.ctx;
++}
++
++gs_axis_ctl_t* get_axis_ctl(int16_t n_axis)
++{
++  return &g_devices.axis_enc[n_axis].axis_ctl;
++}
++
++gs_axis_api_t* get_axis_api(int16_t n_axis)
++{
++  return &g_devices.axis_enc[n_axis].axis_api;
++}
++  
++const gs_enc_cfg_t* get_axis_enc_enc(int16_t n_axis,int16_t chl)
++{
++  return &g_devices.axis_enc[n_axis].dev_enc[chl].handle.cfg;
++}
++
++
++
+diff -ruN /mnt/data/middle_src/Middle/src/gs_press_easy_craft.c /mnt/data/work5/Middle_migrated/src/gs_press_easy_craft.c
+--- /mnt/data/middle_src/Middle/src/gs_press_easy_craft.c	1970-01-01 00:00:00.000000000 +0000
++++ /mnt/data/work5/Middle_migrated/src/gs_press_easy_craft.c	2026-05-07 06:19:22.631505087 +0000
+@@ -0,0 +1,621 @@
++#include "gs_press_easy_craft.h"
++
++/*
++ * The press/force-control code depends on the original servo and EtherCAT PDO
++ * definitions. Keep it behind a generic feature switch so the Middle layer
++ * still builds in projects that do not enable the press craft object dictionary.
++ */
++#ifndef GS_ENABLE_PRESS_EASY_CRAFT
++#define GS_ENABLE_PRESS_EASY_CRAFT 0
++#endif
++
++#ifndef GS_ENABLE_PRESS_CRAFT
++#define GS_ENABLE_PRESS_CRAFT GS_ENABLE_PRESS_EASY_CRAFT
++#endif
++
++#if (GS_ENABLE_PRESS_CRAFT == 1)
++
++#include "SevObjMang.h"
++#include "d_shm_api.h"
++
++/*
++ * This source must be compiled in the original firmware project where
++ * pECAT_PDO_STR, pGS_Para, gSevDrv, SERVO_OBJ and ecat_craft_ctl_word_t are
++ * already declared by the project headers. If your project declares those in a
++ * dedicated header, include it here.
++ *
++ * Keep pECAT_PDO_STR access inside gs_press_craft_pdo_to_axis_ctl() and
++ * gs_press_craft_axis_ctl_to_pdo(). Keep pGS_Para access inside
++ * gs_press_craft_gspara_to_axis_ctl() and
++ * gs_press_craft_axis_ctl_to_gspara(). The actual craft process functions
++ * only operate on gs_axis_ctl_t.
++ */
++
++void gs_press_craft_pdo_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl)
++{
++    if (axis_ctl == (gs_axis_ctl_t *)0)
++    {
++        return;
++    }
++
++    axis_ctl->press_rx_obj_craft_control_word =
++        pECAT_PDO_STR->Obj_MemMap[n_axis].Ecat_RxPdo.ObjCraftControlWord.ALL;
++
++    axis_ctl->press_tx_obj_press_ctl_pml_flag =
++        pECAT_PDO_STR->Obj_MemMap[n_axis].Ecat_TxPdo.objPressCtlPmlFlag;
++
++    axis_ctl->press_tx_obj_press_pre_hold_flag =
++        pECAT_PDO_STR->Obj_MemMap[n_axis].Ecat_TxPdo.objPressPreHoldFlag;
++
++    axis_ctl->press_tx_obj_inn_press_fed =
++        pECAT_PDO_STR->Obj_MemMap[n_axis].Ecat_TxPdo.ObjInnPressFed;
++
++    axis_ctl->press_tx_obj_press_ctl_cnt =
++        pECAT_PDO_STR->Obj_MemMap[n_axis].Ecat_TxPdo.objPressCtlCnt;
++
++    axis_ctl->press_tx_obj_craft_work_mode =
++        pECAT_PDO_STR->Obj_MemMap[n_axis].Ecat_TxPdo.ObjCraftWordkMode;
++
++    axis_ctl->press_craft_ctl_word  = axis_ctl->press_rx_obj_craft_control_word;
++    axis_ctl->press_pml_flag        = axis_ctl->press_tx_obj_press_ctl_pml_flag;
++    axis_ctl->press_pre_hold_flag   = axis_ctl->press_tx_obj_press_pre_hold_flag;
++    axis_ctl->press_inner_pressure_fed = axis_ctl->press_tx_obj_inn_press_fed;
++    axis_ctl->press_ctl_cnt         = axis_ctl->press_tx_obj_press_ctl_cnt;
++    axis_ctl->press_craft_sts_word  = axis_ctl->press_tx_obj_craft_work_mode;
++}
++
++void gs_press_craft_axis_ctl_to_pdo(int16_t n_axis, const gs_axis_ctl_t *axis_ctl)
++{
++    if (axis_ctl == (const gs_axis_ctl_t *)0)
++    {
++        return;
++    }
++
++    pECAT_PDO_STR->Obj_MemMap[n_axis].Ecat_TxPdo.objPressCtlPmlFlag =
++        axis_ctl->press_tx_obj_press_ctl_pml_flag;
++
++    pECAT_PDO_STR->Obj_MemMap[n_axis].Ecat_TxPdo.objPressPreHoldFlag =
++        axis_ctl->press_tx_obj_press_pre_hold_flag;
++
++    pECAT_PDO_STR->Obj_MemMap[n_axis].Ecat_TxPdo.ObjInnPressFed =
++        axis_ctl->press_tx_obj_inn_press_fed;
++
++    pECAT_PDO_STR->Obj_MemMap[n_axis].Ecat_TxPdo.objPressCtlCnt =
++        axis_ctl->press_tx_obj_press_ctl_cnt;
++
++    pECAT_PDO_STR->Obj_MemMap[n_axis].Ecat_TxPdo.ObjCraftWordkMode =
++        axis_ctl->press_tx_obj_craft_work_mode;
++}
++
++
++static void gs_press_sts_word_to_axis_ctl(uint16_t sts_word, gs_axis_ctl_t *axis_ctl)
++{
++    ecat_craft_sts_word_t craft_sts;
++
++    if (axis_ctl == (gs_axis_ctl_t *)0)
++    {
++        return;
++    }
++
++    craft_sts.ALL = sts_word;
++
++    axis_ctl->press_craft_sts_word = craft_sts.ALL;
++    axis_ctl->press_step           = craft_sts.BIT.step;
++    axis_ctl->press_s_mode         = craft_sts.BIT.s_mode;
++    axis_ctl->press_d_mode         = craft_sts.BIT.d_mode;
++    axis_ctl->press_stop_flag      = craft_sts.BIT.stop_flag;
++    axis_ctl->press_lppress        = craft_sts.BIT.lppress;
++}
++
++static uint16_t gs_press_axis_ctl_to_sts_word(const gs_axis_ctl_t *axis_ctl)
++{
++    ecat_craft_sts_word_t craft_sts;
++
++    if (axis_ctl == (const gs_axis_ctl_t *)0)
++    {
++        return 0u;
++    }
++
++    craft_sts.ALL = axis_ctl->press_craft_sts_word;
++    craft_sts.BIT.step      = axis_ctl->press_step;
++    craft_sts.BIT.s_mode    = axis_ctl->press_s_mode;
++    craft_sts.BIT.d_mode    = axis_ctl->press_d_mode;
++    craft_sts.BIT.stop_flag = axis_ctl->press_stop_flag;
++    craft_sts.BIT.lppress   = axis_ctl->press_lppress;
++
++    return craft_sts.ALL;
++}
++
++void gs_press_craft_gspara_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl)
++{
++    if (axis_ctl == (gs_axis_ctl_t *)0)
++    {
++        return;
++    }
++
++    gs_press_sts_word_to_axis_ctl(pGS_Para->sev_para[n_axis].craft_sts.ALL, axis_ctl);
++
++    axis_ctl->press_craft_flow_step      = pGS_Para->sev_para[n_axis].craftStep;
++    axis_ctl->press_pre_first            = pGS_Para->sev_para[n_axis].pre_first;
++    axis_ctl->press_craft_ctl_word_last  = pGS_Para->sev_para[n_axis].craft_ctl_old.ALL;
++}
++
++void gs_press_craft_axis_ctl_to_gspara(int16_t n_axis, const gs_axis_ctl_t *axis_ctl)
++{
++    if (axis_ctl == (const gs_axis_ctl_t *)0)
++    {
++        return;
++    }
++
++    pGS_Para->sev_para[n_axis].craft_sts.ALL = gs_press_axis_ctl_to_sts_word(axis_ctl);
++    pGS_Para->sev_para[n_axis].craftStep     = axis_ctl->press_craft_flow_step;
++    pGS_Para->sev_para[n_axis].pre_first     = axis_ctl->press_pre_first;
++    pGS_Para->sev_para[n_axis].craft_ctl_old.ALL = axis_ctl->press_craft_ctl_word_last;
++}
++
++static uint8_t gs_press_src_match(const SERVO_OBJ *sev,
++                                  const gs_axis_src_sel_t *src)
++{
++    return (uint8_t)((sev->pos.seq.prm.psrc_sel    == src->psrc_sel) &&
++                     (sev->pos.seq.prm.vsrc_sel    == src->vsrc_sel) &&
++                     (sev->pos.seq.prm.csrc_sel    == src->csrc_sel) &&
++                     (sev->pos.seq.prm.cmd_src_sel == src->cmd_src_sel));
++}
++
++static void gs_press_apply_src(SERVO_OBJ *sev, const gs_axis_src_sel_t *src)
++{
++    sev->pos.seq.prm.psrc_sel    = src->psrc_sel;
++    sev->pos.seq.prm.vsrc_sel    = src->vsrc_sel;
++    sev->pos.seq.prm.csrc_sel    = src->csrc_sel;
++    sev->pos.seq.prm.cmd_src_sel = src->cmd_src_sel;
++}
++
++static void gs_press_update_static_mode(SERVO_OBJ *sev,
++                                        int16_t n_axis,
++                                        const gs_axis_cfg_t *axis_cfg,
++                                        gs_axis_ctl_t *axis_ctl,
++                                        const ecat_craft_ctl_word_t *craft_ctl)
++{
++    (void)n_axis;
++
++    if (axis_cfg->press_enable_static_mode == 0u)
++    {
++        return;
++    }
++
++    if ((craft_ctl->BIT.s_mode == axis_ctl->press_s_mode) ||
++        (sev->pos.seq.sts_word.bit.RTSO != 0))
++    {
++        return;
++    }
++
++    if (gs_press_src_match(sev, &axis_cfg->press_eact_src) != 0u)
++    {
++        axis_ctl->press_s_mode = APP_MODE_EACT;
++    }
++    else if (gs_press_src_match(sev, &axis_cfg->press_force_src) != 0u)
++    {
++        axis_ctl->press_s_mode = APP_MODE_FORCE;
++    }
++    else
++    {
++        axis_ctl->press_s_mode = 0u;
++    }
++
++    switch (craft_ctl->BIT.s_mode)
++    {
++        case APP_MODE_EACT:
++            gs_press_apply_src(sev, &axis_cfg->press_eact_src);
++            break;
++
++        case APP_MODE_FORCE:
++            gs_press_apply_src(sev, &axis_cfg->press_force_src);
++            break;
++
++        default:
++            gs_press_apply_src(sev, &axis_cfg->press_force_src);
++            break;
++    }
++
++}
++
++static void gs_press_easy_update_d_mode(SERVO_OBJ *sev,
++                                        int16_t n_axis,
++                                        gs_axis_ctl_t *axis_ctl,
++                                        const ecat_craft_ctl_word_t *craft_ctl)
++{
++    (void)n_axis;
++
++    sev->ebap.fpc.prm.ext_mode = craft_ctl->BIT.d_mode;
++
++    if (craft_ctl->BIT.d_mode == 0u)
++    {
++        if ((axis_ctl->press_step == READY_PP_STAGE_FPCM) ||
++            (axis_ctl->press_step == INIT_STAGE_FPCM))
++        {
++            axis_ctl->press_d_mode = craft_ctl->BIT.d_mode;
++        }
++    }
++    else if (axis_ctl->press_step == CSP_EXM_STAGE_FPCM)
++    {
++        axis_ctl->press_d_mode = craft_ctl->BIT.d_mode;
++    }
++
++}
++
++static void gs_press_easy_update_feedback(SERVO_OBJ *sev,
++                                          int16_t n_axis,
++                                          gs_axis_ctl_t *axis_ctl)
++{
++    if ((axis_ctl->press_step >= FFWD_PP_STAGE_FPCM) &&
++        (axis_ctl->press_step <= FORCE_PV_STAGE_FPCM))
++    {
++        axis_ctl->press_tx_obj_press_ctl_pml_flag = 0u;
++    }
++
++    if (sev->ebap.fpc.pml_flag != 0u)
++    {
++        axis_ctl->press_tx_obj_press_ctl_pml_flag = 1u;
++    }
++
++    axis_ctl->press_tx_obj_press_pre_hold_flag = sev->ebap.fpc.pre_hold_flag;
++
++    axis_ctl->press_stop_flag = sev->ebap.fpc.stop_flag;
++    axis_ctl->press_lppress   = sev->ebap.fpc.pre_reach_flag;
++
++    axis_ctl->press_tx_obj_inn_press_fed =
++        gSevDrv.sev_obj[n_axis].cur.adc.pre_in - gSevDrv.sev_obj[n_axis].cur.adc.prm.pre_ofst;
++
++    axis_ctl->press_tx_obj_press_ctl_cnt = sev->ebap.fpc.force_hold_cnt2;
++
++    axis_ctl->press_pml_flag           = axis_ctl->press_tx_obj_press_ctl_pml_flag;
++    axis_ctl->press_pre_hold_flag      = axis_ctl->press_tx_obj_press_pre_hold_flag;
++    axis_ctl->press_tx_obj_craft_work_mode = gs_press_axis_ctl_to_sts_word(axis_ctl);
++
++    axis_ctl->press_inner_pressure_fed = axis_ctl->press_tx_obj_inn_press_fed;
++    axis_ctl->press_ctl_cnt            = axis_ctl->press_tx_obj_press_ctl_cnt;
++    axis_ctl->press_craft_sts_word     = axis_ctl->press_tx_obj_craft_work_mode;
++}
++
++int16_t gs_press_easy_craft_process(void *p_sev,
++                                    int16_t n_axis,
++                                    const gs_axis_cfg_t *axis_cfg,
++                                    gs_axis_ctl_t *axis_ctl)
++{
++    SERVO_OBJ *sev = (SERVO_OBJ *)p_sev;
++    ecat_craft_ctl_word_t craft_ctl;
++
++    if ((sev == (SERVO_OBJ *)0) ||
++        (axis_cfg == (const gs_axis_cfg_t *)0) ||
++        (axis_ctl == (gs_axis_ctl_t *)0))
++    {
++        return false;
++    }
++
++    craft_ctl.ALL = axis_ctl->press_rx_obj_craft_control_word;
++    axis_ctl->press_craft_ctl_word = craft_ctl.ALL;
++
++    axis_ctl->press_step = sev->ebap.fpc.work_mode;
++
++    /* Force-control internal mode changes frequently; keep display stable. */
++    axis_ctl->press_mode_display = IDLE_INS_MODE;
++
++    sev->ebap.fpc.usr_retra_flag = craft_ctl.BIT.retra;
++
++    gs_press_update_static_mode(sev, n_axis, axis_cfg, axis_ctl, &craft_ctl);
++    gs_press_easy_update_d_mode(sev, n_axis, axis_ctl, &craft_ctl);
++    gs_press_easy_update_feedback(sev, n_axis, axis_ctl);
++
++    axis_ctl->press_craft_ctl_word_last = craft_ctl.ALL;
++
++    return true;
++}
++
++static void gs_press_flexible_update_step(SERVO_OBJ *sev,
++                                          int16_t n_axis,
++                                          gs_axis_ctl_t *axis_ctl)
++{
++    (void)n_axis;
++
++    switch (sev->ebap.fpc.work_mode)
++    {
++        case INIT_STAGE_FPCM:
++        case READY_PP_STAGE_FPCM:
++            axis_ctl->press_step = sev->ebap.fpc.work_mode;
++            break;
++
++        case FFWD_PP_STAGE_FPCM:
++        case PROB_PV_STAGE_FPCM:
++            axis_ctl->press_step = 1u;
++            break;
++
++        case FORCE_PPRE_STAGE_FPCM:
++        case FORCE_PV_STAGE_FPCM:
++            axis_ctl->press_step = 2u;
++            if (sev->ebap.fpc.stop_flag != 0u)
++            {
++                axis_ctl->press_step = 3u;
++            }
++            break;
++
++        case RETRA_PP_STAGE_FPCM:
++        case RETRA_PP_DELAY_STAGE_FPCM:
++        case STOP_PV_STAGE_FPCM:
++        case STOP_EXM_STAGE_FPCM:
++        case RETRA_PP_RUN_STAGE_FPCM:
++        case 12:
++            if (axis_ctl->press_step == 3u)
++            {
++                axis_ctl->press_step = 3u;
++            }
++            break;
++
++        default:
++            break;
++    }
++
++}
++
++static void gs_press_flexible_update_feedback(SERVO_OBJ *sev,
++                                              int16_t n_axis,
++                                              gs_axis_ctl_t *axis_ctl)
++{
++    if (sev->ebap.fpc.pml_flag != 0u)
++    {
++        axis_ctl->press_tx_obj_press_ctl_pml_flag = 1u;
++    }
++
++    if (sev->ebap.fpc.work_mode == CSP_EXM_STAGE_FPCM)
++    {
++        axis_ctl->press_step = 0u;
++        axis_ctl->press_d_mode = 1u;
++    }
++    else
++    {
++        axis_ctl->press_d_mode = 0u;
++    }
++
++    axis_ctl->press_lppress = sev->ebap.fpc.pre_reach_flag;
++
++    axis_ctl->press_tx_obj_inn_press_fed =
++        gSevDrv.sev_obj[n_axis].cur.adc.pre_in - gSevDrv.sev_obj[n_axis].cur.adc.prm.pre_ofst;
++
++    axis_ctl->press_tx_obj_craft_work_mode =
++        gs_press_axis_ctl_to_sts_word(axis_ctl);
++
++    axis_ctl->press_tx_obj_press_pre_hold_flag =
++        sev->ebap.fpc.pre_hold_flag;
++
++    axis_ctl->press_pml_flag           = axis_ctl->press_tx_obj_press_ctl_pml_flag;
++    axis_ctl->press_pre_hold_flag      = axis_ctl->press_tx_obj_press_pre_hold_flag;
++    axis_ctl->press_inner_pressure_fed = axis_ctl->press_tx_obj_inn_press_fed;
++    axis_ctl->press_craft_sts_word     = axis_ctl->press_tx_obj_craft_work_mode;
++}
++
++static void gs_press_flexible_flow(SERVO_OBJ *sev,
++                                   int16_t n_axis,
++                                   const gs_axis_cfg_t *axis_cfg,
++                                   gs_axis_ctl_t *axis_ctl,
++                                   const ecat_craft_ctl_word_t *craft_ctl)
++{
++    int32_t i32Val;
++    ecat_craft_ctl_word_t craft_ctl_old;
++
++    (void)n_axis;
++
++    craft_ctl_old.ALL = axis_ctl->press_craft_ctl_word_last;
++
++    switch (axis_ctl->press_craft_flow_step)
++    {
++        case PRESS_CRAFT_FLOW_STEP_ONE:
++            if ((craft_ctl_old.BIT.tqrCtl == 0u) &&
++                (craft_ctl->BIT.tqrCtl == 1u))
++            {
++                i32Val = sev->ebap.fpc.acc_cood_pos_rt;
++                sev->ebap.fpc.prm.ffwd_pos_cmd = i32Val;
++                sev->ebap.fpc.prm.vcmd_sw_pos_thd = i32Val;
++                sev->ebap.fpc.prm.retra_pos_cmd = i32Val;
++
++                axis_ctl->press_act_func = 0u;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_TWO;
++                axis_ctl->press_tx_obj_press_ctl_pml_flag = 0u;
++            }
++
++            if ((craft_ctl->BIT.retra == 1u) &&
++                (sev->ebap.fpc.work_mode <= READY_PP_STAGE_FPCM))
++            {
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_POS;
++            }
++            else if ((craft_ctl->BIT.retra == 0u) &&
++                     (axis_ctl->press_pre_first != 0u))
++            {
++                sev->ebap.fpc.prm.ext_mode = AUTO_FP_MODE_FPEM;
++            }
++            break;
++
++        case PRESS_CRAFT_FLOW_STEP_TWO:
++            if (sev->ebap.fpc.work_mode == READY_PP_STAGE_FPCM)
++            {
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_FOUR;
++            }
++            else if (sev->ebap.fpc.work_mode == CSP_EXM_STAGE_FPCM)
++            {
++                sev->ebap.fpc.prm.ext_mode = AUTO_FP_MODE_FPEM;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_THREE;
++            }
++            else
++            {
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_ONE;
++            }
++            break;
++
++        case PRESS_CRAFT_FLOW_STEP_THREE:
++            if (sev->ebap.fpc.work_mode == READY_PP_STAGE_FPCM)
++            {
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_FOUR;
++            }
++
++            if (craft_ctl->BIT.retra == 1u)
++            {
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_QUIT;
++            }
++            break;
++
++        case PRESS_CRAFT_FLOW_STEP_FOUR:
++            axis_ctl->press_act_func = 2u;
++            axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_FIVE;
++            axis_ctl->press_pre_first = 1u;
++            break;
++
++        case PRESS_CRAFT_FLOW_STEP_FIVE:
++            axis_ctl->press_act_func = 2u;
++            if (sev->ebap.fpc.work_mode == RETRA_PP_RUN_STAGE_FPCM)
++            {
++                sev->ebap.fpc.prm.retra_pos_cmd = sev->ebap.fpc.acc_cood_pos_rt;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_SIX;
++            }
++
++            if (craft_ctl->BIT.retra == 1u)
++            {
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_QUIT;
++            }
++            break;
++
++        case PRESS_CRAFT_FLOW_STEP_SIX:
++            if (sev->ebap.fpc.work_mode == READY_PP_STAGE_FPCM)
++            {
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_ONE;
++            }
++
++            if (craft_ctl->BIT.retra == 1u)
++            {
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_POS;
++            }
++            break;
++
++        case PRESS_CRAFT_FLOW_STEP_POS:
++            sev->ebap.fpc.prm.ext_mode = CSP_FP_MODE_FPEM;
++            axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_SEVEN;
++            break;
++
++        case PRESS_CRAFT_FLOW_STEP_SEVEN:
++            if (sev->ebap.fpc.work_mode == CSP_EXM_STAGE_FPCM)
++            {
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_ONE;
++            }
++            break;
++
++        case PRESS_CRAFT_FLOW_STEP_QUIT:
++            axis_ctl->press_mode_set = QUIK_STOP_INS_MODE;
++            if (sev->pos.seq.prm.sev_mode == STOP_VCTL_SERVO)
++            {
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_POS;
++            }
++            break;
++
++        default:
++            axis_ctl->press_craft_flow_step =
++                (axis_cfg->press_flexible_reset_step != 0u) ?
++                axis_cfg->press_flexible_reset_step : PRESS_CRAFT_FLOW_STEP_ONE;
++            break;
++    }
++
++}
++
++int16_t gs_press_flexible_craft_process(void *p_sev,
++                                        int16_t n_axis,
++                                        const gs_axis_cfg_t *axis_cfg,
++                                        gs_axis_ctl_t *axis_ctl)
++{
++    SERVO_OBJ *sev = (SERVO_OBJ *)p_sev;
++    ecat_craft_ctl_word_t craft_ctl;
++
++    if ((sev == (SERVO_OBJ *)0) ||
++        (axis_cfg == (const gs_axis_cfg_t *)0) ||
++        (axis_ctl == (gs_axis_ctl_t *)0))
++    {
++        return false;
++    }
++
++    craft_ctl.ALL = axis_ctl->press_rx_obj_craft_control_word;
++    axis_ctl->press_craft_ctl_word = craft_ctl.ALL;
++    axis_ctl->press_mode_display = IDLE_INS_MODE;
++
++    sev->ebap.fpc.usr_retra_flag = craft_ctl.BIT.pr_stop;
++
++    gs_press_flexible_update_step(sev, n_axis, axis_ctl);
++
++    if (sev->pos.seq.sts_word.bit.RTSO == 0u)
++    {
++        axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_ONE;
++    }
++
++#if (APP_OBSERVE_OPEN == 1)
++    *gEcatServoPara.SevObj[0].gantryOb1 = gs_press_axis_ctl_to_sts_word(axis_ctl);
++    *gEcatServoPara.SevObj[0].gantryOb2 = axis_ctl->press_craft_flow_step;
++#endif
++
++    gs_press_flexible_flow(sev, n_axis, axis_cfg, axis_ctl, &craft_ctl);
++
++    axis_ctl->press_craft_ctl_word_last = craft_ctl.ALL;
++
++    gs_press_flexible_update_feedback(sev, n_axis, axis_ctl);
++
++#if (APP_OBSERVE_OPEN == 1)
++    *gEcatServoPara.SevObj[0].gantryOb1 = gs_press_axis_ctl_to_sts_word(axis_ctl);
++    *gEcatServoPara.SevObj[0].gantryOb2 = axis_ctl->press_craft_flow_step;
++#endif
++
++    return true;
++}
++
++gs_axis_press_craft_process_t gs_press_craft_select_process(uint16_t press_craft_type)
++{
++    switch (press_craft_type)
++    {
++        case GS_PRESS_CRAFT_TYPE_EASY:
++            return gs_press_easy_craft_process;
++
++        case GS_PRESS_CRAFT_TYPE_FLEXIBLE:
++            return gs_press_flexible_craft_process;
++
++        case GS_PRESS_CRAFT_TYPE_NONE:
++        default:
++            return (gs_axis_press_craft_process_t)0;
++    }
++}
++
++#else
++
++int16_t gs_press_easy_craft_process(void *p_sev,
++                                    int16_t n_axis,
++                                    const gs_axis_cfg_t *axis_cfg,
++                                    gs_axis_ctl_t *axis_ctl)
++{
++    (void)p_sev;
++    (void)n_axis;
++    (void)axis_cfg;
++    (void)axis_ctl;
++    return true;
++}
++
++int16_t gs_press_flexible_craft_process(void *p_sev,
++                                        int16_t n_axis,
++                                        const gs_axis_cfg_t *axis_cfg,
++                                        gs_axis_ctl_t *axis_ctl)
++{
++    (void)p_sev;
++    (void)n_axis;
++    (void)axis_cfg;
++    (void)axis_ctl;
++    return true;
++}
++
++gs_axis_press_craft_process_t gs_press_craft_select_process(uint16_t press_craft_type)
++{
++    (void)press_craft_type;
++    return (gs_axis_press_craft_process_t)0;
++}
++
++
++#endif /* GS_ENABLE_PRESS_CRAFT */

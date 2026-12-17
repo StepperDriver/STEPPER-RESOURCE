@@ -1,0 +1,568 @@
+diff -ruN /mnt/data/work4/Middle_migrated/inc/gs_axis_cfg.h /mnt/data/work5/Middle_migrated/inc/gs_axis_cfg.h
+--- /mnt/data/work4/Middle_migrated/inc/gs_axis_cfg.h	2026-05-07 06:06:58.332292155 +0000
++++ /mnt/data/work5/Middle_migrated/inc/gs_axis_cfg.h	2026-05-07 06:18:48.462296253 +0000
+@@ -151,20 +151,25 @@
+     uint16_t press_tx_obj_press_ctl_cnt;        /* Ecat_TxPdo.objPressCtlCnt */
+     uint16_t press_tx_obj_craft_work_mode;      /* Ecat_TxPdo.ObjCraftWordkMode */
+ 
+-    /* press/force-control changing state mirror */
+-    uint16_t press_craft_ctl_word;
+-    uint16_t press_craft_ctl_word_last;
++    /* press/force-control pGS_Para mirror.
++     * These fields replace direct pGS_Para->sev_para[n_axis] access inside
++     * pressure craft logic.  The synchronization boundary copies the original
++     * craft_sts / craftStep / craft_ctl_old / pre_first fields to and from
++     * this per-axis control structure once per cycle.
++     */
++    uint16_t press_craft_ctl_word;       /* current ObjCraftControlWord.ALL */
++    uint16_t press_craft_ctl_word_last;  /* pGS_Para->sev_para[].craft_ctl_old.ALL */
+     uint16_t press_mode_display;
+     uint16_t press_mode_set;
+     uint16_t press_act_func;
+-    uint16_t press_craft_flow_step;
+-    uint16_t press_pre_first;
+-    uint16_t press_craft_sts_word;
+-    uint16_t press_step;
+-    uint16_t press_s_mode;
+-    uint16_t press_d_mode;
+-    uint16_t press_stop_flag;
+-    uint16_t press_lppress;
++    uint16_t press_craft_flow_step;      /* pGS_Para->sev_para[].craftStep */
++    uint16_t press_pre_first;            /* pGS_Para->sev_para[].pre_first */
++    uint16_t press_craft_sts_word;       /* pGS_Para->sev_para[].craft_sts.ALL */
++    uint16_t press_step;                 /* pGS_Para->sev_para[].craft_sts.BIT.step */
++    uint16_t press_s_mode;               /* pGS_Para->sev_para[].craft_sts.BIT.s_mode */
++    uint16_t press_d_mode;               /* pGS_Para->sev_para[].craft_sts.BIT.d_mode */
++    uint16_t press_stop_flag;            /* pGS_Para->sev_para[].craft_sts.BIT.stop_flag */
++    uint16_t press_lppress;              /* pGS_Para->sev_para[].craft_sts.BIT.lppress */
+     uint16_t press_pml_flag;
+     uint16_t press_pre_hold_flag;
+     int32_t  press_inner_pressure_fed;
+diff -ruN /mnt/data/work4/Middle_migrated/inc/gs_press_easy_craft.h /mnt/data/work5/Middle_migrated/inc/gs_press_easy_craft.h
+--- /mnt/data/work4/Middle_migrated/inc/gs_press_easy_craft.h	2026-05-07 06:08:53.125624100 +0000
++++ /mnt/data/work5/Middle_migrated/inc/gs_press_easy_craft.h	2026-05-07 06:18:03.544070645 +0000
+@@ -37,13 +37,15 @@
+ gs_axis_press_craft_process_t gs_press_craft_select_process(uint16_t press_craft_type);
+ 
+ /*
+- * PDO synchronization boundary.  Pressure craft process functions only use
+- * gs_axis_ctl_t.  These helpers are the only place that maps the original
+- * pECAT_PDO_STR craft PDO fields to/from axis_ctl.
++ * External state synchronization boundary.  Pressure craft process functions
++ * only use gs_axis_ctl_t.  These helpers are the only places that map the
++ * original global PDO / pGS_Para fields to/from axis_ctl.
+  */
+ #if (GS_ENABLE_PRESS_CRAFT == 1)
+ void gs_press_craft_pdo_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl);
+ void gs_press_craft_axis_ctl_to_pdo(int16_t n_axis, const gs_axis_ctl_t *axis_ctl);
++void gs_press_craft_gspara_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl);
++void gs_press_craft_axis_ctl_to_gspara(int16_t n_axis, const gs_axis_ctl_t *axis_ctl);
+ #else
+ static inline void gs_press_craft_pdo_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl)
+ {
+@@ -55,6 +57,18 @@
+ {
+     (void)n_axis;
+     (void)axis_ctl;
++}
++
++static inline void gs_press_craft_gspara_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl)
++{
++    (void)n_axis;
++    (void)axis_ctl;
++}
++
++static inline void gs_press_craft_axis_ctl_to_gspara(int16_t n_axis, const gs_axis_ctl_t *axis_ctl)
++{
++    (void)n_axis;
++    (void)axis_ctl;
+ }
+ #endif
+ 
+diff -ruN /mnt/data/work4/Middle_migrated/src/ecatCia402.c /mnt/data/work5/Middle_migrated/src/ecatCia402.c
+--- /mnt/data/work4/Middle_migrated/src/ecatCia402.c	2026-05-07 06:08:31.021557201 +0000
++++ /mnt/data/work5/Middle_migrated/src/ecatCia402.c	2026-05-07 06:18:03.549109713 +0000
+@@ -45,6 +45,7 @@
+     axis_ctl->press_mode_set = pGS_SHMDATA->region[n_axis].wd_region.sev_set_mode;
+     axis_ctl->press_act_func = 0u;
+     gs_press_craft_pdo_to_axis_ctl(n_axis, axis_ctl);
++    gs_press_craft_gspara_to_axis_ctl(n_axis, axis_ctl);
+   }
+   pGS_SHMDATA->region[n_axis].rd_region.usr_cur_mode=m_sev->pos.seq.prm.usr_mode;
+ 
+@@ -57,6 +58,7 @@
+     {
+       pGS_SHMDATA->region[n_axis].rd_region.sev_cur_mode = axis_ctl->press_mode_display;
+       m_sev->pos.apio.prm.grad_three_task = axis_ctl->press_mode_set;
++      gs_press_craft_axis_ctl_to_gspara(n_axis, axis_ctl);
+       gs_press_craft_axis_ctl_to_pdo(n_axis, axis_ctl);
+     }
+   }
+diff -ruN /mnt/data/work4/Middle_migrated/src/gs_press_easy_craft.c /mnt/data/work5/Middle_migrated/src/gs_press_easy_craft.c
+--- /mnt/data/work4/Middle_migrated/src/gs_press_easy_craft.c	2026-05-07 06:09:03.425624829 +0000
++++ /mnt/data/work5/Middle_migrated/src/gs_press_easy_craft.c	2026-05-07 06:19:22.631505087 +0000
+@@ -25,8 +25,10 @@
+  * dedicated header, include it here.
+  *
+  * Keep pECAT_PDO_STR access inside gs_press_craft_pdo_to_axis_ctl() and
+- * gs_press_craft_axis_ctl_to_pdo().  The actual craft process functions only
+- * operate on gs_axis_ctl_t.
++ * gs_press_craft_axis_ctl_to_pdo(). Keep pGS_Para access inside
++ * gs_press_craft_gspara_to_axis_ctl() and
++ * gs_press_craft_axis_ctl_to_gspara(). The actual craft process functions
++ * only operate on gs_axis_ctl_t.
+  */
+ 
+ void gs_press_craft_pdo_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl)
+@@ -85,6 +87,72 @@
+         axis_ctl->press_tx_obj_craft_work_mode;
+ }
+ 
++
++static void gs_press_sts_word_to_axis_ctl(uint16_t sts_word, gs_axis_ctl_t *axis_ctl)
++{
++    ecat_craft_sts_word_t craft_sts;
++
++    if (axis_ctl == (gs_axis_ctl_t *)0)
++    {
++        return;
++    }
++
++    craft_sts.ALL = sts_word;
++
++    axis_ctl->press_craft_sts_word = craft_sts.ALL;
++    axis_ctl->press_step           = craft_sts.BIT.step;
++    axis_ctl->press_s_mode         = craft_sts.BIT.s_mode;
++    axis_ctl->press_d_mode         = craft_sts.BIT.d_mode;
++    axis_ctl->press_stop_flag      = craft_sts.BIT.stop_flag;
++    axis_ctl->press_lppress        = craft_sts.BIT.lppress;
++}
++
++static uint16_t gs_press_axis_ctl_to_sts_word(const gs_axis_ctl_t *axis_ctl)
++{
++    ecat_craft_sts_word_t craft_sts;
++
++    if (axis_ctl == (const gs_axis_ctl_t *)0)
++    {
++        return 0u;
++    }
++
++    craft_sts.ALL = axis_ctl->press_craft_sts_word;
++    craft_sts.BIT.step      = axis_ctl->press_step;
++    craft_sts.BIT.s_mode    = axis_ctl->press_s_mode;
++    craft_sts.BIT.d_mode    = axis_ctl->press_d_mode;
++    craft_sts.BIT.stop_flag = axis_ctl->press_stop_flag;
++    craft_sts.BIT.lppress   = axis_ctl->press_lppress;
++
++    return craft_sts.ALL;
++}
++
++void gs_press_craft_gspara_to_axis_ctl(int16_t n_axis, gs_axis_ctl_t *axis_ctl)
++{
++    if (axis_ctl == (gs_axis_ctl_t *)0)
++    {
++        return;
++    }
++
++    gs_press_sts_word_to_axis_ctl(pGS_Para->sev_para[n_axis].craft_sts.ALL, axis_ctl);
++
++    axis_ctl->press_craft_flow_step      = pGS_Para->sev_para[n_axis].craftStep;
++    axis_ctl->press_pre_first            = pGS_Para->sev_para[n_axis].pre_first;
++    axis_ctl->press_craft_ctl_word_last  = pGS_Para->sev_para[n_axis].craft_ctl_old.ALL;
++}
++
++void gs_press_craft_axis_ctl_to_gspara(int16_t n_axis, const gs_axis_ctl_t *axis_ctl)
++{
++    if (axis_ctl == (const gs_axis_ctl_t *)0)
++    {
++        return;
++    }
++
++    pGS_Para->sev_para[n_axis].craft_sts.ALL = gs_press_axis_ctl_to_sts_word(axis_ctl);
++    pGS_Para->sev_para[n_axis].craftStep     = axis_ctl->press_craft_flow_step;
++    pGS_Para->sev_para[n_axis].pre_first     = axis_ctl->press_pre_first;
++    pGS_Para->sev_para[n_axis].craft_ctl_old.ALL = axis_ctl->press_craft_ctl_word_last;
++}
++
+ static uint8_t gs_press_src_match(const SERVO_OBJ *sev,
+                                   const gs_axis_src_sel_t *src)
+ {
+@@ -108,12 +176,14 @@
+                                         gs_axis_ctl_t *axis_ctl,
+                                         const ecat_craft_ctl_word_t *craft_ctl)
+ {
++    (void)n_axis;
++
+     if (axis_cfg->press_enable_static_mode == 0u)
+     {
+         return;
+     }
+ 
+-    if ((craft_ctl->BIT.s_mode == pGS_Para->sev_para[n_axis].craft_sts.BIT.s_mode) ||
++    if ((craft_ctl->BIT.s_mode == axis_ctl->press_s_mode) ||
+         (sev->pos.seq.sts_word.bit.RTSO != 0))
+     {
+         return;
+@@ -121,15 +191,15 @@
+ 
+     if (gs_press_src_match(sev, &axis_cfg->press_eact_src) != 0u)
+     {
+-        pGS_Para->sev_para[n_axis].craft_sts.BIT.s_mode = APP_MODE_EACT;
++        axis_ctl->press_s_mode = APP_MODE_EACT;
+     }
+     else if (gs_press_src_match(sev, &axis_cfg->press_force_src) != 0u)
+     {
+-        pGS_Para->sev_para[n_axis].craft_sts.BIT.s_mode = APP_MODE_FORCE;
++        axis_ctl->press_s_mode = APP_MODE_FORCE;
+     }
+     else
+     {
+-        pGS_Para->sev_para[n_axis].craft_sts.BIT.s_mode = 0u;
++        axis_ctl->press_s_mode = 0u;
+     }
+ 
+     switch (craft_ctl->BIT.s_mode)
+@@ -147,7 +217,6 @@
+             break;
+     }
+ 
+-    axis_ctl->press_s_mode = pGS_Para->sev_para[n_axis].craft_sts.BIT.s_mode;
+ }
+ 
+ static void gs_press_easy_update_d_mode(SERVO_OBJ *sev,
+@@ -155,30 +224,31 @@
+                                         gs_axis_ctl_t *axis_ctl,
+                                         const ecat_craft_ctl_word_t *craft_ctl)
+ {
++    (void)n_axis;
++
+     sev->ebap.fpc.prm.ext_mode = craft_ctl->BIT.d_mode;
+ 
+     if (craft_ctl->BIT.d_mode == 0u)
+     {
+-        if ((pGS_Para->sev_para[n_axis].craft_sts.BIT.step == READY_PP_STAGE_FPCM) ||
+-            (pGS_Para->sev_para[n_axis].craft_sts.BIT.step == INIT_STAGE_FPCM))
++        if ((axis_ctl->press_step == READY_PP_STAGE_FPCM) ||
++            (axis_ctl->press_step == INIT_STAGE_FPCM))
+         {
+-            pGS_Para->sev_para[n_axis].craft_sts.BIT.d_mode = craft_ctl->BIT.d_mode;
++            axis_ctl->press_d_mode = craft_ctl->BIT.d_mode;
+         }
+     }
+-    else if (pGS_Para->sev_para[n_axis].craft_sts.BIT.step == CSP_EXM_STAGE_FPCM)
++    else if (axis_ctl->press_step == CSP_EXM_STAGE_FPCM)
+     {
+-        pGS_Para->sev_para[n_axis].craft_sts.BIT.d_mode = craft_ctl->BIT.d_mode;
++        axis_ctl->press_d_mode = craft_ctl->BIT.d_mode;
+     }
+ 
+-    axis_ctl->press_d_mode = pGS_Para->sev_para[n_axis].craft_sts.BIT.d_mode;
+ }
+ 
+ static void gs_press_easy_update_feedback(SERVO_OBJ *sev,
+                                           int16_t n_axis,
+                                           gs_axis_ctl_t *axis_ctl)
+ {
+-    if ((pGS_Para->sev_para[n_axis].craft_sts.BIT.step >= FFWD_PP_STAGE_FPCM) &&
+-        (pGS_Para->sev_para[n_axis].craft_sts.BIT.step <= FORCE_PV_STAGE_FPCM))
++    if ((axis_ctl->press_step >= FFWD_PP_STAGE_FPCM) &&
++        (axis_ctl->press_step <= FORCE_PV_STAGE_FPCM))
+     {
+         axis_ctl->press_tx_obj_press_ctl_pml_flag = 0u;
+     }
+@@ -190,8 +260,8 @@
+ 
+     axis_ctl->press_tx_obj_press_pre_hold_flag = sev->ebap.fpc.pre_hold_flag;
+ 
+-    pGS_Para->sev_para[n_axis].craft_sts.BIT.stop_flag = sev->ebap.fpc.stop_flag;
+-    pGS_Para->sev_para[n_axis].craft_sts.BIT.lppress   = sev->ebap.fpc.pre_reach_flag;
++    axis_ctl->press_stop_flag = sev->ebap.fpc.stop_flag;
++    axis_ctl->press_lppress   = sev->ebap.fpc.pre_reach_flag;
+ 
+     axis_ctl->press_tx_obj_inn_press_fed =
+         gSevDrv.sev_obj[n_axis].cur.adc.pre_in - gSevDrv.sev_obj[n_axis].cur.adc.prm.pre_ofst;
+@@ -200,10 +270,8 @@
+ 
+     axis_ctl->press_pml_flag           = axis_ctl->press_tx_obj_press_ctl_pml_flag;
+     axis_ctl->press_pre_hold_flag      = axis_ctl->press_tx_obj_press_pre_hold_flag;
+-    axis_ctl->press_tx_obj_craft_work_mode = pGS_Para->sev_para[n_axis].craft_sts.ALL;
++    axis_ctl->press_tx_obj_craft_work_mode = gs_press_axis_ctl_to_sts_word(axis_ctl);
+ 
+-    axis_ctl->press_stop_flag          = pGS_Para->sev_para[n_axis].craft_sts.BIT.stop_flag;
+-    axis_ctl->press_lppress            = pGS_Para->sev_para[n_axis].craft_sts.BIT.lppress;
+     axis_ctl->press_inner_pressure_fed = axis_ctl->press_tx_obj_inn_press_fed;
+     axis_ctl->press_ctl_cnt            = axis_ctl->press_tx_obj_press_ctl_cnt;
+     axis_ctl->press_craft_sts_word     = axis_ctl->press_tx_obj_craft_work_mode;
+@@ -227,8 +295,7 @@
+     craft_ctl.ALL = axis_ctl->press_rx_obj_craft_control_word;
+     axis_ctl->press_craft_ctl_word = craft_ctl.ALL;
+ 
+-    pGS_Para->sev_para[n_axis].craft_sts.BIT.step = sev->ebap.fpc.work_mode;
+-    axis_ctl->press_step = pGS_Para->sev_para[n_axis].craft_sts.BIT.step;
++    axis_ctl->press_step = sev->ebap.fpc.work_mode;
+ 
+     /* Force-control internal mode changes frequently; keep display stable. */
+     axis_ctl->press_mode_display = IDLE_INS_MODE;
+@@ -248,24 +315,26 @@
+                                           int16_t n_axis,
+                                           gs_axis_ctl_t *axis_ctl)
+ {
++    (void)n_axis;
++
+     switch (sev->ebap.fpc.work_mode)
+     {
+         case INIT_STAGE_FPCM:
+         case READY_PP_STAGE_FPCM:
+-            pGS_Para->sev_para[n_axis].craft_sts.BIT.step = sev->ebap.fpc.work_mode;
++            axis_ctl->press_step = sev->ebap.fpc.work_mode;
+             break;
+ 
+         case FFWD_PP_STAGE_FPCM:
+         case PROB_PV_STAGE_FPCM:
+-            pGS_Para->sev_para[n_axis].craft_sts.BIT.step = 1u;
++            axis_ctl->press_step = 1u;
+             break;
+ 
+         case FORCE_PPRE_STAGE_FPCM:
+         case FORCE_PV_STAGE_FPCM:
+-            pGS_Para->sev_para[n_axis].craft_sts.BIT.step = 2u;
++            axis_ctl->press_step = 2u;
+             if (sev->ebap.fpc.stop_flag != 0u)
+             {
+-                pGS_Para->sev_para[n_axis].craft_sts.BIT.step = 3u;
++                axis_ctl->press_step = 3u;
+             }
+             break;
+ 
+@@ -275,9 +344,9 @@
+         case STOP_EXM_STAGE_FPCM:
+         case RETRA_PP_RUN_STAGE_FPCM:
+         case 12:
+-            if (pGS_Para->sev_para[n_axis].craft_sts.BIT.step == 3u)
++            if (axis_ctl->press_step == 3u)
+             {
+-                pGS_Para->sev_para[n_axis].craft_sts.BIT.step = 3u;
++                axis_ctl->press_step = 3u;
+             }
+             break;
+ 
+@@ -285,7 +354,6 @@
+             break;
+     }
+ 
+-    axis_ctl->press_step = pGS_Para->sev_para[n_axis].craft_sts.BIT.step;
+ }
+ 
+ static void gs_press_flexible_update_feedback(SERVO_OBJ *sev,
+@@ -299,28 +367,25 @@
+ 
+     if (sev->ebap.fpc.work_mode == CSP_EXM_STAGE_FPCM)
+     {
+-        pGS_Para->sev_para[n_axis].craft_sts.BIT.step = 0u;
+-        pGS_Para->sev_para[n_axis].craft_sts.BIT.d_mode = 1u;
++        axis_ctl->press_step = 0u;
++        axis_ctl->press_d_mode = 1u;
+     }
+     else
+     {
+-        pGS_Para->sev_para[n_axis].craft_sts.BIT.d_mode = 0u;
++        axis_ctl->press_d_mode = 0u;
+     }
+ 
+-    pGS_Para->sev_para[n_axis].craft_sts.BIT.lppress = sev->ebap.fpc.pre_reach_flag;
++    axis_ctl->press_lppress = sev->ebap.fpc.pre_reach_flag;
+ 
+     axis_ctl->press_tx_obj_inn_press_fed =
+         gSevDrv.sev_obj[n_axis].cur.adc.pre_in - gSevDrv.sev_obj[n_axis].cur.adc.prm.pre_ofst;
+ 
+     axis_ctl->press_tx_obj_craft_work_mode =
+-        pGS_Para->sev_para[n_axis].craft_sts.ALL;
++        gs_press_axis_ctl_to_sts_word(axis_ctl);
+ 
+     axis_ctl->press_tx_obj_press_pre_hold_flag =
+         sev->ebap.fpc.pre_hold_flag;
+ 
+-    axis_ctl->press_step               = pGS_Para->sev_para[n_axis].craft_sts.BIT.step;
+-    axis_ctl->press_d_mode             = pGS_Para->sev_para[n_axis].craft_sts.BIT.d_mode;
+-    axis_ctl->press_lppress            = pGS_Para->sev_para[n_axis].craft_sts.BIT.lppress;
+     axis_ctl->press_pml_flag           = axis_ctl->press_tx_obj_press_ctl_pml_flag;
+     axis_ctl->press_pre_hold_flag      = axis_ctl->press_tx_obj_press_pre_hold_flag;
+     axis_ctl->press_inner_pressure_fed = axis_ctl->press_tx_obj_inn_press_fed;
+@@ -334,11 +399,16 @@
+                                    const ecat_craft_ctl_word_t *craft_ctl)
+ {
+     int32_t i32Val;
++    ecat_craft_ctl_word_t craft_ctl_old;
++
++    (void)n_axis;
++
++    craft_ctl_old.ALL = axis_ctl->press_craft_ctl_word_last;
+ 
+-    switch (pGS_Para->sev_para[n_axis].craftStep)
++    switch (axis_ctl->press_craft_flow_step)
+     {
+         case PRESS_CRAFT_FLOW_STEP_ONE:
+-            if ((pGS_Para->sev_para[n_axis].craft_ctl_old.BIT.tqrCtl == 0u) &&
++            if ((craft_ctl_old.BIT.tqrCtl == 0u) &&
+                 (craft_ctl->BIT.tqrCtl == 1u))
+             {
+                 i32Val = sev->ebap.fpc.acc_cood_pos_rt;
+@@ -347,17 +417,17 @@
+                 sev->ebap.fpc.prm.retra_pos_cmd = i32Val;
+ 
+                 axis_ctl->press_act_func = 0u;
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_TWO;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_TWO;
+                 axis_ctl->press_tx_obj_press_ctl_pml_flag = 0u;
+             }
+ 
+             if ((craft_ctl->BIT.retra == 1u) &&
+                 (sev->ebap.fpc.work_mode <= READY_PP_STAGE_FPCM))
+             {
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_POS;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_POS;
+             }
+             else if ((craft_ctl->BIT.retra == 0u) &&
+-                     (pGS_Para->sev_para[n_axis].pre_first != 0u))
++                     (axis_ctl->press_pre_first != 0u))
+             {
+                 sev->ebap.fpc.prm.ext_mode = AUTO_FP_MODE_FPEM;
+             }
+@@ -366,35 +436,35 @@
+         case PRESS_CRAFT_FLOW_STEP_TWO:
+             if (sev->ebap.fpc.work_mode == READY_PP_STAGE_FPCM)
+             {
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_FOUR;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_FOUR;
+             }
+             else if (sev->ebap.fpc.work_mode == CSP_EXM_STAGE_FPCM)
+             {
+                 sev->ebap.fpc.prm.ext_mode = AUTO_FP_MODE_FPEM;
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_THREE;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_THREE;
+             }
+             else
+             {
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_ONE;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_ONE;
+             }
+             break;
+ 
+         case PRESS_CRAFT_FLOW_STEP_THREE:
+             if (sev->ebap.fpc.work_mode == READY_PP_STAGE_FPCM)
+             {
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_FOUR;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_FOUR;
+             }
+ 
+             if (craft_ctl->BIT.retra == 1u)
+             {
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_QUIT;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_QUIT;
+             }
+             break;
+ 
+         case PRESS_CRAFT_FLOW_STEP_FOUR:
+             axis_ctl->press_act_func = 2u;
+-            pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_FIVE;
+-            pGS_Para->sev_para[n_axis].pre_first = 1u;
++            axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_FIVE;
++            axis_ctl->press_pre_first = 1u;
+             break;
+ 
+         case PRESS_CRAFT_FLOW_STEP_FIVE:
+@@ -402,36 +472,36 @@
+             if (sev->ebap.fpc.work_mode == RETRA_PP_RUN_STAGE_FPCM)
+             {
+                 sev->ebap.fpc.prm.retra_pos_cmd = sev->ebap.fpc.acc_cood_pos_rt;
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_SIX;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_SIX;
+             }
+ 
+             if (craft_ctl->BIT.retra == 1u)
+             {
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_QUIT;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_QUIT;
+             }
+             break;
+ 
+         case PRESS_CRAFT_FLOW_STEP_SIX:
+             if (sev->ebap.fpc.work_mode == READY_PP_STAGE_FPCM)
+             {
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_ONE;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_ONE;
+             }
+ 
+             if (craft_ctl->BIT.retra == 1u)
+             {
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_POS;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_POS;
+             }
+             break;
+ 
+         case PRESS_CRAFT_FLOW_STEP_POS:
+             sev->ebap.fpc.prm.ext_mode = CSP_FP_MODE_FPEM;
+-            pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_SEVEN;
++            axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_SEVEN;
+             break;
+ 
+         case PRESS_CRAFT_FLOW_STEP_SEVEN:
+             if (sev->ebap.fpc.work_mode == CSP_EXM_STAGE_FPCM)
+             {
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_ONE;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_ONE;
+             }
+             break;
+ 
+@@ -439,19 +509,17 @@
+             axis_ctl->press_mode_set = QUIK_STOP_INS_MODE;
+             if (sev->pos.seq.prm.sev_mode == STOP_VCTL_SERVO)
+             {
+-                pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_POS;
++                axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_POS;
+             }
+             break;
+ 
+         default:
+-            pGS_Para->sev_para[n_axis].craftStep =
++            axis_ctl->press_craft_flow_step =
+                 (axis_cfg->press_flexible_reset_step != 0u) ?
+                 axis_cfg->press_flexible_reset_step : PRESS_CRAFT_FLOW_STEP_ONE;
+             break;
+     }
+ 
+-    axis_ctl->press_craft_flow_step = pGS_Para->sev_para[n_axis].craftStep;
+-    axis_ctl->press_pre_first = pGS_Para->sev_para[n_axis].pre_first;
+ }
+ 
+ int16_t gs_press_flexible_craft_process(void *p_sev,
+@@ -479,24 +547,23 @@
+ 
+     if (sev->pos.seq.sts_word.bit.RTSO == 0u)
+     {
+-        pGS_Para->sev_para[n_axis].craftStep = PRESS_CRAFT_FLOW_STEP_ONE;
++        axis_ctl->press_craft_flow_step = PRESS_CRAFT_FLOW_STEP_ONE;
+     }
+ 
+ #if (APP_OBSERVE_OPEN == 1)
+-    *gEcatServoPara.SevObj[0].gantryOb1 = pGS_Para->sev_para[n_axis].craft_sts.ALL;
+-    *gEcatServoPara.SevObj[0].gantryOb2 = pGS_Para->sev_para[n_axis].craftStep;
++    *gEcatServoPara.SevObj[0].gantryOb1 = gs_press_axis_ctl_to_sts_word(axis_ctl);
++    *gEcatServoPara.SevObj[0].gantryOb2 = axis_ctl->press_craft_flow_step;
+ #endif
+ 
+     gs_press_flexible_flow(sev, n_axis, axis_cfg, axis_ctl, &craft_ctl);
+ 
+-    pGS_Para->sev_para[n_axis].craft_ctl_old.ALL = craft_ctl.ALL;
+     axis_ctl->press_craft_ctl_word_last = craft_ctl.ALL;
+ 
+     gs_press_flexible_update_feedback(sev, n_axis, axis_ctl);
+ 
+ #if (APP_OBSERVE_OPEN == 1)
+-    *gEcatServoPara.SevObj[0].gantryOb1 = pGS_Para->sev_para[n_axis].craft_sts.ALL;
+-    *gEcatServoPara.SevObj[0].gantryOb2 = pGS_Para->sev_para[n_axis].craftStep;
++    *gEcatServoPara.SevObj[0].gantryOb1 = gs_press_axis_ctl_to_sts_word(axis_ctl);
++    *gEcatServoPara.SevObj[0].gantryOb2 = axis_ctl->press_craft_flow_step;
+ #endif
+ 
+     return true;

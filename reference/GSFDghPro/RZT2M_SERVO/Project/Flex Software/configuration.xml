@@ -1,0 +1,852 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<raConfiguration version="7">
+  <generalSettings>
+    <option key="#Board#" value="board.custom"/>
+    <option key="CPU" value="RZT2M"/>
+    <option key="Core" value="CR52_0"/>
+    <option key="#TargetName#" value="R9A07G075M22GBA"/>
+    <option key="#TargetARCHITECTURE#" value="cortex-r52"/>
+    <option key="#DeviceCommand#" value="R9A07G075M22_CPU0"/>
+    <option key="#RTOS#" value="_none"/>
+    <option key="#pinconfiguration#" value="R9A07G075M22GBA.pincfg"/>
+    <option key="#FSPVersion#" value="1.3.0"/>
+    <option key="#SELECTED_TOOLCHAIN#" value="iar.arm.toolchain"/>
+  </generalSettings>
+  <raBspConfiguration>
+    <config id="config.bsp.rzt2m.R9A07G075M22GBA">
+      <property id="config.bsp.part_number" value="config.bsp.part_number.value"/>
+      <property id="config.bsp.atcm_size_bytes" value="config.bsp.atcm_size_bytes.value"/>
+      <property id="config.bsp.btcm_size_bytes" value="config.bsp.btcm_size_bytes.value"/>
+      <property id="config.bsp.system_ram_size_bytes" value="config.bsp.system_ram_size_bytes.value"/>
+      <property id="config.bsp.package_style" value="config.bsp.package_style.value"/>
+      <property id="config.bsp.package_pins" value="config.bsp.package_pins.value"/>
+      <property id="config.bsp.cpu" value="config.bsp.cpu.cpu0"/>
+      <property id="config.bsp.common.semaphore" value="config.bsp.common.semaphore.enabled"/>
+      <property id="config.bsp.fsp.mpu0_read_reg0" value="config.bsp.fsp.mpu0_read_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu0_write_reg0" value="config.bsp.fsp.mpu0_write_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu0_reg0_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_reg0_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_read_reg1" value="config.bsp.fsp.mpu0_read_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu0_write_reg1" value="config.bsp.fsp.mpu0_write_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu0_reg1_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_reg1_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_read_reg2" value="config.bsp.fsp.mpu0_read_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu0_write_reg2" value="config.bsp.fsp.mpu0_write_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu0_reg2_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_reg2_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_read_reg3" value="config.bsp.fsp.mpu0_read_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu0_write_reg3" value="config.bsp.fsp.mpu0_write_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu0_reg3_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_reg3_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_read_reg4" value="config.bsp.fsp.mpu0_read_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu0_write_reg4" value="config.bsp.fsp.mpu0_write_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu0_reg4_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_reg4_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_read_reg5" value="config.bsp.fsp.mpu0_read_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu0_write_reg5" value="config.bsp.fsp.mpu0_write_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu0_reg5_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_reg5_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_read_reg6" value="config.bsp.fsp.mpu0_read_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu0_write_reg6" value="config.bsp.fsp.mpu0_write_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu0_reg6_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_reg6_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_read_reg7" value="config.bsp.fsp.mpu0_read_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu0_write_reg7" value="config.bsp.fsp.mpu0_write_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu0_reg7_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu0_reg7_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_read_reg0" value="config.bsp.fsp.mpu1_read_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu1_write_reg0" value="config.bsp.fsp.mpu1_write_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu1_reg0_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_reg0_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_read_reg1" value="config.bsp.fsp.mpu1_read_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu1_write_reg1" value="config.bsp.fsp.mpu1_write_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu1_reg1_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_reg1_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_read_reg2" value="config.bsp.fsp.mpu1_read_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu1_write_reg2" value="config.bsp.fsp.mpu1_write_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu1_reg2_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_reg2_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_read_reg3" value="config.bsp.fsp.mpu1_read_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu1_write_reg3" value="config.bsp.fsp.mpu1_write_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu1_reg3_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_reg3_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_read_reg4" value="config.bsp.fsp.mpu1_read_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu1_write_reg4" value="config.bsp.fsp.mpu1_write_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu1_reg4_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_reg4_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_read_reg5" value="config.bsp.fsp.mpu1_read_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu1_write_reg5" value="config.bsp.fsp.mpu1_write_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu1_reg5_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_reg5_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_read_reg6" value="config.bsp.fsp.mpu1_read_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu1_write_reg6" value="config.bsp.fsp.mpu1_write_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu1_reg6_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_reg6_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_read_reg7" value="config.bsp.fsp.mpu1_read_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu1_write_reg7" value="config.bsp.fsp.mpu1_write_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu1_reg7_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu1_reg7_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_read_reg0" value="config.bsp.fsp.mpu2_read_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu2_write_reg0" value="config.bsp.fsp.mpu2_write_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu2_reg0_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_reg0_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_read_reg1" value="config.bsp.fsp.mpu2_read_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu2_write_reg1" value="config.bsp.fsp.mpu2_write_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu2_reg1_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_reg1_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_read_reg2" value="config.bsp.fsp.mpu2_read_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu2_write_reg2" value="config.bsp.fsp.mpu2_write_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu2_reg2_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_reg2_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_read_reg3" value="config.bsp.fsp.mpu2_read_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu2_write_reg3" value="config.bsp.fsp.mpu2_write_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu2_reg3_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_reg3_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_read_reg4" value="config.bsp.fsp.mpu2_read_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu2_write_reg4" value="config.bsp.fsp.mpu2_write_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu2_reg4_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_reg4_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_read_reg5" value="config.bsp.fsp.mpu2_read_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu2_write_reg5" value="config.bsp.fsp.mpu2_write_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu2_reg5_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_reg5_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_read_reg6" value="config.bsp.fsp.mpu2_read_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu2_write_reg6" value="config.bsp.fsp.mpu2_write_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu2_reg6_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_reg6_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_read_reg7" value="config.bsp.fsp.mpu2_read_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu2_write_reg7" value="config.bsp.fsp.mpu2_write_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu2_reg7_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu2_reg7_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_read_reg0" value="config.bsp.fsp.mpu3_read_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu3_write_reg0" value="config.bsp.fsp.mpu3_write_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu3_reg0_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_reg0_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_read_reg1" value="config.bsp.fsp.mpu3_read_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu3_write_reg1" value="config.bsp.fsp.mpu3_write_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu3_reg1_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_reg1_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_read_reg2" value="config.bsp.fsp.mpu3_read_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu3_write_reg2" value="config.bsp.fsp.mpu3_write_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu3_reg2_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_reg2_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_read_reg3" value="config.bsp.fsp.mpu3_read_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu3_write_reg3" value="config.bsp.fsp.mpu3_write_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu3_reg3_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_reg3_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_read_reg4" value="config.bsp.fsp.mpu3_read_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu3_write_reg4" value="config.bsp.fsp.mpu3_write_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu3_reg4_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_reg4_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_read_reg5" value="config.bsp.fsp.mpu3_read_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu3_write_reg5" value="config.bsp.fsp.mpu3_write_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu3_reg5_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_reg5_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_read_reg6" value="config.bsp.fsp.mpu3_read_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu3_write_reg6" value="config.bsp.fsp.mpu3_write_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu3_reg6_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_reg6_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_read_reg7" value="config.bsp.fsp.mpu3_read_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu3_write_reg7" value="config.bsp.fsp.mpu3_write_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu3_reg7_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu3_reg7_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_read_reg0" value="config.bsp.fsp.mpu4_read_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu4_write_reg0" value="config.bsp.fsp.mpu4_write_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu4_reg0_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_reg0_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_read_reg1" value="config.bsp.fsp.mpu4_read_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu4_write_reg1" value="config.bsp.fsp.mpu4_write_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu4_reg1_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_reg1_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_read_reg2" value="config.bsp.fsp.mpu4_read_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu4_write_reg2" value="config.bsp.fsp.mpu4_write_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu4_reg2_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_reg2_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_read_reg3" value="config.bsp.fsp.mpu4_read_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu4_write_reg3" value="config.bsp.fsp.mpu4_write_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu4_reg3_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_reg3_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_read_reg4" value="config.bsp.fsp.mpu4_read_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu4_write_reg4" value="config.bsp.fsp.mpu4_write_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu4_reg4_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_reg4_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_read_reg5" value="config.bsp.fsp.mpu4_read_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu4_write_reg5" value="config.bsp.fsp.mpu4_write_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu4_reg5_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_reg5_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_read_reg6" value="config.bsp.fsp.mpu4_read_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu4_write_reg6" value="config.bsp.fsp.mpu4_write_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu4_reg6_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_reg6_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_read_reg7" value="config.bsp.fsp.mpu4_read_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu4_write_reg7" value="config.bsp.fsp.mpu4_write_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu4_reg7_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu4_reg7_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_read_reg0" value="config.bsp.fsp.mpu6_read_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu6_write_reg0" value="config.bsp.fsp.mpu6_write_reg0.disabled"/>
+      <property id="config.bsp.fsp.mpu6_reg0_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_reg0_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_read_reg1" value="config.bsp.fsp.mpu6_read_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu6_write_reg1" value="config.bsp.fsp.mpu6_write_reg1.disabled"/>
+      <property id="config.bsp.fsp.mpu6_reg1_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_reg1_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_read_reg2" value="config.bsp.fsp.mpu6_read_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu6_write_reg2" value="config.bsp.fsp.mpu6_write_reg2.disabled"/>
+      <property id="config.bsp.fsp.mpu6_reg2_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_reg2_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_read_reg3" value="config.bsp.fsp.mpu6_read_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu6_write_reg3" value="config.bsp.fsp.mpu6_write_reg3.disabled"/>
+      <property id="config.bsp.fsp.mpu6_reg3_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_reg3_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_read_reg4" value="config.bsp.fsp.mpu6_read_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu6_write_reg4" value="config.bsp.fsp.mpu6_write_reg4.disabled"/>
+      <property id="config.bsp.fsp.mpu6_reg4_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_reg4_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_read_reg5" value="config.bsp.fsp.mpu6_read_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu6_write_reg5" value="config.bsp.fsp.mpu6_write_reg5.disabled"/>
+      <property id="config.bsp.fsp.mpu6_reg5_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_reg5_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_read_reg6" value="config.bsp.fsp.mpu6_read_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu6_write_reg6" value="config.bsp.fsp.mpu6_write_reg6.disabled"/>
+      <property id="config.bsp.fsp.mpu6_reg6_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_reg6_end" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_read_reg7" value="config.bsp.fsp.mpu6_read_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu6_write_reg7" value="config.bsp.fsp.mpu6_write_reg7.disabled"/>
+      <property id="config.bsp.fsp.mpu6_reg7_start" value="0x00000000"/>
+      <property id="config.bsp.fsp.mpu6_reg7_end" value="0x00000000"/>
+    </config>
+    <config id="config.bsp.rzt2m">
+      <property id="config.bsp.common.fiq" value="0x400"/>
+      <property id="config.bsp.common.irq" value="0x1000"/>
+      <property id="config.bsp.common.abt" value="0x400"/>
+      <property id="config.bsp.common.und" value="0x400"/>
+      <property id="config.bsp.common.sys" value="0x1000"/>
+      <property id="config.bsp.common.svc" value="0x400"/>
+      <property id="config.bsp.common.heap" value="0x2000"/>
+      <property id="config.bsp.common.c_runtime_init" value="config.bsp.common.c_runtime_init.enabled"/>
+      <property id="config.bsp.common.tfu_mathlib" value="config.bsp.common.tfu_mathlib.enabled"/>
+    </config>
+    <config id="config.bsp.rzt2m.fsp">
+      <property id="config.bsp.fsp.mcu.sci_uart.max_baud" value="16000000"/>
+      <property id="config.bsp.fsp.mcu.sci_spi.max_bitrate" value="37500000"/>
+      <property id="config.bsp.fsp.mcu.spi.max_bitrate" value="50000000"/>
+      <property id="config.bsp.fsp.mcu.adc.sample_and_hold" value="1"/>
+    </config>
+    <config id="config.bsp.rz">
+      <property id="config.bsp.common.vcc" value="3300"/>
+      <property id="config.bsp.common.checking" value="config.bsp.common.checking.disabled"/>
+      <property id="config.bsp.common.assert" value="config.bsp.common.assert.none"/>
+      <property id="config.bsp.common.error_log" value="config.bsp.common.error_log.none"/>
+      <property id="config.bsp.common.soft_reset" value="config.bsp.common.soft_reset.disabled"/>
+      <property id="config.bsp.common.port_protect" value="config.bsp.common.port_protect.enabled"/>
+      <property id="config.bsp.common.early_init" value="config.bsp.common.early_init.disabled"/>
+    </config>
+  </raBspConfiguration>
+  <raClockConfiguration>
+    <node id="board.clock.main.freq" option="board.clock.main.freq.25m"/>
+    <node id="board.clock.loco.enable" option="board.clock.loco.enable.enabled"/>
+    <node id="board.clock.pll0.display" option="board.clock.pll0.display.value"/>
+    <node id="board.clock.pll1" option="board.clock.pll1.initial"/>
+    <node id="board.clock.pll1.display" option="board.clock.pll1.display.value"/>
+    <node id="board.clock.ethernet.source" option="board.clock.ethernet.source.pll1"/>
+    <node id="board.clock.reference.display" option="board.clock.reference.display.value"/>
+    <node id="board.clock.loco.freq" option="board.clock.loco.freq.240k"/>
+    <node id="board.clock.clma0.enable" option="board.clock.clma0.enable.enabled"/>
+    <node id="board.clock.clma0.error" option="board.clock.clma0.error.not_mask"/>
+    <node id="board.clock.clma3.error" option="board.clock.clma3.error.not_mask"/>
+    <node id="board.clock.clma1.error" option="board.clock.clma1.error.mask"/>
+    <node id="board.clock.clma3.enable" option="board.clock.clma3.enable.enabled"/>
+    <node id="board.clock.clma1.enable" option="board.clock.clma1.enable.enabled"/>
+    <node id="board.clock.clma2.enable" option="board.clock.clma2.enable.enabled"/>
+    <node id="board.clock.clma0.cmpl" mul="1" option="_edit"/>
+    <node id="board.clock.clma1.cmpl" mul="1" option="_edit"/>
+    <node id="board.clock.clma2.cmpl" mul="1" option="_edit"/>
+    <node id="board.clock.clma3.cmpl" mul="1" option="_edit"/>
+    <node id="board.clock.alternative.source" option="board.clock.alternative.source.loco"/>
+    <node id="board.clock.clma0.cmph" mul="1023" option="_edit"/>
+    <node id="board.clock.clma1.cmph" mul="1023" option="_edit"/>
+    <node id="board.clock.clma2.cmph" mul="1023" option="_edit"/>
+    <node id="board.clock.clma3.cmph" mul="1023" option="_edit"/>
+    <node id="board.clock.iclk.freq" option="board.clock.iclk.freq.200m"/>
+    <node id="board.clock.sci0asyncclk.sel" option="board.clock.sci0asyncclk.sel.1"/>
+    <node id="board.clock.sci1asyncclk.sel" option="board.clock.sci1asyncclk.sel.1"/>
+    <node id="board.clock.sci2asyncclk.sel" option="board.clock.sci2asyncclk.sel.1"/>
+    <node id="board.clock.sci3asyncclk.sel" option="board.clock.sci3asyncclk.sel.1"/>
+    <node id="board.clock.sci4asyncclk.sel" option="board.clock.sci4asyncclk.sel.1"/>
+    <node id="board.clock.sci5asyncclk.sel" option="board.clock.sci5asyncclk.sel.1"/>
+    <node id="board.clock.spi0asyncclk.sel" option="board.clock.spi0asyncclk.sel.1"/>
+    <node id="board.clock.spi1asyncclk.sel" option="board.clock.spi1asyncclk.sel.1"/>
+    <node id="board.clock.spi2asyncclk.sel" option="board.clock.spi2asyncclk.sel.1"/>
+    <node id="board.clock.spi3asyncclk.sel" option="board.clock.spi3asyncclk.sel.1"/>
+    <node id="board.clock.pclkgptl.display" option="board.clock.pclkgptl.display.value"/>
+    <node id="board.clock.pclkh.display" option="board.clock.pclkh.display.value"/>
+    <node id="board.clock.pclkm.display" option="board.clock.pclkm.display.value"/>
+    <node id="board.clock.pclkl.display" option="board.clock.pclkl.display.value"/>
+    <node id="board.clock.pclkadc.display" option="board.clock.pclkadc.display.value"/>
+    <node id="board.clock.cpu0clk.mul" option="board.clock.cpu0clk.mul.4"/>
+    <node id="board.clock.cpu0clk.display" option="board.clock.cpu0clk.display.value"/>
+    <node id="board.clock.cpu1clk.mul" option="board.clock.cpu1clk.mul.4"/>
+    <node id="board.clock.cpu1clk.display" option="board.clock.cpu1clk.display.value"/>
+    <node id="board.clock.ckio.div" option="board.clock.ckio.div.2"/>
+    <node id="board.clock.ckio.display" option="board.clock.ckio.display.value"/>
+    <node id="board.clock.pclkcan.freq" option="board.clock.pclkcan.freq.40m"/>
+    <node id="board.clock.xspi.clk0.freq" option="board.clock.xspi.clk0.freq.12m"/>
+    <node id="board.clock.xspi.clk1.freq" option="board.clock.xspi.clk1.freq.12m"/>
+    <node id="board.clock.tclk.freq" option="board.clock.tclk.freq.100m"/>
+  </raClockConfiguration>
+  <raComponentSelection>
+    <component apiversion="" class="Common" condition="" group="all" subgroup="fsp_common" variant="" vendor="Renesas" version="1.3.0">
+      <description>Board Support Package Common Files</description>
+      <originalPack>Renesas.RZT.1.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="HAL Drivers" condition="" group="all" subgroup="r_ioport" variant="" vendor="Renesas" version="1.3.0">
+      <description>I/O Port</description>
+      <originalPack>Renesas.RZT.1.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="CMSIS" condition="" group="CMSIS5" subgroup="CoreR" variant="" vendor="Arm" version="5.7.0+renesas.1">
+      <description>Arm CMSIS Version 5 - Core (R)</description>
+      <originalPack>Arm.CMSIS5.5.7.0+renesas.1.pack</originalPack>
+    </component>
+    <component apiversion="" class="BSP" condition="" group="rzt2m" subgroup="device" variant="R9A07G075M22GBA" vendor="Renesas" version="1.3.0">
+      <description>Board support package for R9A07G075M22GBA</description>
+      <originalPack>Renesas.RZT_mcu_rzt2m.1.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="BSP" condition="" group="rzt2m" subgroup="device" variant="" vendor="Renesas" version="1.3.0">
+      <description>Board support package for RZT2M</description>
+      <originalPack>Renesas.RZT_mcu_rzt2m.1.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="BSP" condition="" group="rzt2m" subgroup="fsp" variant="" vendor="Renesas" version="1.3.0">
+      <description>Board support package for RZT2M - FSP Data</description>
+      <originalPack>Renesas.RZT_mcu_rzt2m.1.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="BSP" condition="" group="Board" subgroup="rzt2m_custom" variant="ram_execution" vendor="Renesas" version="1.3.0">
+      <description>RZT Custom Board Support Files (RAM execution without flash memory)</description>
+      <originalPack>Renesas.RZT_board_custom.1.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="HAL Drivers" condition="" group="all" subgroup="r_bsc" variant="" vendor="Renesas" version="1.3.0">
+      <description>Bus State Controller</description>
+      <originalPack>Renesas.RZT.1.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="HAL Drivers" condition="" group="all" subgroup="r_spi" variant="" vendor="Renesas" version="1.3.0">
+      <description>Serial Peripheral Interface</description>
+      <originalPack>Renesas.RZT.1.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="HAL Drivers" condition="" group="all" subgroup="r_cmt" variant="" vendor="Renesas" version="1.3.0">
+      <description>Compare Match Timer</description>
+      <originalPack>Renesas.RZT.1.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="HAL Drivers" condition="" group="all" subgroup="r_icu" variant="" vendor="Renesas" version="1.3.0">
+      <description>External Interrupt</description>
+      <originalPack>Renesas.RZT.1.3.0.pack</originalPack>
+    </component>
+    <component apiversion="" class="HAL Drivers" condition="" group="all" subgroup="r_xspi_qspi" variant="" vendor="Renesas" version="1.3.0">
+      <description>Quad Serial Peripheral Interface Flash on Expanded Serial Peripheral Interface</description>
+      <originalPack>Renesas.RZT.1.3.0.pack</originalPack>
+    </component>
+  </raComponentSelection>
+  <raElcConfiguration/>
+  <raIcuConfiguration/>
+  <raModuleConfiguration>
+    <module id="module.driver.ioport_on_ioport.0">
+      <property id="module.driver.ioport.name" value="g_ioport"/>
+      <property id="module.driver.ioport.elc_trigger_output_group1" value="_disabled"/>
+      <property id="module.driver.ioport.port_select_output_group1" value=""/>
+      <property id="module.driver.ioport.operation_output_group1" value="Low output"/>
+      <property id="module.driver.ioport.elc_trigger_output_group2" value="_disabled"/>
+      <property id="module.driver.ioport.port_select_output_group2" value=""/>
+      <property id="module.driver.ioport.operation_output_group2" value="Low output"/>
+      <property id="module.driver.ioport.elc_trigger_input_group1" value="_disabled"/>
+      <property id="module.driver.ioport.event_control_input_group1" value="Disabled"/>
+      <property id="module.driver.ioport.port_select_input_group1" value=""/>
+      <property id="module.driver.ioport.edge_detect_input_group1" value="Rising edge"/>
+      <property id="module.driver.ioport.buffer_overwrite_input_group1" value="Disabled"/>
+      <property id="module.driver.ioport.p16_0_initial_value_input_group1" value="Low input"/>
+      <property id="module.driver.ioport.p16_1_initial_value_input_group1" value="Low input"/>
+      <property id="module.driver.ioport.p16_2_initial_value_input_group1" value="Low input"/>
+      <property id="module.driver.ioport.p16_3_initial_value_input_group1" value="Low input"/>
+      <property id="module.driver.ioport.p16_4_initial_value_input_group1" value="Low input"/>
+      <property id="module.driver.ioport.p16_5_initial_value_input_group1" value="Low input"/>
+      <property id="module.driver.ioport.p16_6_initial_value_input_group1" value="Low input"/>
+      <property id="module.driver.ioport.p16_7_initial_value_input_group1" value="Low input"/>
+      <property id="module.driver.ioport.elc_trigger_input_group2" value="_disabled"/>
+      <property id="module.driver.ioport.event_control_input_group2" value="Disabled"/>
+      <property id="module.driver.ioport.port_select_input_group2" value=""/>
+      <property id="module.driver.ioport.edge_detect_input_group2" value="Rising edge"/>
+      <property id="module.driver.ioport.buffer_overwrite_input_group2" value="Disabled"/>
+      <property id="module.driver.ioport.p18_0_initial_value_input_group2" value="Low input"/>
+      <property id="module.driver.ioport.p18_1_initial_value_input_group2" value="Low input"/>
+      <property id="module.driver.ioport.p18_2_initial_value_input_group2" value="Low input"/>
+      <property id="module.driver.ioport.p18_3_initial_value_input_group2" value="Low input"/>
+      <property id="module.driver.ioport.p18_4_initial_value_input_group2" value="Low input"/>
+      <property id="module.driver.ioport.p18_5_initial_value_input_group2" value="Low input"/>
+      <property id="module.driver.ioport.p18_6_initial_value_input_group2" value="Low input"/>
+      <property id="module.driver.ioport.p18_7_initial_value_input_group2" value="Low input"/>
+      <property id="module.driver.ioport.event_control_single_port0" value="Disabled"/>
+      <property id="module.driver.ioport.event_direction_single_port0" value="Output direction"/>
+      <property id="module.driver.ioport.port_number_single_port0" value="P16_0"/>
+      <property id="module.driver.ioport.elc_trigger_single_output_port0" value="_disabled"/>
+      <property id="module.driver.ioport.operation_single_output_port0" value="Low output"/>
+      <property id="module.driver.ioport.edge_detect_single_output_port0" value="Rising edge"/>
+      <property id="module.driver.ioport.event_control_single_port1" value="Disabled"/>
+      <property id="module.driver.ioport.event_direction_single_port1" value="Output direction"/>
+      <property id="module.driver.ioport.port_number_single_port1" value="P16_0"/>
+      <property id="module.driver.ioport.elc_trigger_single_output_port1" value="_disabled"/>
+      <property id="module.driver.ioport.operation_single_output_port1" value="Low output"/>
+      <property id="module.driver.ioport.edge_detect_single_output_port1" value="Rising edge"/>
+      <property id="module.driver.ioport.event_control_single_port2" value="Disabled"/>
+      <property id="module.driver.ioport.event_direction_single_port2" value="Output direction"/>
+      <property id="module.driver.ioport.port_number_single_port2" value="P16_0"/>
+      <property id="module.driver.ioport.elc_trigger_single_output_port2" value="_disabled"/>
+      <property id="module.driver.ioport.operation_single_output_port2" value="Low output"/>
+      <property id="module.driver.ioport.edge_detect_single_output_port2" value="Rising edge"/>
+      <property id="module.driver.ioport.event_control_single_port3" value="Disabled"/>
+      <property id="module.driver.ioport.event_direction_single_port3" value="Output direction"/>
+      <property id="module.driver.ioport.port_number_single_port3" value="P16_0"/>
+      <property id="module.driver.ioport.elc_trigger_single_output_port3" value="_disabled"/>
+      <property id="module.driver.ioport.operation_single_output_port3" value="Low output"/>
+      <property id="module.driver.ioport.edge_detect_single_output_port3" value="Rising edge"/>
+    </module>
+    <module id="module.driver.external_bus_on_bsc.1063349655">
+      <property id="module.driver.bsc.name" value="fpga_sram"/>
+      <property id="module.driver.bsc.chip_select" value="module.driver.bsc.chip_select.chip_select_cs0"/>
+      <property id="module.driver.bsc.memory_type" value="module.driver.bsc.memory_type.memory_type_sram"/>
+      <property id="module.driver.bsc.databus" value="module.driver.bsc.databus.databus_16bit"/>
+      <property id="module.driver.bsc.r_r_idle_cycle_same_cs" value="module.driver.bsc.r_r_idle_cycle_same_cs.cycle_4"/>
+      <property id="module.driver.bsc.r_r_idle_cycle_different_cs" value="module.driver.bsc.r_r_idle_cycle_different_cs.cycle_4"/>
+      <property id="module.driver.bsc.r_w_idle_cycle_same_cs" value="module.driver.bsc.r_w_idle_cycle_same_cs.cycle_4"/>
+      <property id="module.driver.bsc.r_w_idle_cycle_different_cs" value="module.driver.bsc.r_w_idle_cycle_different_cs.cycle_4"/>
+      <property id="module.driver.bsc.w_r_w_w_idle_cycle" value="module.driver.bsc.w_r_w_w_idle_cycle.cycle_4"/>
+      <property id="module.driver.bsc.cs_pullup_timing" value="module.driver.bsc.cs_pullup_timing.cycle_0_5"/>
+      <property id="module.driver.bsc.cs_pulldown_timing" value="module.driver.bsc.cs_pulldown_timing.cycle_0_5"/>
+      <property id="module.driver.bsc.r_access_wait" value="module.driver.bsc.r_access_wait.cycle_14"/>
+      <property id="module.driver.bsc.w_access_wait" value="module.driver.bsc.w_access_wait.cycle_same_as_r"/>
+      <property id="module.driver.bsc.external_wait_input_enable" value="module.driver.bsc.external_wait_input_enable.false"/>
+      <property id="module.driver.bsc.external_wait_timeout_detection_enable" value="module.driver.bsc.external_wait_timeout_detection_enable.false"/>
+      <property id="module.driver.bsc.external_wait_timeout_cycle" value="65536"/>
+      <property id="module.driver.bsc.p_callback" value="NULL"/>
+    </module>
+    <module id="module.driver.spi_on_spi.1340660291">
+      <property id="module.driver.spi.name" value="g_spi3"/>
+      <property id="module.driver.spi.channel" value="3"/>
+      <property id="module.driver.spi.rxi_ipl" value="board.icu.common.irq.priority30"/>
+      <property id="module.driver.spi.txi_ipl" value="board.icu.common.irq.priority30"/>
+      <property id="module.driver.spi.tei_ipl" value="board.icu.common.irq.priority30"/>
+      <property id="module.driver.spi.eri_ipl" value="board.icu.common.irq.priority30"/>
+      <property id="module.driver.spi.operating_mode" value="module.driver.spi.operating_mode.mode_master"/>
+      <property id="module.driver.spi.clk_phase" value="module.driver.spi.clk_phase.clk_phase_edge_odd"/>
+      <property id="module.driver.spi.clk_polarity" value="module.driver.spi.clk_polarity.clk_polarity_low"/>
+      <property id="module.driver.spi.mode_fault" value="module.driver.spi.mode_fault.mode_fault_error_disable"/>
+      <property id="module.driver.spi.bit_order" value="module.driver.spi.bit_order.bit_order_msb_first"/>
+      <property id="module.driver.spi.p_callback" value="NULL"/>
+      <property id="module.driver.spi.spi_clksyn" value="module.driver.spi.spi_clksyn.spi_operation"/>
+      <property id="module.driver.spi.spi_comm" value="module.driver.spi.spi_comm.full_duplex"/>
+      <property id="module.driver.spi.ssl_polarity" value="module.driver.spi.ssl_polarity.low"/>
+      <property id="module.driver.spi.ssl_select" value="module.driver.spi.ssl_select.zero"/>
+      <property id="module.driver.spi.mosi_idle_value_fixing" value="module.driver.spi.mosi_idle_value_fixing.disable"/>
+      <property id="module.driver.spi.parity" value="module.driver.spi.parity_mode.disable"/>
+      <property id="module.driver.spi.byte_swap" value="module.driver.spi.byte_swap.disable"/>
+      <property id="module.driver.spi.bitrate" value="30000000"/>
+      <property id="module.driver.spi.synchronizer" value="module.driver.spi.synchronizer.not_bypassed"/>
+      <property id="module.driver.spi.spck_delay" value="module.driver.spi.spck_delay.one"/>
+      <property id="module.driver.spi.ssl_negation_delay" value="module.driver.spi.ssl_negation_delay.one"/>
+      <property id="module.driver.spi.next_access_delay" value="module.driver.spi.next_access_delay.one"/>
+      <property id="module.driver.spi.transmit_fifo_threshold" value="0"/>
+      <property id="module.driver.spi.receive_fifo_threshold" value="0"/>
+      <property id="module.driver.spi.receive_data_ready_detect_adjustment" value="0"/>
+    </module>
+    <module id="module.driver.external_irq_on_icu.1535322376">
+      <property id="module.driver.external_irq.name" value="g_external_irq8"/>
+      <property id="module.driver.external_irq.channel" value="8"/>
+      <property id="module.driver.external_irq.trigger" value="module.driver.external_irq.trigger.trig_rising"/>
+      <property id="module.driver.external_irq.filter_enable" value="module.driver.external_irq.filter_enable.true"/>
+      <property id="module.driver.external_irq.pclk_div" value="module.driver.external_irq.pclk_div.pclk_div_by_1"/>
+      <property id="module.driver.external_irq.p_callback" value="task0_callback"/>
+      <property id="module.driver.external_irq.ipl" value="board.icu.common.irq.priority0"/>
+    </module>
+    <module id="module.driver.external_irq_on_icu.1799218706">
+      <property id="module.driver.external_irq.name" value="g_external_irq1"/>
+      <property id="module.driver.external_irq.channel" value="1"/>
+      <property id="module.driver.external_irq.trigger" value="module.driver.external_irq.trigger.trig_rising"/>
+      <property id="module.driver.external_irq.filter_enable" value="module.driver.external_irq.filter_enable.true"/>
+      <property id="module.driver.external_irq.pclk_div" value="module.driver.external_irq.pclk_div.pclk_div_by_1"/>
+      <property id="module.driver.external_irq.p_callback" value="task1_callback"/>
+      <property id="module.driver.external_irq.ipl" value="board.icu.common.irq.priority1"/>
+    </module>
+    <module id="module.driver.timer_on_cmt.1059142387">
+      <property id="module.driver.timer.name" value="g_timer0"/>
+      <property id="module.driver.timer.channel" value="0"/>
+      <property id="module.driver.timer.mode" value="module.driver.timer.mode.mode_periodic"/>
+      <property id="module.driver.timer.period" value="1"/>
+      <property id="module.driver.timer.unit" value="module.driver.timer.unit.unit_period_msec"/>
+      <property id="module.driver.timer.p_callback" value="task2_callback"/>
+      <property id="module.driver.timer.ipl" value="board.icu.common.irq.priority2"/>
+    </module>
+    <module id="module.driver.qspi_on_xspi_qspi.1732571045">
+      <property id="module.driver.xspi_qspi.name" value="spi_flash"/>
+      <property id="module.driver.xspi_qspi.unit" value="0"/>
+      <property id="module.driver.xspi_qspi.chip_select" value="module.driver.xspi_qspi.chip_select.cs0"/>
+      <property id="module.driver.xspi_qspi.flash_size" value="module.driver.xspi_qspi.flash_size.flash_size_4mb"/>
+      <property id="module.driver.xspi_qspi.spi_protocol" value="module.driver.xspi_qspi.spi_protocol.protocol_1s_1s_1s"/>
+      <property id="module.driver.xspi_qspi.address_bytes" value="module.driver.xspi_qspi.address_bytes.address_bytes_3"/>
+      <property id="module.driver.xspi_qspi.dummy_clocks" value="module.driver.xspi_qspi.dummy_clocks.dummy_clocks_6"/>
+      <property id="module.driver.xspi_qspi.prefetch_function" value="module.driver.xspi_qspi.prefetch_function.prefetch_function_disable"/>
+      <property id="module.driver.xspi_qspi.page_program_command" value="0x02"/>
+      <property id="module.driver.xspi_qspi.read_command" value="0xEB"/>
+      <property id="module.driver.xspi_qspi.write_enable_command" value="0x06"/>
+      <property id="module.driver.xspi_qspi.status_command" value="0x05"/>
+      <property id="module.driver.xspi_qspi.write_status_bit" value="0"/>
+      <property id="module.driver.xspi_qspi.sector_erase_command" value="0x20"/>
+      <property id="module.driver.xspi_qspi.sector_erase_size" value="4096"/>
+      <property id="module.driver.xspi_qspi.block_erase_command" value="0xD8"/>
+      <property id="module.driver.xspi_qspi.block_erase_size" value="65536"/>
+      <property id="module.driver.xspi_qspi.block_erase_32kb_command" value="0x52"/>
+      <property id="module.driver.xspi_qspi.block_erase_32kb_size" value="32768"/>
+      <property id="module.driver.xspi_qspi.chip_erase_command" value="0xC7"/>
+      <property id="module.driver.xspi_qspi.xip_enter_command" value="0x20"/>
+      <property id="module.driver.xspi_qspi.xip_exit_command" value="0xFF"/>
+      <property id="module.driver.xspi_qspi.command_to_command_interval_clocks" value="module.driver.xspi_qspi.command_to_command_interval_clocks.7_cycles"/>
+      <property id="module.driver.xspi_qspi.cs_pulldown_lead" value="module.driver.xspi_qspi.cs_pulldown_lead.no_extension"/>
+      <property id="module.driver.xspi_qspi.cs_pullup_lag" value="module.driver.xspi_qspi.cs_pullup_lag.no_extension"/>
+    </module>
+    <context id="_hal.0">
+      <stack module="module.driver.ioport_on_ioport.0"/>
+      <stack module="module.driver.external_bus_on_bsc.1063349655"/>
+      <stack module="module.driver.spi_on_spi.1340660291"/>
+      <stack module="module.driver.external_irq_on_icu.1535322376"/>
+      <stack module="module.driver.external_irq_on_icu.1799218706"/>
+      <stack module="module.driver.timer_on_cmt.1059142387"/>
+      <stack module="module.driver.qspi_on_xspi_qspi.1732571045"/>
+    </context>
+    <config id="config.driver.spi">
+      <property id="config.driver.spi.param_checking_enable" value="config.driver.spi.param_checking_enable.bsp"/>
+      <property id="config.driver.spi.dmac_enable" value="config.driver.spi.dmac_enable.disabled"/>
+      <property id="config.driver.spi.rxi_transmit" value="config.driver.spi.rxi_transmit.disabled"/>
+    </config>
+    <config id="config.driver.cmt">
+      <property id="config.driver.cmt.param_checking_enable" value="config.driver.cmt.param_checking_enable.bsp"/>
+    </config>
+    <config id="config.driver.ioport">
+      <property id="config.driver.ioport.checking" value="config.driver.ioport.checking.system"/>
+    </config>
+    <config id="config.driver.bsc">
+      <property id="config.driver.bsc.param_checking_enable" value="config.driver.bsc.param_checking_enable.bsp"/>
+    </config>
+    <config id="config.driver.xspi_qspi">
+      <property id="config.driver.xspi_qspi.param_checking_enable" value="config.driver.xspi_qspi.param_checking_enable.bsp"/>
+    </config>
+    <config id="config.driver.icu">
+      <property id="config.driver.icu.param_checking_enable" value="config.driver.icu.param_checking_enable.bsp"/>
+    </config>
+  </raModuleConfiguration>
+  <raPinConfiguration>
+    <pincfg active="true" name="R9A07G075M22GBA.pincfg" selected="true" symbol="g_bsp_pin_cfg">
+      <configSetting altId="bsc.a0.p05_4" configurationId="bsc.a0"/>
+      <configSetting altId="bsc.a1.p05_3" configurationId="bsc.a1"/>
+      <configSetting altId="bsc.a10.p03_7" configurationId="bsc.a10"/>
+      <configSetting altId="bsc.a11.p03_6" configurationId="bsc.a11"/>
+      <configSetting altId="bsc.a12.p03_5" configurationId="bsc.a12"/>
+      <configSetting altId="bsc.a13.p00_1" configurationId="bsc.a13"/>
+      <configSetting altId="bsc.a14.p03_0" configurationId="bsc.a14"/>
+      <configSetting altId="bsc.a15.p02_3" configurationId="bsc.a15"/>
+      <configSetting altId="bsc.a2.p05_2" configurationId="bsc.a2"/>
+      <configSetting altId="bsc.a3.p05_1" configurationId="bsc.a3"/>
+      <configSetting altId="bsc.a4.p05_0" configurationId="bsc.a4"/>
+      <configSetting altId="bsc.a5.p04_7" configurationId="bsc.a5"/>
+      <configSetting altId="bsc.a6.p04_6" configurationId="bsc.a6"/>
+      <configSetting altId="bsc.a7.p04_5" configurationId="bsc.a7"/>
+      <configSetting altId="bsc.a8.p04_4" configurationId="bsc.a8"/>
+      <configSetting altId="bsc.a9.p04_0" configurationId="bsc.a9"/>
+      <configSetting altId="bsc.bs_hash.p14_4" configurationId="bsc.bs_hash"/>
+      <configSetting altId="bsc.ckio.p04_1" configurationId="bsc.ckio"/>
+      <configSetting altId="bsc.cs0_hash.p00_5" configurationId="bsc.cs0_hash"/>
+      <configSetting altId="bsc.d0.p21_1" configurationId="bsc.d0"/>
+      <configSetting altId="bsc.d1.p21_2" configurationId="bsc.d1"/>
+      <configSetting altId="bsc.d10.p22_3" configurationId="bsc.d10"/>
+      <configSetting altId="bsc.d11.p23_7" configurationId="bsc.d11"/>
+      <configSetting altId="bsc.d12.p24_0" configurationId="bsc.d12"/>
+      <configSetting altId="bsc.d13.p24_1" configurationId="bsc.d13"/>
+      <configSetting altId="bsc.d14.p24_2" configurationId="bsc.d14"/>
+      <configSetting altId="bsc.d15.p00_0" configurationId="bsc.d15"/>
+      <configSetting altId="bsc.d2.p21_3" configurationId="bsc.d2"/>
+      <configSetting altId="bsc.d3.p21_4" configurationId="bsc.d3"/>
+      <configSetting altId="bsc.d4.p21_5" configurationId="bsc.d4"/>
+      <configSetting altId="bsc.d5.p21_6" configurationId="bsc.d5"/>
+      <configSetting altId="bsc.d6.p21_7" configurationId="bsc.d6"/>
+      <configSetting altId="bsc.d7.p22_0" configurationId="bsc.d7"/>
+      <configSetting altId="bsc.d8.p22_1" configurationId="bsc.d8"/>
+      <configSetting altId="bsc.d9.p22_2" configurationId="bsc.d9"/>
+      <configSetting altId="bsc.mode.custom.free" configurationId="bsc.mode"/>
+      <configSetting altId="bsc.rd_hash.p00_2" configurationId="bsc.rd_hash"/>
+      <configSetting altId="bsc.rd_wr_hash.p00_3" configurationId="bsc.rd_wr_hash"/>
+      <configSetting altId="bsc.we0_hash_dqmll.p01_5" configurationId="bsc.we0_hash_dqmll"/>
+      <configSetting altId="bsc.we1_hash_dqmlu.p01_4" configurationId="bsc.we1_hash_dqmlu"/>
+      <configSetting altId="irq.irq1.p18_4" configurationId="irq.irq1"/>
+      <configSetting altId="irq.irq8.p16_6" configurationId="irq.irq8"/>
+      <configSetting altId="irq.mode.custom.free" configurationId="irq.mode"/>
+      <configSetting altId="jtag_fslash_swd.mode.jtag.free" configurationId="jtag_fslash_swd.mode"/>
+      <configSetting altId="jtag_fslash_swd.tck_swclk.p02_7" configurationId="jtag_fslash_swd.tck_swclk"/>
+      <configSetting altId="jtag_fslash_swd.tdi.p02_5" configurationId="jtag_fslash_swd.tdi"/>
+      <configSetting altId="jtag_fslash_swd.tdo.p02_4" configurationId="jtag_fslash_swd.tdo"/>
+      <configSetting altId="jtag_fslash_swd.tms_swdio.p02_6" configurationId="jtag_fslash_swd.tms_swdio"/>
+      <configSetting altId="p00_0.bsc.d15" configurationId="p00_0"/>
+      <configSetting altId="p00_0.gpio_mode.gpio_mode_peripheral" configurationId="p00_0.gpio_mode"/>
+      <configSetting altId="p00_1.bsc.a13" configurationId="p00_1"/>
+      <configSetting altId="p00_1.gpio_mode.gpio_mode_peripheral" configurationId="p00_1.gpio_mode"/>
+      <configSetting altId="p00_2.bsc.rd_hash" configurationId="p00_2"/>
+      <configSetting altId="p00_2.gpio_mode.gpio_mode_peripheral" configurationId="p00_2.gpio_mode"/>
+      <configSetting altId="p00_3.bsc.rd_wr_hash" configurationId="p00_3"/>
+      <configSetting altId="p00_3.gpio_speed.gpio_speed_middle" configurationId="p00_3.gpio_drivecapacity"/>
+      <configSetting altId="p00_3.gpio_mode.gpio_mode_peripheral" configurationId="p00_3.gpio_mode"/>
+      <configSetting altId="p00_5.bsc.cs0_hash" configurationId="p00_5"/>
+      <configSetting altId="p00_5.gpio_speed.gpio_speed_middle" configurationId="p00_5.gpio_drivecapacity"/>
+      <configSetting altId="p00_5.gpio_mode.gpio_mode_peripheral" configurationId="p00_5.gpio_mode"/>
+      <configSetting altId="p01_3.output.toinput.high" configurationId="p01_3"/>
+      <configSetting altId="p01_3.gpio_speed.gpio_speed_high" configurationId="p01_3.gpio_drivecapacity"/>
+      <configSetting altId="p01_3.gpio_mode.gpio_mode_out.toinput.high" configurationId="p01_3.gpio_mode"/>
+      <configSetting altId="p01_3.sr.sr.fast" configurationId="p01_3.sr"/>
+      <configSetting altId="p01_4.bsc.we1_hash_dqmlu" configurationId="p01_4"/>
+      <configSetting altId="p01_4.gpio_mode.gpio_mode_peripheral" configurationId="p01_4.gpio_mode"/>
+      <configSetting altId="p01_5.bsc.we0_hash_dqmll" configurationId="p01_5"/>
+      <configSetting altId="p01_5.gpio_mode.gpio_mode_peripheral" configurationId="p01_5.gpio_mode"/>
+      <configSetting altId="p01_7.spi3.spi_rspck3" configurationId="p01_7"/>
+      <configSetting altId="p01_7.gpio_speed.gpio_speed_high" configurationId="p01_7.gpio_drivecapacity"/>
+      <configSetting altId="p01_7.gpio_mode.gpio_mode_peripheral" configurationId="p01_7.gpio_mode"/>
+      <configSetting altId="p01_7.sr.sr.fast" configurationId="p01_7.sr"/>
+      <configSetting altId="p02_0.spi3.spi_miso3" configurationId="p02_0"/>
+      <configSetting altId="p02_0.gpio_speed.gpio_speed_high" configurationId="p02_0.gpio_drivecapacity"/>
+      <configSetting altId="p02_0.gpio_mode.gpio_mode_peripheral" configurationId="p02_0.gpio_mode"/>
+      <configSetting altId="p02_0.sr.sr.fast" configurationId="p02_0.sr"/>
+      <configSetting altId="p02_2.spi3.spi_mosi3" configurationId="p02_2"/>
+      <configSetting altId="p02_2.gpio_speed.gpio_speed_high" configurationId="p02_2.gpio_drivecapacity"/>
+      <configSetting altId="p02_2.gpio_mode.gpio_mode_peripheral" configurationId="p02_2.gpio_mode"/>
+      <configSetting altId="p02_2.sr.sr.fast" configurationId="p02_2.sr"/>
+      <configSetting altId="p02_3.bsc.a15" configurationId="p02_3"/>
+      <configSetting altId="p02_3.gpio_speed.gpio_speed_middle" configurationId="p02_3.gpio_drivecapacity"/>
+      <configSetting altId="p02_3.gpio_mode.gpio_mode_peripheral" configurationId="p02_3.gpio_mode"/>
+      <configSetting altId="p02_4.jtag_fslash_swd.tdo" configurationId="p02_4"/>
+      <configSetting altId="p02_4.gpio_speed.gpio_speed_high" configurationId="p02_4.gpio_drivecapacity"/>
+      <configSetting altId="p02_4.gpio_mode.gpio_mode_peripheral" configurationId="p02_4.gpio_mode"/>
+      <configSetting altId="p02_4.sr.sr.fast" configurationId="p02_4.sr"/>
+      <configSetting altId="p02_5.jtag_fslash_swd.tdi" configurationId="p02_5"/>
+      <configSetting altId="p02_5.gpio_mode.gpio_mode_peripheral" configurationId="p02_5.gpio_mode"/>
+      <configSetting altId="p02_6.jtag_fslash_swd.tms_swdio" configurationId="p02_6"/>
+      <configSetting altId="p02_6.gpio_speed.gpio_speed_high" configurationId="p02_6.gpio_drivecapacity"/>
+      <configSetting altId="p02_6.gpio_mode.gpio_mode_peripheral" configurationId="p02_6.gpio_mode"/>
+      <configSetting altId="p02_6.sr.sr.fast" configurationId="p02_6.sr"/>
+      <configSetting altId="p02_7.jtag_fslash_swd.tck_swclk" configurationId="p02_7"/>
+      <configSetting altId="p02_7.gpio_mode.gpio_mode_peripheral" configurationId="p02_7.gpio_mode"/>
+      <configSetting altId="p03_0.bsc.a14" configurationId="p03_0"/>
+      <configSetting altId="p03_0.gpio_speed.gpio_speed_middle" configurationId="p03_0.gpio_drivecapacity"/>
+      <configSetting altId="p03_0.gpio_mode.gpio_mode_peripheral" configurationId="p03_0.gpio_mode"/>
+      <configSetting altId="p03_5.bsc.a12" configurationId="p03_5"/>
+      <configSetting altId="p03_5.gpio_speed.gpio_speed_middle" configurationId="p03_5.gpio_drivecapacity"/>
+      <configSetting altId="p03_5.gpio_mode.gpio_mode_peripheral" configurationId="p03_5.gpio_mode"/>
+      <configSetting altId="p03_6.bsc.a11" configurationId="p03_6"/>
+      <configSetting altId="p03_6.gpio_speed.gpio_speed_middle" configurationId="p03_6.gpio_drivecapacity"/>
+      <configSetting altId="p03_6.gpio_mode.gpio_mode_peripheral" configurationId="p03_6.gpio_mode"/>
+      <configSetting altId="p03_7.bsc.a10" configurationId="p03_7"/>
+      <configSetting altId="p03_7.gpio_speed.gpio_speed_middle" configurationId="p03_7.gpio_drivecapacity"/>
+      <configSetting altId="p03_7.gpio_mode.gpio_mode_peripheral" configurationId="p03_7.gpio_mode"/>
+      <configSetting altId="p04_0.bsc.a9" configurationId="p04_0"/>
+      <configSetting altId="p04_0.gpio_speed.gpio_speed_middle" configurationId="p04_0.gpio_drivecapacity"/>
+      <configSetting altId="p04_0.gpio_mode.gpio_mode_peripheral" configurationId="p04_0.gpio_mode"/>
+      <configSetting altId="p04_1.bsc.ckio" configurationId="p04_1"/>
+      <configSetting altId="p04_1.gpio_speed.gpio_speed_middle" configurationId="p04_1.gpio_drivecapacity"/>
+      <configSetting altId="p04_1.gpio_mode.gpio_mode_peripheral" configurationId="p04_1.gpio_mode"/>
+      <configSetting altId="p04_1.sr.sr.fast" configurationId="p04_1.sr"/>
+      <configSetting altId="p04_4.bsc.a8" configurationId="p04_4"/>
+      <configSetting altId="p04_4.gpio_speed.gpio_speed_middle" configurationId="p04_4.gpio_drivecapacity"/>
+      <configSetting altId="p04_4.gpio_mode.gpio_mode_peripheral" configurationId="p04_4.gpio_mode"/>
+      <configSetting altId="p04_5.bsc.a7" configurationId="p04_5"/>
+      <configSetting altId="p04_5.gpio_speed.gpio_speed_middle" configurationId="p04_5.gpio_drivecapacity"/>
+      <configSetting altId="p04_5.gpio_mode.gpio_mode_peripheral" configurationId="p04_5.gpio_mode"/>
+      <configSetting altId="p04_5.gpio_pupd.gpio_pupd_ip_down" configurationId="p04_5.gpio_pupd"/>
+      <configSetting altId="p04_6.bsc.a6" configurationId="p04_6"/>
+      <configSetting altId="p04_6.gpio_speed.gpio_speed_middle" configurationId="p04_6.gpio_drivecapacity"/>
+      <configSetting altId="p04_6.gpio_mode.gpio_mode_peripheral" configurationId="p04_6.gpio_mode"/>
+      <configSetting altId="p04_6.gpio_pupd.gpio_pupd_ip_down" configurationId="p04_6.gpio_pupd"/>
+      <configSetting altId="p04_7.bsc.a5" configurationId="p04_7"/>
+      <configSetting altId="p04_7.gpio_speed.gpio_speed_middle" configurationId="p04_7.gpio_drivecapacity"/>
+      <configSetting altId="p04_7.gpio_mode.gpio_mode_peripheral" configurationId="p04_7.gpio_mode"/>
+      <configSetting altId="p05_0.bsc.a4" configurationId="p05_0"/>
+      <configSetting altId="p05_0.gpio_speed.gpio_speed_middle" configurationId="p05_0.gpio_drivecapacity"/>
+      <configSetting altId="p05_0.gpio_mode.gpio_mode_peripheral" configurationId="p05_0.gpio_mode"/>
+      <configSetting altId="p05_1.bsc.a3" configurationId="p05_1"/>
+      <configSetting altId="p05_1.gpio_speed.gpio_speed_middle" configurationId="p05_1.gpio_drivecapacity"/>
+      <configSetting altId="p05_1.gpio_mode.gpio_mode_peripheral" configurationId="p05_1.gpio_mode"/>
+      <configSetting altId="p05_2.bsc.a2" configurationId="p05_2"/>
+      <configSetting altId="p05_2.gpio_speed.gpio_speed_middle" configurationId="p05_2.gpio_drivecapacity"/>
+      <configSetting altId="p05_2.gpio_mode.gpio_mode_peripheral" configurationId="p05_2.gpio_mode"/>
+      <configSetting altId="p05_3.bsc.a1" configurationId="p05_3"/>
+      <configSetting altId="p05_3.gpio_speed.gpio_speed_middle" configurationId="p05_3.gpio_drivecapacity"/>
+      <configSetting altId="p05_3.gpio_mode.gpio_mode_peripheral" configurationId="p05_3.gpio_mode"/>
+      <configSetting altId="p05_4.bsc.a0" configurationId="p05_4"/>
+      <configSetting altId="p05_4.gpio_speed.gpio_speed_middle" configurationId="p05_4.gpio_drivecapacity"/>
+      <configSetting altId="p05_4.gpio_mode.gpio_mode_peripheral" configurationId="p05_4.gpio_mode"/>
+      <configSetting altId="p14_4.bsc.bs_hash" configurationId="p14_4"/>
+      <configSetting altId="p14_4.gpio_mode.gpio_mode_peripheral" configurationId="p14_4.gpio_mode"/>
+      <configSetting altId="p14_6.xspi0.xspi0_ckp" configurationId="p14_6"/>
+      <configSetting altId="p14_6.gpio_speed.gpio_speed_high" configurationId="p14_6.gpio_drivecapacity"/>
+      <configSetting altId="p14_6.gpio_mode.gpio_mode_peripheral" configurationId="p14_6.gpio_mode"/>
+      <configSetting altId="p14_6.smt.smt.enable" configurationId="p14_6.smt"/>
+      <configSetting altId="p14_6.sr.sr.fast" configurationId="p14_6.sr"/>
+      <configSetting altId="p14_7.xspi0.xspi0_io0" configurationId="p14_7"/>
+      <configSetting altId="p14_7.gpio_speed.gpio_speed_high" configurationId="p14_7.gpio_drivecapacity"/>
+      <configSetting altId="p14_7.gpio_mode.gpio_mode_peripheral" configurationId="p14_7.gpio_mode"/>
+      <configSetting altId="p14_7.smt.smt.enable" configurationId="p14_7.smt"/>
+      <configSetting altId="p14_7.sr.sr.fast" configurationId="p14_7.sr"/>
+      <configSetting altId="p15_0.xspi0.xspi0_io1" configurationId="p15_0"/>
+      <configSetting altId="p15_0.gpio_speed.gpio_speed_high" configurationId="p15_0.gpio_drivecapacity"/>
+      <configSetting altId="p15_0.gpio_mode.gpio_mode_peripheral" configurationId="p15_0.gpio_mode"/>
+      <configSetting altId="p15_0.smt.smt.enable" configurationId="p15_0.smt"/>
+      <configSetting altId="p15_0.sr.sr.fast" configurationId="p15_0.sr"/>
+      <configSetting altId="p15_1.xspi0.xspi0_io2" configurationId="p15_1"/>
+      <configSetting altId="p15_1.gpio_speed.gpio_speed_high" configurationId="p15_1.gpio_drivecapacity"/>
+      <configSetting altId="p15_1.gpio_mode.gpio_mode_peripheral" configurationId="p15_1.gpio_mode"/>
+      <configSetting altId="p15_1.smt.smt.enable" configurationId="p15_1.smt"/>
+      <configSetting altId="p15_1.sr.sr.fast" configurationId="p15_1.sr"/>
+      <configSetting altId="p15_2.xspi0.xspi0_io3" configurationId="p15_2"/>
+      <configSetting altId="p15_2.gpio_speed.gpio_speed_high" configurationId="p15_2.gpio_drivecapacity"/>
+      <configSetting altId="p15_2.gpio_mode.gpio_mode_peripheral" configurationId="p15_2.gpio_mode"/>
+      <configSetting altId="p15_2.smt.smt.enable" configurationId="p15_2.smt"/>
+      <configSetting altId="p15_2.sr.sr.fast" configurationId="p15_2.sr"/>
+      <configSetting altId="p15_3.output.toinput.high" configurationId="p15_3"/>
+      <configSetting altId="p15_3.gpio_speed.gpio_speed_high" configurationId="p15_3.gpio_drivecapacity"/>
+      <configSetting altId="p15_3.gpio_mode.gpio_mode_out.toinput.high" configurationId="p15_3.gpio_mode"/>
+      <configSetting altId="p15_3.sr.sr.fast" configurationId="p15_3.sr"/>
+      <configSetting altId="p15_5.output.toinput.high" configurationId="p15_5"/>
+      <configSetting altId="p15_5.gpio_speed.gpio_speed_high" configurationId="p15_5.gpio_drivecapacity"/>
+      <configSetting altId="p15_5.gpio_mode.gpio_mode_out.toinput.high" configurationId="p15_5.gpio_mode"/>
+      <configSetting altId="p15_5.sr.sr.fast" configurationId="p15_5.sr"/>
+      <configSetting altId="p15_7.xspi0.xspi0_cs0_hash" configurationId="p15_7"/>
+      <configSetting altId="p15_7.gpio_speed.gpio_speed_high" configurationId="p15_7.gpio_drivecapacity"/>
+      <configSetting altId="p15_7.gpio_mode.gpio_mode_peripheral" configurationId="p15_7.gpio_mode"/>
+      <configSetting altId="p15_7.smt.smt.enable" configurationId="p15_7.smt"/>
+      <configSetting altId="p15_7.sr.sr.fast" configurationId="p15_7.sr"/>
+      <configSetting altId="p16_1.output.toinput.low" configurationId="p16_1"/>
+      <configSetting altId="p16_1.gpio_speed.gpio_speed_high" configurationId="p16_1.gpio_drivecapacity"/>
+      <configSetting altId="p16_1.gpio_mode.gpio_mode_out.toinput.low" configurationId="p16_1.gpio_mode"/>
+      <configSetting altId="p16_1.sr.sr.fast" configurationId="p16_1.sr"/>
+      <configSetting altId="p16_3.spi3.spi_ssl30" configurationId="p16_3"/>
+      <configSetting altId="p16_3.gpio_speed.gpio_speed_high" configurationId="p16_3.gpio_drivecapacity"/>
+      <configSetting altId="p16_3.gpio_mode.gpio_mode_peripheral" configurationId="p16_3.gpio_mode"/>
+      <configSetting altId="p16_3.sr.sr.fast" configurationId="p16_3.sr"/>
+      <configSetting altId="p16_6.irq.irq8" configurationId="p16_6"/>
+      <configSetting altId="p16_6.gpio_speed.gpio_speed_ultrahigh" configurationId="p16_6.gpio_drivecapacity"/>
+      <configSetting altId="p16_6.gpio_mode.gpio_mode_peripheral" configurationId="p16_6.gpio_mode"/>
+      <configSetting altId="p16_6.gpio_pupd.gpio_pupd_ip_up" configurationId="p16_6.gpio_pupd"/>
+      <configSetting altId="p16_6.gpio_region.region.nonsafety" configurationId="p16_6.gpio_region"/>
+      <configSetting altId="p16_6.sr.sr.fast" configurationId="p16_6.sr"/>
+      <configSetting altId="p18_4.irq.irq1" configurationId="p18_4"/>
+      <configSetting altId="p18_4.gpio_speed.gpio_speed_ultrahigh" configurationId="p18_4.gpio_drivecapacity"/>
+      <configSetting altId="p18_4.gpio_mode.gpio_mode_peripheral" configurationId="p18_4.gpio_mode"/>
+      <configSetting altId="p18_4.gpio_pupd.gpio_pupd_ip_up" configurationId="p18_4.gpio_pupd"/>
+      <configSetting altId="p18_4.gpio_region.region.nonsafety" configurationId="p18_4.gpio_region"/>
+      <configSetting altId="p18_4.sr.sr.fast" configurationId="p18_4.sr"/>
+      <configSetting altId="p21_1.bsc.d0" configurationId="p21_1"/>
+      <configSetting altId="p21_1.gpio_speed.gpio_speed_middle" configurationId="p21_1.gpio_drivecapacity"/>
+      <configSetting altId="p21_1.gpio_mode.gpio_mode_peripheral" configurationId="p21_1.gpio_mode"/>
+      <configSetting altId="p21_2.bsc.d1" configurationId="p21_2"/>
+      <configSetting altId="p21_2.gpio_speed.gpio_speed_middle" configurationId="p21_2.gpio_drivecapacity"/>
+      <configSetting altId="p21_2.gpio_mode.gpio_mode_peripheral" configurationId="p21_2.gpio_mode"/>
+      <configSetting altId="p21_3.bsc.d2" configurationId="p21_3"/>
+      <configSetting altId="p21_3.gpio_speed.gpio_speed_middle" configurationId="p21_3.gpio_drivecapacity"/>
+      <configSetting altId="p21_3.gpio_mode.gpio_mode_peripheral" configurationId="p21_3.gpio_mode"/>
+      <configSetting altId="p21_4.bsc.d3" configurationId="p21_4"/>
+      <configSetting altId="p21_4.gpio_speed.gpio_speed_middle" configurationId="p21_4.gpio_drivecapacity"/>
+      <configSetting altId="p21_4.gpio_mode.gpio_mode_peripheral" configurationId="p21_4.gpio_mode"/>
+      <configSetting altId="p21_5.bsc.d4" configurationId="p21_5"/>
+      <configSetting altId="p21_5.gpio_speed.gpio_speed_middle" configurationId="p21_5.gpio_drivecapacity"/>
+      <configSetting altId="p21_5.gpio_mode.gpio_mode_peripheral" configurationId="p21_5.gpio_mode"/>
+      <configSetting altId="p21_6.bsc.d5" configurationId="p21_6"/>
+      <configSetting altId="p21_6.gpio_speed.gpio_speed_middle" configurationId="p21_6.gpio_drivecapacity"/>
+      <configSetting altId="p21_6.gpio_mode.gpio_mode_peripheral" configurationId="p21_6.gpio_mode"/>
+      <configSetting altId="p21_7.bsc.d6" configurationId="p21_7"/>
+      <configSetting altId="p21_7.gpio_speed.gpio_speed_middle" configurationId="p21_7.gpio_drivecapacity"/>
+      <configSetting altId="p21_7.gpio_mode.gpio_mode_peripheral" configurationId="p21_7.gpio_mode"/>
+      <configSetting altId="p22_0.bsc.d7" configurationId="p22_0"/>
+      <configSetting altId="p22_0.gpio_speed.gpio_speed_middle" configurationId="p22_0.gpio_drivecapacity"/>
+      <configSetting altId="p22_0.gpio_mode.gpio_mode_peripheral" configurationId="p22_0.gpio_mode"/>
+      <configSetting altId="p22_1.bsc.d8" configurationId="p22_1"/>
+      <configSetting altId="p22_1.gpio_speed.gpio_speed_middle" configurationId="p22_1.gpio_drivecapacity"/>
+      <configSetting altId="p22_1.gpio_mode.gpio_mode_peripheral" configurationId="p22_1.gpio_mode"/>
+      <configSetting altId="p22_2.bsc.d9" configurationId="p22_2"/>
+      <configSetting altId="p22_2.gpio_speed.gpio_speed_middle" configurationId="p22_2.gpio_drivecapacity"/>
+      <configSetting altId="p22_2.gpio_mode.gpio_mode_peripheral" configurationId="p22_2.gpio_mode"/>
+      <configSetting altId="p22_3.bsc.d10" configurationId="p22_3"/>
+      <configSetting altId="p22_3.gpio_speed.gpio_speed_middle" configurationId="p22_3.gpio_drivecapacity"/>
+      <configSetting altId="p22_3.gpio_mode.gpio_mode_peripheral" configurationId="p22_3.gpio_mode"/>
+      <configSetting altId="p23_7.bsc.d11" configurationId="p23_7"/>
+      <configSetting altId="p23_7.gpio_mode.gpio_mode_peripheral" configurationId="p23_7.gpio_mode"/>
+      <configSetting altId="p24_0.bsc.d12" configurationId="p24_0"/>
+      <configSetting altId="p24_0.gpio_mode.gpio_mode_peripheral" configurationId="p24_0.gpio_mode"/>
+      <configSetting altId="p24_1.bsc.d13" configurationId="p24_1"/>
+      <configSetting altId="p24_1.gpio_mode.gpio_mode_peripheral" configurationId="p24_1.gpio_mode"/>
+      <configSetting altId="p24_2.bsc.d14" configurationId="p24_2"/>
+      <configSetting altId="p24_2.gpio_mode.gpio_mode_peripheral" configurationId="p24_2.gpio_mode"/>
+      <configSetting altId="spi3.mode.custom.free" configurationId="spi3.mode"/>
+      <configSetting altId="spi3.spi_miso3.p02_0" configurationId="spi3.spi_miso3"/>
+      <configSetting altId="spi3.spi_mosi3.p02_2" configurationId="spi3.spi_mosi3"/>
+      <configSetting altId="spi3.spi_rspck3.p01_7" configurationId="spi3.spi_rspck3"/>
+      <configSetting altId="spi3.spi_ssl30.p16_3" configurationId="spi3.spi_ssl30"/>
+      <configSetting altId="xspi0.mode.custom_40_3.3v_41.free" configurationId="xspi0.mode"/>
+      <configSetting altId="xspi0.xspi0_ckp.p14_6" configurationId="xspi0.xspi0_ckp"/>
+      <configSetting altId="xspi0.xspi0_cs0_hash.p15_7" configurationId="xspi0.xspi0_cs0_hash"/>
+      <configSetting altId="xspi0.xspi0_io0.p14_7" configurationId="xspi0.xspi0_io0"/>
+      <configSetting altId="xspi0.xspi0_io1.p15_0" configurationId="xspi0.xspi0_io1"/>
+      <configSetting altId="xspi0.xspi0_io2.p15_1" configurationId="xspi0.xspi0_io2"/>
+      <configSetting altId="xspi0.xspi0_io3.p15_2" configurationId="xspi0.xspi0_io3"/>
+      <lockSetting id="bsc.a0" lock="true"/>
+      <lockSetting id="bsc.a1" lock="true"/>
+      <lockSetting id="bsc.a10" lock="true"/>
+      <lockSetting id="bsc.a11" lock="true"/>
+      <lockSetting id="bsc.a12" lock="true"/>
+      <lockSetting id="bsc.a13" lock="true"/>
+      <lockSetting id="bsc.a14" lock="true"/>
+      <lockSetting id="bsc.a15" lock="true"/>
+      <lockSetting id="bsc.a2" lock="true"/>
+      <lockSetting id="bsc.a3" lock="true"/>
+      <lockSetting id="bsc.a4" lock="true"/>
+      <lockSetting id="bsc.a5" lock="true"/>
+      <lockSetting id="bsc.a6" lock="true"/>
+      <lockSetting id="bsc.a7" lock="true"/>
+      <lockSetting id="bsc.a8" lock="true"/>
+      <lockSetting id="bsc.a9" lock="true"/>
+      <lockSetting id="bsc.bs_hash" lock="true"/>
+      <lockSetting id="bsc.ckio" lock="true"/>
+      <lockSetting id="bsc.cs0_hash" lock="true"/>
+      <lockSetting id="bsc.d0" lock="true"/>
+      <lockSetting id="bsc.d1" lock="true"/>
+      <lockSetting id="bsc.d10" lock="true"/>
+      <lockSetting id="bsc.d11" lock="true"/>
+      <lockSetting id="bsc.d12" lock="true"/>
+      <lockSetting id="bsc.d13" lock="true"/>
+      <lockSetting id="bsc.d14" lock="true"/>
+      <lockSetting id="bsc.d15" lock="true"/>
+      <lockSetting id="bsc.d2" lock="true"/>
+      <lockSetting id="bsc.d3" lock="true"/>
+      <lockSetting id="bsc.d4" lock="true"/>
+      <lockSetting id="bsc.d5" lock="true"/>
+      <lockSetting id="bsc.d6" lock="true"/>
+      <lockSetting id="bsc.d7" lock="true"/>
+      <lockSetting id="bsc.d8" lock="true"/>
+      <lockSetting id="bsc.d9" lock="true"/>
+      <lockSetting id="bsc.rd_hash" lock="true"/>
+      <lockSetting id="bsc.rd_wr_hash" lock="true"/>
+      <lockSetting id="bsc.we0_hash_dqmll" lock="true"/>
+      <lockSetting id="bsc.we1_hash_dqmlu" lock="true"/>
+      <lockSetting id="irq.irq1" lock="true"/>
+      <lockSetting id="irq.irq8" lock="true"/>
+      <lockSetting id="spi3.spi_miso3" lock="true"/>
+      <lockSetting id="spi3.spi_mosi3" lock="true"/>
+      <lockSetting id="spi3.spi_rspck3" lock="true"/>
+      <lockSetting id="spi3.spi_ssl30" lock="true"/>
+      <lockSetting id="xspi0.xspi0_ckp" lock="true"/>
+      <lockSetting id="xspi0.xspi0_cs0_hash" lock="true"/>
+      <lockSetting id="xspi0.xspi0_io0" lock="true"/>
+      <lockSetting id="xspi0.xspi0_io1" lock="true"/>
+      <lockSetting id="xspi0.xspi0_io2" lock="true"/>
+      <lockSetting id="xspi0.xspi0_io3" lock="true"/>
+    </pincfg>
+  </raPinConfiguration>
+</raConfiguration>

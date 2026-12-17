@@ -1,0 +1,15 @@
+"D:\Program Files\IAR Systems\Embedded Workbench 9.1\arm\bin\armPROC.dll" 
+
+"D:\Program Files\IAR Systems\Embedded Workbench 9.1\arm\bin\armJLINK.dll" 
+
+"E:\work\GSVD_EC\gsvd_gl\RZT2M_SERVO\Project\Flex Software\Debug\Exe\RZT2M_SERVO.out" 
+
+--plugin="D:\Program Files\IAR Systems\Embedded Workbench 9.1\arm\bin\armbat.dll" 
+
+--device_macro="D:\Program Files\IAR Systems\Embedded Workbench 9.1\arm/config/debugger/Renesas/RZT2M.dmac" 
+
+--flash_loader="D:\Program Files\IAR Systems\Embedded Workbench 9.1\arm/config/flashloader/Renesas/FlashRSK_RZT2M.board" 
+
+
+
+
