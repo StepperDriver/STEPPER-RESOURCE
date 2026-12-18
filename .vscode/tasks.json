@@ -1,0 +1,11 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "tsd-readme-push",
+			"type": "shell",
+			"command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\18718\\AppData\\Local\\Temp\\tsd_readme_push.ps1",
+			"problemMatcher": []
+		}
+	]
+}
