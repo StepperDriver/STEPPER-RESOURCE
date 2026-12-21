@@ -4,6 +4,39 @@
 
 ---
 
+## 2026-12-21 150 工程新增 gl 端 SDO（FPGA `0x830` 第二路编码器虚拟反馈选择）
+
+### 通俗理解（这个新需求到底是什么）
+
+- **目标工程**：**150 工程**（`RZT2M_COMM` + `RZT2M_SERVO`，瑞萨 RZ/T2M 双核工程；与前一条 154 先楫工程无关）。
+- **硬件背景（需求图片）**：FPGA 编码器扩展寄存器（基址 `0x0800`，挂载在 `FPGA_AMB1_ADRR_BASE = 0x50000000`）新增了一个 2 字节读写开关：
+  - **偏移地址**：`0x830~0x831`（即 `((vUint16 *)(FPGA_AMB1_ADRR_BASE + 0x830))`）
+  - **功能**：`ENC2 Virtual Feedback Select`（第二路编码器虚拟反馈选择）
+  - **取值**：`0` = 反馈来自实际第二路编码器（默认）；`1` = 反馈来自第一路编码器 + 齿轮比（虚拟反馈）
+  - **类型 / 权限**：`uint16_t`（2 字节），`R/W`，初始值 `0`
+- **“加一个 gl 端 SDO，外部可以配置”是什么意思**：
+  - **gl 端 SDO** = `RZT2M_SERVO`（控制核）的内部对象字典（`inter_table.c` + `inter_opfunction.c`），供调试软件 / gLink / comm 核访问。
+  - 当前代码里 `HalHardResRZT2M.h` 尚未定义 `0x830` 寄存器宏，`inter_table.c` 也还没有对应对象字。
+  - 本需求就是在 **150 工程控制核** 新增一个 SDO 对象字及其回调，去直接读写 FPGA `0x830` 寄存器（写 0/1）；若还需 EtherCAT 主站配置，则同步在 `RZT2M_COMM`（`cia402appl.h` + `cia402appl.c`）加一个映射对象字即可。
+
+### 改动方向（待确认后实施）
+
+1. **`RZT2M_SERVO/Project/BSP/include/HalHardResRZT2M.h`**：新增 FPGA 寄存器宏（`FPGA_AMB1_ADRR_BASE + 0x830`）。
+2. **`RZT2M_SERVO/Project/CommEntry/SdoConfig/Source/inter_table.c` & `inter_opfunction.c`**：
+   - 在 `inter_table.c` 新增对象字条目（如挂在编码器组 `SDO_2024` 下新增子索引，或新建主索引，`DTYPE_UNSIGNED16` / `16bit` / `ATYPE_RW`，范围 `0~1`）；
+   - 在 `inter_opfunction.c` 新增回调：写时校验 `0/1` 并写入 `*pFPGA_ENC2_VIR_FB_SEL`，读时直接回读该寄存器（如需掉电保存，同步写 FRAM 并在上电初始化恢复）。
+3. **`RZT2M_COMM/Platform/Driver/ethercat/cia402appl.h` & `cia402appl.c`**（仅当需要 EtherCAT 外部配置时）：
+   - 新增对应 EtherCAT 对象字描述符 + OD 注册表行（`gl_obj_map` 指向上述 gl 端 SDO，低 8 位 `0x10`），并在 `cia402appl.c` 补 `case` 绑定 `&rsv_remote_var[0]`。
+
+### 动手前需向对方确认的 4 个点
+
+1. **对象字编号定多少**：gl 端是挂在现有编码器组 `0x2024` 下顺延（目前已有 `0x01~0x08`，新增 `0x2024:09`），还是新开一个主索引？
+2. **“外部配置”范围**：只需要 gl 端（调试软件 / gLink）能配，还是 EtherCAT（`RZT2M_COMM`）也要同步加一个对象字（若是，外部号定多少）？
+3. **是否需要掉电保存**：FPGA 寄存器掉电复零，要不要存 FRAM 并在上电初始化时自动写回 `0x830`？
+4. **单/双轴规则**：`0x830~0x831` 是整板共用这一个开关（直接写 `0`/`1`），还是按 bit 区分 Axis1 / Axis2？
+
+---
+
 ## 2026-12-17 EtherCAT 对象字新增 0x203E / 0x2032 / 0x2039（闭环力控映射）
 
 ### 通俗理解（为什么客户要改、到底在改什么）
@@ -14,7 +47,7 @@
   1. `0x203E` **漏登记**（主站访问直接报对象不存在）；
   2. `0x2032` **指错目标**（指去了电流环参数 `0x2032:00`，没指去 `0x3103:0D`）；
   3. `0x2039` **指错目标且位宽不匹配**（指去了 `0x3104:02`，且通信核按 32 位读写，而控制核实际是 16 位）。
-- **改动原则**：`hpm_servo` 一行不改、150 工程不改，只在 `hpm_comm/Middleware/Ethercat/SSC/Src/cia402appl.h` 把这 3 个对外索引的转接目标和位宽修正/补齐即可。
+- **改动原则**：`hpm_servo` 原则上不改（但需关注除零与掉电保存限制）、150 工程不改；`hpm_comm` 需**同时改 `cia402appl.h` 和 `cia402appl.c`**（仅改 `.h` 会导致 `0x2039`/`0x203E` 踩空指针）。
 
 ### 需求
 
@@ -53,11 +86,11 @@
 
 servo 侧三个目标全部已有，**servo 零改动**。
 
-### 改动方案（待实施，全部落在 hpm_comm/Middleware/Ethercat/SSC/Src/cia402appl.h）
+### 改动方案（待实施，落点：`cia402appl.h` + `cia402appl.c`）
 
-1. **L2509**：0x2032 `gl_obj_map` `0x20320020` → `0x31030D20`（int32 不变）
-2. **L2593~L2602 & L6901**：0x2039 `DEFTYPE_INTEGER32/0x20` → `DEFTYPE_INTEGER16/0x10`，`gl_obj_map` `0x31040220` → `0x31030C10`；同时下方 OD 注册表 **L6901** 的 `0x2039` 行也需将 `DEFTYPE_INTEGER32` 同步改为 `DEFTYPE_INTEGER16`
-3. **L2676 后**新增 0x203E 三件套：
+1. **`cia402appl.h` L2508~L2509**：`0x2032` 的 `gl_obj_map` `0x20320020` → `0x31030D20`（int32 不变），同时 `.local_pdo` `OBJECT_PDO_MAP_LOCAL` → `OBJECT_PDO_MAP_REMOTE`
+2. **`cia402appl.h` L2593~L2602 & L6901**：`0x2039` `DEFTYPE_INTEGER32/0x20` → `DEFTYPE_INTEGER16/0x10`，`gl_obj_map` `0x31040220` → `0x31030C10`；同时下方 OD 注册表 **L6901** 的 `0x2039` 行同步改为 `DEFTYPE_INTEGER16`（⚠️ 实施前需先确认下方风险 #2）
+3. **`cia402appl.h` L2676 后**新增 `0x203E` 三件套：
 
 ```c
 /** \brief Object 0x203E */
@@ -78,14 +111,36 @@ OBJCONST TSDOINFOENTRYDESC    OBJMEM sEntryDesc0x203E = {
 };
 ```
 
-4. **L6913 后**（OD 注册表）新增：
+4. **`cia402appl.h` L6913 后**（OD 注册表）新增：
 
 ```c
     /* Object 0x203E */
    {NULL,NULL, 0x203E, {DEFTYPE_INTEGER32 , 0 | (OBJCODE_VAR << 8)}, &sEntryDesc0x203E, aName0x203E, NULL, NULL, NULL, 0x0000 },
 ```
 
-5. cia402appl.c 不动（0x2039 无 switch case 的先例，远端对象不需要本地绑定）；servo 侧不动；150 工程不动
+5. **`cia402appl.c` L518~L535（`CiA402_Init`）必须补绑 `pVarPtr`**（推翻原“不动 `cia402appl.c`”结论）：
+
+```c
+            case 0x2039:
+                 pDiCEntry->pVarPtr = &rsv_remote_var[0];
+                 break;
+            case 0x203E:
+                 pDiCEntry->pVarPtr = &rsv_remote_var[0];
+                 break;
+```
+
+6. `hpm_servo` 侧暂不动（但需告知现场除零与掉电不保存约束）；150 工程不动
+
+### 2026-12-18 复核与烧录风险清单（实测代码核验）
+
+| 级别 | 问题 | 代码依据 | 实际烧录/联调后果 | 对策 |
+|---|---|---|---|---|
+| **致命** | `cia402appl.c` 未给 `0x2039`/`0x203E` 绑 `pVarPtr` | `cia402appl.c` L500~L544 缺 `case 0x2039/0x203E` 且无 `default`；`EcatObjTrans.c` L564 判 `pVarPtr==NULL` 直接退回不发核间帧；`objdef.c` L1152/L1672 直接解引用 `pVarPtr[0]` | 主站读不到/写不进 servo，且 SSC 直接读写地址 `0x00000000`，大概率触发异常导致通信核死机重启 | **必须**在 `cia402appl.c` 补 `case 0x2039:` 与 `case 0x203E:` 绑定 `&rsv_remote_var[0]` |
+| **高危** | `0x2039` 语义错位且与 `0x2042` 抢同一变量 | `aName0x2039` 为“压力到位误差限制”（servo 对应 `0x3103:04` `pre_reach_lim` int32）；而 `0x3103:0C` 与 `0x2042`（`0x3103:10`）共用 `pre_rise_lim`，且前者按万分比（`sdo_3103_0A_callback`）、后者按 `pre_max` 换算 | 同时用 `0x2039` 和 `0x2042` 会互相覆盖且量纲错乱 | 实施前与客户/手册二次确认 `0x2039` 目标是 `0x3103:04` 还是 `0x3103:0C` |
+| **中危** | `0x203E` 与 `0x203D` 映射重叠 | `cia402appl.h` L2672 已有 `0x203D` → `0x31030620` | 客户分别配置开环偏置（`0x203D`）与闭环偏置（`0x203E`）时会互相覆盖 | 与客户确认是否刻意共用，或只使用其一 |
+| **中危** | servo 回调无除零保护 + `0x2032` 掉电不保存 | `inter_opfunction.c` L2463/L2837 直接除以 `pre_max`/`kpre`/`k_g_to_tqr`；`inter_table.c` L2442 `0x3103:0D` 的 `fram_addr=0` 且回调无写 FRAM 逻辑 | PLC 若在 `pre_max`/`kpre`/`k_g_to_tqr` 为 0 时先写偏置会触发除零；`0x2032` 写入后掉电必丢 | 约定 PLC 先配比例/最大压力再写偏置，且每次上电重下发 `0x2032`（若客户要求掉电保存则需改 servo） |
+| **低/工程** | `0x2032` 残留 `OBJECT_PDO_MAP_LOCAL`；原 `OC_DUTY` 被覆盖 | `cia402appl.h` L2508；`cia402Interface.c` L86~L90 | 后续若放开 PDO 映射会误分配共享内存；依赖 `0x2032` 调电流环的旧工具失效 | 同步改为 `OBJECT_PDO_MAP_REMOTE`；确认无旧工具依赖 |
+| **联调** | ESI XML 未同步 & 双核版本/TSD 编译 | 工程 ESI 未含 `0x2032`/`0x2039`/`0x203E`；`0x2039` 由 32 位变 16 位 | PLC 若按旧 32 位写 `0x2039` 会报 SDO 长度不匹配（`0x06070010`/`0x06070012`）；非白名单编译器读到 TSD 密文编译失败 | 通知客户同步 PLC 位宽/ESI；确认现场 servo 固件含 `0x3103:06/0C/0D`；在白名单 IDE（SES）内编译 |
 
 ### 备注
 
