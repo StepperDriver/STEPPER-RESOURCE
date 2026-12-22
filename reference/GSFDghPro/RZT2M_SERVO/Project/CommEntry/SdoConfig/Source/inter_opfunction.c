@@ -10,6 +10,7 @@
 #include "gs_param_store.h"
 #include "hal_interface.h"
 #include "d_shm_api.h"
+#include "HalHardResRZT2M.h"
 
 
 #define         SERVO_TORQUE_CONSTNT_MOLECULAR            10000              
@@ -6676,6 +6677,54 @@ uint32_t sdo_2024_08_callback(uint16_t m_cmd,
 
 
     return PARAM_PARV_SUCCESS; 
+}
+
+uint32_t sdo_2020_0E_callback(uint16_t m_cmd,
+                           inter_object_desc_t* m_desc,
+                           void* p_servo,
+                           uint32_t *m_in,
+                           uint32_t *m_out,
+                           int8_t m_axis)
+{
+    uint16_t wrcmd = m_cmd & 0xffff;
+    uint32_t input_value = 0;
+
+    (void)p_servo;
+    (void)m_axis;
+
+    if(m_in != NULL)
+    {
+        input_value = *m_in;
+    }
+
+    switch(wrcmd)
+    {
+        case ACC_CMD_WRITE:
+        case ACC_CMD_WRITE_FRAM:
+        {
+            if(input_value > m_desc->attr.ulim.u32Val)
+            {
+                return PARAM_PARV_VALUE_TOO_HIGH;
+            }
+            *pFPGA_ENC2_FB_SEL = (uint16_t)input_value;
+            break;
+        }
+        case ACC_CMD_READ:
+        case ACC_CMD_READ_FRAM:
+        {
+            if(m_out != NULL)
+            {
+                *m_out = (uint32_t)(*pFPGA_ENC2_FB_SEL);
+            }
+            break;
+        }
+        default:
+        {
+            return PARAM_PARV_CMD_UNSUPPORT;
+        }
+    }
+
+    return PARAM_PARV_SUCCESS;
 }
 
 uint32_t sdo_2110_01_callback(uint16_t m_cmd,

@@ -430,6 +430,9 @@ typedef union
 #define			pFPGA_PWM_DEAD_TIME_AXIS1	((vUint16 *)(FPGA_AMB1_ADRR_BASE + 0x758))
 
 //------------------------------------------------------------------------------------------------------
+// FPGA ENCODER EXTENSION REGISTER
+#define                pFPGA_ENC2_FB_SEL                ((vUint16 *)(FPGA_AMB1_ADRR_BASE + 0x830))
+//------------------------------------------------------------------------------------------------------
 //=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
 // FPGA POSTION CONPARISON MODULE REGISTER zhang.dechong add
 #define                FPGA_POS_COM_MAX_NUM             (64)

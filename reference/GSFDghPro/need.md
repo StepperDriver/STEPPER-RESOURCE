@@ -19,14 +19,12 @@
   - 当前代码里 `HalHardResRZT2M.h` 尚未定义 `0x830` 寄存器宏，`inter_table.c` 也还没有对应对象字。
   - 本需求就是在 **150 工程控制核** 新增一个 SDO 对象字及其回调，去直接读写 FPGA `0x830` 寄存器（写 0/1）；若还需 EtherCAT 主站配置，则同步在 `RZT2M_COMM`（`cia402appl.h` + `cia402appl.c`）加一个映射对象字即可。
 
-### 改动方向（待确认后实施）
+### 改动记录（已实施 gl 端 `0x2024:09`，待 IAR 编译验证）
 
-1. **`RZT2M_SERVO/Project/BSP/include/HalHardResRZT2M.h`**：新增 FPGA 寄存器宏（`FPGA_AMB1_ADRR_BASE + 0x830`）。
-2. **`RZT2M_SERVO/Project/CommEntry/SdoConfig/Source/inter_table.c` & `inter_opfunction.c`**：
-   - 在 `inter_table.c` 新增对象字条目（如挂在编码器组 `SDO_2024` 下新增子索引，或新建主索引，`DTYPE_UNSIGNED16` / `16bit` / `ATYPE_RW`，范围 `0~1`）；
-   - 在 `inter_opfunction.c` 新增回调：写时校验 `0/1` 并写入 `*pFPGA_ENC2_VIR_FB_SEL`，读时直接回读该寄存器（如需掉电保存，同步写 FRAM 并在上电初始化恢复）。
-3. **`RZT2M_COMM/Platform/Driver/ethercat/cia402appl.h` & `cia402appl.c`**（仅当需要 EtherCAT 外部配置时）：
-   - 新增对应 EtherCAT 对象字描述符 + OD 注册表行（`gl_obj_map` 指向上述 gl 端 SDO，低 8 位 `0x10`），并在 `cia402appl.c` 补 `case` 绑定 `&rsv_remote_var[0]`。
+1. **`RZT2M_SERVO/Project/BSP/include/HalHardResRZT2M.h`**：已新增 `#define pFPGA_ENC2_FB_SEL ((vUint16 *)(FPGA_AMB1_ADRR_BASE + 0x830))`。
+2. **`RZT2M_SERVO/Project/CommEntry/SdoConfig/Source/inter_table.c`**：已在 `SDO_2024` 下新增子索引 **`0x09`**（`enc2 virtual feedback select`，`DTYPE_UNSIGNED16` / `16bit` / `ATYPE_RW`，范围 `0~1`，暂未配 FRAM），并同步将 `SDO_2024[0]` 子项数由 `2` 更新为 `9`。
+3. **`RZT2M_SERVO/Project/CommEntry/SdoConfig/Include/inter_opfunction.h` & `Source/inter_opfunction.c`**：已声明并实现 `sdo_2024_09_callback`（写时校验 `0/1` 并写 `*pFPGA_ENC2_FB_SEL`，读时直接回读该寄存器）。
+4. **`RZT2M_COMM/Platform/Driver/ethercat/cia402appl.h` & `cia402appl.c`**（待确认）：若后续还需 EtherCAT 主站配置，再新增对外映射对象字（`gl_obj_map = 0x20240910`）并补绑 `pVarPtr`。
 
 ### 动手前需向对方确认的 4 个点
 

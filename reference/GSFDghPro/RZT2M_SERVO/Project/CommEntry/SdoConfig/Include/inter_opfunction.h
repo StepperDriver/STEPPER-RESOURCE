@@ -325,6 +325,13 @@ uint32_t sdo_2024_08_callback(uint16_t m_cmd,
                            uint32_t *m_out,
                            int8_t m_axis);
 
+uint32_t sdo_2020_0E_callback(uint16_t m_cmd,
+                           inter_object_desc_t* m_desc,
+                           void* p_servo,
+                           uint32_t *m_in,
+                           uint32_t *m_out,
+                           int8_t m_axis);
+
 uint32_t sdo_2110_01_callback(uint16_t m_cmd,
                            inter_object_desc_t* m_desc,
                            void* p_servo,
