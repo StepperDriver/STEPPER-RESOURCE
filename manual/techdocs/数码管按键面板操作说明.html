@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数码管按键面板操作说明</title>
+<style>
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; margin: 0; background: #f5f5f3; color: #222; line-height: 1.7; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+  h2 { font-size: 19px; margin-top: 40px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; vertical-align: middle; font-size: 14px; }
+  th { background: #eee; }
+  .glyph-cell { width: 110px; text-align: center; }
+  ol.steps { list-style: none; counter-reset: step; padding: 0; }
+  ol.steps > li { counter-increment: step; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px 12px 56px; margin: 10px 0; position: relative; font-size: 14px; }
+  ol.steps > li::before { content: counter(step); position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: #333; color: #fff; text-align: center; line-height: 28px; font-size: 14px; }
+  .step-flex { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .step-flex .txt { flex: 1 1 320px; }
+  .disp { display: inline-flex; gap: 6px; background: #1a1a1a; padding: 10px 12px; border-radius: 6px; border: 1px solid #000; }
+  .disp-cap { font-size: 12px; color: #888; text-align: center; margin-top: 4px; }
+  .glyph-box { display: inline-block; text-align: center; }
+  .key { display: inline-block; border: 1px solid #999; border-bottom-width: 3px; border-radius: 5px; padding: 0 8px; background: #fff; font-weight: bold; font-size: 13px; }
+  .note-list { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; margin-top: 16px; font-size: 14px; }
+  .note-list ul { margin: 6px 0 0; padding-left: 20px; }
+  @keyframes segblink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  .blink { display: inline-block; animation: segblink 1s step-end infinite; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>数码管按键面板操作说明</h1>
+<p>数码管按键面板为 5 位七段数码管显示，按键为 SET、▲、MODE。上电后面板显示功能区页，按 MODE 在 状态区 / 主功能区 / 监控区 之间切换；对象查改在主功能区进行，按 主索引（H）→ 子索引（P）→ 数值 三级页面操作。</p>
+
+<h2>一、数码管功能区（功能区页显示）</h2>
+<table>
+<tr><th style="width:90px">功能区</th><th class="glyph-cell">页面显示</th><th>含义</th></tr>
+<tr>
+  <td>状态区</td>
+  <td class="glyph-cell"><span class="glyph-box"><span class="disp" data-txt="S0000"></span><div class="disp-cap">首位为专用字形</div></span></td>
+  <td>表示 status。首字母 s 在数码管上与数字 5 字形冲突，用专用字形表示（形似 5，但无顶部横段）；末位动态刷新显示状态数据。该区显示驱动器报警和工作状态。</td>
+</tr>
+<tr>
+  <td>主功能区</td>
+  <td class="glyph-cell"><span class="glyph-box"><span class="disp" data-txt="A0000"></span></span></td>
+  <td>用字母 A 指示；对象查改（读/写）均在此区进行，读出的数值不实时刷新。</td>
+</tr>
+<tr>
+  <td>监控区</td>
+  <td class="glyph-cell"><span class="glyph-box"><span class="disp" data-txt="M0000"></span><div class="disp-cap">首位为专用字形</div></span></td>
+  <td>表示 monitor。字母 m 无法在数码管上显示，用专用字形表示（形似 3，但无右上竖段）；该区只读，数值实时刷新。</td>
+</tr>
+</table>
+
+<h2>二、按键操作（查/改对象）</h2>
+<ol class="steps">
+<li><div class="step-flex"><div class="disp" data-txt="A0000"></div><div class="txt">功能区页：<span class="key">MODE</span> 切换功能区，切到主功能区（显示 A+0000）。对象查改在主功能区进行。</div></div></li>
+<li><div class="step-flex"><div class="disp" data-txt="H0001" data-blink="4"></div><div class="txt"><span class="key">SET</span> 长按 2S：进入对象 ID 页，显示 <b>H</b>+4 位主索引（例：H 0 0 0 1）；进入后右起第一位闪烁，为当前可编辑位。</div></div></li>
+<li><div class="step-flex"><div class="disp" data-txt="H6060" data-blink="3"></div><div class="txt"><span class="key">SET</span> 单击：光标左移一位选中编辑位（选中位闪烁）；<span class="key">▲</span> 修改当前位数值，逐位改出目标主索引（例：H 6 0 6 0 即 0x6060）。</div></div></li>
+<li><div class="step-flex"><div class="disp" data-txt="P0000" data-blink="4"></div><div class="txt"><span class="key">SET</span> 长按 2S：对象有子索引则进入子索引页，显示 <b>P</b>+4 位子索引（例：P 0 0 0 0），同样选位改值；无子索引则跳过此步。</div></div></li>
+<li><div class="step-flex"><div class="disp" data-txt="H00-0" data-blink="4"></div><div class="disp" data-txt="ErrOr"></div><div class="txt"><span class="key">SET</span> 长按 2S：确认进入数值页，显示对象当前值（例：6060 当前值为正 0，第 4 位为符号位）；ID 不存在则显示 <b>ErrOr</b>，按 <span class="key">MODE</span> 返回重输。</div></div></li>
+<li><div class="step-flex"><div class="disp" data-txt="H00-1" data-blink="4"></div><div class="txt">数值页内 <span class="key">▲</span> 逐位修改（例：按一下 ▲ 由 0 改为 1；步进方向取决于当前进位模式）。</div></div></li>
+<li><div class="step-flex"><div class="disp" data-txt="-donE"></div><div class="disp" data-txt="ErrOr"></div><div class="disp" data-txt="-rEAd"></div><div class="txt"><span class="key">SET</span> 长按 2S 写入：成功显示 <b>-donE</b>；数值超限或异常显示 <b>ErrOr</b>；只读对象显示 <b>-rEAd</b>。</div></div></li>
+</ol>
+
+<div class="note-list"><b>显示与按键说明</b>
+<ul>
+  <li>MODE 键：操作过程中短按 = 放弃当前操作、返回上级页面；功能区页短按 = 切换功能区。</li>
+  <li>编辑位闪烁：ID 页与数值页的当前编辑位以约 1 秒周期闪烁。</li>
+  <li>符号位：负号显示为中部横杠“-”；正号为专用符号（仅右侧两竖段加中横段）。</li>
+  <li>数组/表格类对象：面板先显示表头行，具体数据内容翻下一页显示。</li>
+</ul>
+</div>
+</div>
+
+<script>
+(function () {
+  /* 字形表：常规七段字符 + S/M 两个专用字形（依段码：S=c,d,f,g，M=a,c,d,g） */
+  var SEG = {
+    '0':'abcdef','1':'bc','2':'abdeg','3':'abcdg','4':'bcfg','5':'acdfg','6':'acdefg',
+    '7':'abc','8':'abcdefg','9':'abcdfg','A':'abcefg','b':'cdefg','C':'adef','d':'bcdeg',
+    'E':'adefg','F':'aefg','H':'bcefg','-':'g','P':'abefg','n':'ceg','o':'cdeg','r':'eg',
+    'S':'cdfg','M':'acdg',' ':''
+  };
+  function digitSVG(ch) {
+    var on = SEG[ch] || '';
+    var seg = function (id, shape) {
+      return '<' + shape.tag + ' ' + Object.keys(shape.attrs).map(function (k) {
+        return k + '="' + shape.attrs[k] + '"';
+      }).join(' ') + ' fill="' + (on.indexOf(id) >= 0 ? '#ff9a3c' : '#2b2b2b') + '"/>';
+    };
+    var H = function (y) { return { tag: 'rect', attrs: { x: 8, y: y, width: 28, height: 6, rx: 3 } }; };
+    var V = function (x, y) { return { tag: 'rect', attrs: { x: x, y: y, width: 6, height: 24, rx: 3 } }; };
+    return '<svg width="44" height="76" viewBox="0 0 44 76">'
+      + seg('a', H(3)) + seg('g', H(34)) + seg('d', H(65))
+      + seg('f', V(3, 8)) + seg('b', V(35, 8)) + seg('e', V(3, 44)) + seg('c', V(35, 44))
+      + '</svg>';
+  }
+  document.querySelectorAll('.disp').forEach(function (el) {
+    var txt = (el.dataset.txt || '').slice(0, 5);
+    while (txt.length < 5) txt += ' ';
+    var blinkIdx = (el.dataset.blink !== undefined) ? parseInt(el.dataset.blink, 10) : -1;
+    for (var i = 0; i < 5; i++) {
+      if (i === blinkIdx) el.insertAdjacentHTML('beforeend', '<span class="blink">' + digitSVG(txt[i]) + '</span>');
+      else el.insertAdjacentHTML('beforeend', digitSVG(txt[i]));
+    }
+  });
+})();
+</script>
+</body>
+</html>
