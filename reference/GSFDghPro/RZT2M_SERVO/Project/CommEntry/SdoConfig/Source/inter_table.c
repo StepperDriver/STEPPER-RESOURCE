@@ -60,7 +60,6 @@ static const char sdo_name_2020_08[] = "phase search time";
 static const char sdo_name_2020_09[] = "phase search done";
 static const char sdo_name_2020_0A[] = "lock phase switch";
 static const char sdo_name_2020_0B[] = "power phase switch";
-static const char sdo_name_2020_0E[] = "enc2 virtual feedback select";
 
 
 static const char sdo_name_2040[]    = "driver param";
@@ -468,6 +467,7 @@ static const char sdo_name_2024_05[] = "clear enc1 alarm";
 static const char sdo_name_2024_06[] = "clear enc2 alarm";
 static const char sdo_name_2024_07[] = "clear enc1 multi";
 static const char sdo_name_2024_08[] = "clear enc2 multi";
+static const char sdo_name_2024_0B[] = "enc2 virtual feedback select";
 
 static const char sdo_name_2110[]    = "control mode";
 static const char sdo_name_2110_01[] = "user mode";
@@ -1059,9 +1059,9 @@ const inter_object_desc_t SDO_2020[] =
         .name      = &sdo_name_2020[0],
         .attr.attr.all  = 0x00,
         .attr.ram_addr  = (uint32_t)(0),
-        .attr.ulim      = 0x0E,
+        .attr.ulim      = 0x0B,
         .attr.llim      = 0,
-        .attr.default_value = 0x0E,
+        .attr.default_value = 0x0B,
         .callback  = (object_operation_callback_t)sdo_default_callback,
     },
 
@@ -1234,23 +1234,6 @@ const inter_object_desc_t SDO_2020[] =
         .attr.llim      = 0,
         .attr.default_value = 0,
         .callback  = (object_operation_callback_t)sdo_2020_0B_callback,
-    },
-
-    /* 0x0C/0x0D reserved by next-gen OD plan (techdocs) */
-    /* 0x0E enc2 virtual feedback select: uint16_t, 0~1, rw */
-    {
-        .subindex  = 0x0E,
-        .datatype  = DTYPE_UNSIGNED16,
-        .bitlength = 16,
-        .flag      = ATYPE_RW,
-        .name      = &sdo_name_2020_0E[0],
-        .attr.attr.all  = 0x00,
-        .attr.fram_addr = 0x0000,
-        .attr.ram_addr  = (uint32_t)(0u),
-        .attr.ulim      = 1,
-        .attr.llim      = 0,
-        .attr.default_value = 0,
-        .callback  = (object_operation_callback_t)sdo_2020_0E_callback,
     },
 
 };
@@ -6374,9 +6357,9 @@ const inter_object_desc_t SDO_2024[] =
         .attr.attr.all  = 0x00,
         .attr.fram_addr = 0x0000,
         .attr.ram_addr  = (uint32_t)(0u),
-        .attr.ulim      = 8,
+        .attr.ulim      = 0x0B,
         .attr.llim      = 0,
-        .attr.default_value = 8,
+        .attr.default_value = 0x0B,
         .callback  = (object_operation_callback_t)sdo_default_callback,
     },
 
@@ -6512,6 +6495,23 @@ const inter_object_desc_t SDO_2024[] =
         .attr.llim      = 0,
         .attr.default_value = 0,
         .callback  = (object_operation_callback_t)sdo_2024_08_callback,
+    },
+
+    /* 0x09/0x0A reserved for enc1/enc2 raw cumulative feedback (techdocs) */
+    /* 0x0B 第二路编码器反馈选择: uint16_t, rw */
+    {
+        .subindex  = 0x0B,
+        .datatype  = DTYPE_UNSIGNED16,
+        .bitlength = 16,
+        .flag      = ATYPE_RW,
+        .name      = &sdo_name_2024_0B[0],
+        .attr.attr.all  = 0x00,
+        .attr.fram_addr = 0x0000,
+        .attr.ram_addr  = (uint32_t)(0u),
+        .attr.ulim      = 1,
+        .attr.llim      = 0,
+        .attr.default_value = 0,
+        .callback  = (object_operation_callback_t)sdo_2024_0B_callback,
     },
 
 };

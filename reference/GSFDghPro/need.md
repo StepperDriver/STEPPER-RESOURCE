@@ -19,16 +19,17 @@
   - 当前代码里 `HalHardResRZT2M.h` 尚未定义 `0x830` 寄存器宏，`inter_table.c` 也还没有对应对象字。
   - 本需求就是在 **150 工程控制核** 新增一个 SDO 对象字及其回调，去直接读写 FPGA `0x830` 寄存器（写 0/1）；若还需 EtherCAT 主站配置，则同步在 `RZT2M_COMM`（`cia402appl.h` + `cia402appl.c`）加一个映射对象字即可。
 
-### 改动记录（已实施 gl 端 `0x2024:09`，待 IAR 编译验证）
+### 改动记录（已实施 gl 端 `0x2024:0B`，待 IAR 编译验证）
 
 1. **`RZT2M_SERVO/Project/BSP/include/HalHardResRZT2M.h`**：已新增 `#define pFPGA_ENC2_FB_SEL ((vUint16 *)(FPGA_AMB1_ADRR_BASE + 0x830))`。
-2. **`RZT2M_SERVO/Project/CommEntry/SdoConfig/Source/inter_table.c`**：已在 `SDO_2024` 下新增子索引 **`0x09`**（`enc2 virtual feedback select`，`DTYPE_UNSIGNED16` / `16bit` / `ATYPE_RW`，范围 `0~1`，暂未配 FRAM），并同步将 `SDO_2024[0]` 子项数由 `2` 更新为 `9`。
-3. **`RZT2M_SERVO/Project/CommEntry/SdoConfig/Include/inter_opfunction.h` & `Source/inter_opfunction.c`**：已声明并实现 `sdo_2024_09_callback`（写时校验 `0/1` 并写 `*pFPGA_ENC2_FB_SEL`，读时直接回读该寄存器）。
-4. **`RZT2M_COMM/Platform/Driver/ethercat/cia402appl.h` & `cia402appl.c`**（待确认）：若后续还需 EtherCAT 主站配置，再新增对外映射对象字（`gl_obj_map = 0x20240910`）并补绑 `pVarPtr`。
+2. **`RZT2M_SERVO/Project/CommEntry/SdoConfig/Source/inter_table.c`**：已在 `SDO_2024`（编码器数据）下新增子索引 **`0x0B`**（`enc2 virtual feedback select`，`DTYPE_UNSIGNED16` / `16bit` / `ATYPE_RW`，范围 `0~1`，暂未配 FRAM；保留 `0x09/0x0A` 给两路总线原始累积反馈，已核验 `inter_access.c` `_find_subindex` 跳号查找安全），并同步将 `SDO_2024[0]` 更新为 `0x0B`、`SDO_2020[0]` 恢复为 `0x0B`。
+3. **`RZT2M_SERVO/Project/CommEntry/SdoConfig/Include/inter_opfunction.h` & `Source/inter_opfunction.c`**：已声明并实现 `sdo_2024_0B_callback`（写时校验 `0/1` 并写 `*pFPGA_ENC2_FB_SEL`，读时直接回读该寄存器）。
+4. **`manual/techdocs/新对象字定义说明.md`**：已同步将 `0x0B` 录入 `0x2024 编码器数据` 表。
+5. **`RZT2M_COMM/Platform/Driver/ethercat/cia402appl.h` & `cia402appl.c`**（待确认）：若后续还需 EtherCAT 主站配置，再新增对外映射对象字（`gl_obj_map = 0x20240B10`）并补绑 `pVarPtr`。
 
-### 动手前需向对方确认的 4 个点
+### 待向对方确认的点
 
-1. **对象字编号定多少**：gl 端是挂在现有编码器组 `0x2024` 下顺延（目前已有 `0x01~0x08`，新增 `0x2024:09`），还是新开一个主索引？
+1. **对象字编号确认**：gl 端按《新对象字定义说明》挂在 `0x2024`（编码器数据）下 **`0x2024:0B`**（跳过已占用的 `0x09/0x0A`），是否确认？
 2. **“外部配置”范围**：只需要 gl 端（调试软件 / gLink）能配，还是 EtherCAT（`RZT2M_COMM`）也要同步加一个对象字（若是，外部号定多少）？
 3. **是否需要掉电保存**：FPGA 寄存器掉电复零，要不要存 FRAM 并在上电初始化时自动写回 `0x830`？
 4. **单/双轴规则**：`0x830~0x831` 是整板共用这一个开关（直接写 `0`/`1`），还是按 bit 区分 Axis1 / Axis2？
