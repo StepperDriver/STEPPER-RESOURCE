@@ -6,6 +6,13 @@
 			"type": "shell",
 			"command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\18718\\AppData\\Local\\Temp\\tsd_readme_push.ps1",
 			"problemMatcher": []
+		},
+		{
+			"label": "cmake-install-452",
+			"type": "shell",
+			"command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\18718\\AppData\\Local\\Temp\\cmake_install.ps1",
+			"problemMatcher": [],
+			"group": "build"
 		}
 	]
 }
