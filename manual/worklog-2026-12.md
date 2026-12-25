@@ -150,3 +150,18 @@
 **待实板回归 Core_BOOT 启动实装（升级链路整段没上过板）**
 **待表态 Misc 配置里的设备名表：现在还是 joint 伺服的设备名，步进侧命名怎么定**
 **待确认 tsdecrypt 的 Actions 首跑绿灯与 Release 包安装验收**
+
+---
+
+## 2026-12-24
+
+- 盘点了 liuxu 并入后的工程现状：Misc、StepperControl、Interactive 从站栈、aux_hal 等改动已全部进 buffer2，后续 liuxu 线的增量也按同样的 squash 方式并入。
+- boot 对齐 joint 的方向定稿：以 joint boot 的逻辑为规格、用我们的框架实现；升级/校验逻辑先空壳（boot_copy.c 收缩成 25 行 TODO 壳，boot.c 恢复干净直线主流程），灯键测试代码保留。
+- 给 boot 加了按钮测试（按住采 KEY0 十次采样判"要进备份区"，对齐 joint 的 PBUT 检查思路）——现在主流程只剩这一处真实按键消费。
+- DrvKernel 改为三核全量统一挂载，不再按核裁剪：每核同一样 17 件（Board 全 + Device + Interface + Ipc + Periph 全 5 驱动），以后要用啥接口用啥接口，区分留给接口层。
+- SES 工程树移除三个 Application 入口组，boot.c/main.c 平铺到各工程根；StepperControl/Application 真实代码目录保留。
+- 诊断 emBuild 命令行编译卡死：SES 开着同一 solution 时命令行会无限等锁（时间线吻合——comm 命令行秒过、SES Reload 之后 boot 就卡）；解决 = SES 里直接 F7 编译，或编前关 SES。
+- 按真板硬件修正 boot 的设计前提：板上无 LED、无拨码、无按钮，有 USB 和数码管——灯键代码定性为测试件保留；升级触发和状态显示方案等硬件细节。
+
+**待编译回归**：DrvKernel 全量挂载 + boot 空壳化还没过编译
+**待硬件输入**：数码管驱动方式（位数/直驱/595/专用 IC）、USB 形态（原生 device/转串口）、升级触发方式（插 USB/上电超时/通信命令）——定了我来改 boot 骨架
