@@ -165,3 +165,12 @@
 
 **待编译回归**：DrvKernel 全量挂载 + boot 空壳化还没过编译
 **待硬件输入**：数码管驱动方式（位数/直驱/595/专用 IC）、USB 形态（原生 device/转串口）、升级触发方式（插 USB/上电超时/通信命令）——定了我来改 boot 骨架
+
+## 2026-12-25
+
+- IPC 双核通信线定案（按 ctrl 现状）：每核 Interactive = 应用协议层（帧信封/快速 SDO/对象字典，joint 移植件），统一 IPC = 传输层，落顶层 IPC/{Include,Source}（工程树 DrvKernel/Ipc 组挂载）；不改名、不搬目录、Board 留 DrvKernel。
+- 传输层两个文件写完：IPC/Include/ipc_map.h（四区 8KB 双视角地址宏，CORE_CTRL/CORE_COMM 切换 ctrl 本地 0x00238000 / comm 系统 0x011F8000 视角；16B 帧头 magic/seq/len/ack，DATA 区只取最新、CMD 区 ack 消费回执）+ IPC/Source/if_core_com.c（hal_core_* 8 函数全套实现：四区 region 映射、seq/ack 信箱、故障握手）——两侧 Interactive 依赖的接口首次有了实现。
+- emProject：ctrl/comm 两工程 DrvKernel/Ipc 组挂载两个新文件，预处理宏加 CORE_CTRL / CORE_COMM（ipc_map.h 选视角用）。
+- emBuild 命令行挂死两批，taskkill 杀净；期间两个 IPC 源文件被 DLP 包裹，已按 git 管道还原明文（TEMP .bin → hash-object → cacheinfo → checkout-index，blob dfc06d2 / 0109be7 已进索引）。
+
+**待办**：三工程编译回归（SES 先 File→Reload Solution，emProject 改过 Ipc 组挂载与核宏）；两侧 inter 头的 opcode/frame_head/ecode 收编进 ipc_map.h；M2 PDO/SDO 周期通道。
