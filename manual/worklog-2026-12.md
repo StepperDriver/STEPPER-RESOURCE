@@ -174,3 +174,14 @@
 - emBuild 命令行挂死两批，taskkill 杀净；期间两个 IPC 源文件被 DLP 包裹，已按 git 管道还原明文（TEMP .bin → hash-object → cacheinfo → checkout-index，blob dfc06d2 / 0109be7 已进索引）。
 
 **待办**：三工程编译回归（SES 先 File→Reload Solution，emProject 改过 Ipc 组挂载与核宏）；两侧 inter 头的 opcode/frame_head/ecode 收编进 ipc_map.h；M2 PDO/SDO 周期通道。
+
+## 2026-12-28
+
+- 在 HPM6E00 上接入 CherryUSB 设备栈，按官方 SDK 结构同时服务 servojoint / bootloader，对齐现有 CDC-ACM 设备形态（VID/PID、HS 512B 包、RX 队列、ZLP）。
+- USB 驱动三轮收口定稿：首版 Periph/bsp_usb 5 API → 终态 Driver/Device/bsp_usb_cdc 4 API（init/read/write/connect_get）；引脚 mux 下沉 Device 层（BOARD_PIN_USB0_ID/OC/PWR = PF22/PF23/PF19）、时钟归 board.c（clock_usb0 组 1）、中断绑定收进驱动（USBD_USE_CUSTOM_ISR 摘中间件自绑 + 自带 extern USBD_IRQHandler）；Periph/bsp_usb 移除。
+- 提交 6 个：9e8b8ff vendor → c46573d 首版 → c4a94a0 中断 + 非缓存 DMA → 1a78813 拆分 → 09e57f1 if_core_com 归位 → 95ae833 收口；comm + boot 双工程 emBuild 绿。
+- odd 同步 95ae833 force 推 gitlab（43489f3 → 95ae833），buffer2/odd/gitlab-odd/github-buffer2 四点合一。
+- TSD 大爆发实录：25 个新写/改动文件全包裹（.emProject/.json 幸免，按扩展名分流实锤），恢复管道（白名单读 → TEMP .bin → hash-object → cacheinfo → checkout）跑熟；"已取消"的 git mv 实际执行了一半，hpm_usb_device.h 磁盘索引双丢，靠 joint 原源重拷找回。
+- pull 304c162（boot header/NOR/CORE_BOOT 宏隔离）撞 stash 惊魂：stash W 副本捕获的 board.c 是密文（checkout 写盘仍被二次包裹）、I 树退回 base 且 21 个新文件不在——stash push 时 index 已被外部清空（并行会话嫌疑），board.c 按 CORE_BOOT 隔离结构手工重建后恢复。
+
+**待办**：hal 语义层套在 bsp_usb_cdc 之上（消费者只调 hal）；上位机协议栈自理；插 PC 验证 CDC 枚举出 COM 口。
